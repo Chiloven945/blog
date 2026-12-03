@@ -34,6 +34,19 @@ useHead(() => ({
     ],
     link: [
         {
+            rel: 'icon',
+            type: 'image/png',
+            href: '/favicon-32.png',
+        },
+        {
+            rel: 'alternate icon',
+            href: '/favicon.ico',
+        },
+        {
+            rel: 'apple-touch-icon',
+            href: '/apple-touch-icon.png',
+        },
+        {
             rel: 'alternate',
             type: 'application/rss+xml',
             title: siteConfig.name,
