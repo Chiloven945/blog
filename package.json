@@ -24,7 +24,7 @@
     "@giscus/vue": "^3.1.1",
     "@nuxt/content": "^3.17.0",
     "@nuxt/image": "^2.1.0",
-    "@nuxt/ui": "^4.11.1",
+    "@nuxt/ui": "^4.13.1",
     "@nuxtjs/i18n": "^10.6.0",
     "@nuxtjs/robots": "^7.1.0",
     "@nuxtjs/sitemap": "^8.5.0",
