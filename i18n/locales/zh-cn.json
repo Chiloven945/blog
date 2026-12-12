@@ -243,7 +243,11 @@
     "title": "友链",
     "description": "值得一去的人和站点。",
     "empty": "还没有友链。",
-    "emptyEyebrow": "EMPTY / 000"
+    "emptyEyebrow": "EMPTY / 000",
+    "invite": {
+      "title": "添加本站",
+      "description": "想把我加进你的友链页，照这张卡填写就好。"
+    }
   },
   "home": {
     "noArticles": "还没有文章。"

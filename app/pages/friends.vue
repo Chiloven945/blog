@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import type {FriendItem} from '#shared/types/content'
 import FriendGrid from '~/components/friends/FriendGrid.vue'
+import FriendInvite from '~/components/friends/FriendInvite.vue'
 
 const {t} = useI18n()
 
@@ -45,5 +46,7 @@ usePageMeta({
             </p>
             <p class="mt-3 text-lg font-bold text-highlighted">{{ t('friends.empty') }}</p>
         </div>
+
+        <FriendInvite/>
     </div>
 </template>

@@ -243,7 +243,11 @@
     "title": "Friends",
     "description": "People and places worth visiting.",
     "empty": "No friends listed yet.",
-    "emptyEyebrow": "EMPTY / 000"
+    "emptyEyebrow": "EMPTY / 000",
+    "invite": {
+      "title": "Add this site",
+      "description": "Adding me to your friends page? Everything is on this card."
+    }
   },
   "home": {
     "noArticles": "No articles yet."
