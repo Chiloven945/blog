@@ -47,10 +47,18 @@ items:
       zh-cn: 汪！
       zh-tw: 汪！
       en: 汪！
+  - id: tangge233
+    name: tangge233 的备忘录
+    url: https://blog.tangge233.top/
+    avatar: https://blog.tangge233.top/avatars/tangge233.webp
+    description:
+      zh-cn: 一只鸽子的备忘录
+      zh-tw: 一隻鴿子的備忘錄
+      en: 一只鸽子的备忘录
   - id: xphost008
     name: xphost008
     url: https://xphost008.github.io/
-    avatar: /images/friends/xphost.png
+    avatar: https://avatars.githubusercontent.com/u/61784773
     description:
       zh-cn: 那就这个了
       zh-tw: 那就這個了
