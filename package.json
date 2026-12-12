@@ -27,7 +27,7 @@
     "@nuxt/ui": "^4.13.1",
     "@nuxtjs/i18n": "^10.8.0",
     "@nuxtjs/robots": "^7.1.0",
-    "@nuxtjs/sitemap": "^8.5.0",
+    "@nuxtjs/sitemap": "^9.3.0",
     "better-sqlite3": "^13.2.0",
     "hast-util-to-html": "^9.0.7",
     "katex": "^0.18.7",
