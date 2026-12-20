@@ -8,10 +8,9 @@
     --duration-base: 160ms;
     --duration-slow: 220ms;
 
-    /* Home art — 500–900ms */
+    /* Home art — 500–700ms */
     --duration-art-fast: 500ms;
     --duration-art: 700ms;
-    --duration-art-slow: 900ms;
 
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -61,48 +60,16 @@
     transform: none;
 }
 
-/* Text clip reveal — hero display lines. */
-.reveal-text {
-    clip-path: inset(0 0 110% 0);
-    transition: clip-path var(--duration-art) var(--ease-out) var(--reveal-delay, 0ms);
-}
-
-.reveal-text.is-revealed {
-    clip-path: inset(0 0 0 0);
-}
-
-/* Image mask reveal — home art block. */
-.reveal-mask {
-    clip-path: inset(0 0 100% 0);
-    transition: clip-path var(--duration-art-slow) var(--ease-out) var(--reveal-delay, 0ms);
-}
-
-.reveal-mask.is-revealed {
-    clip-path: inset(0 0 0 0);
-}
-
 /* Normal-UI reveal (120–220ms) for reading pages and lists. */
 .reveal--fast {
     transition-duration: var(--duration-slow);
 }
 
-/* Mobile reduces motion: drop transforms and the mask, keep a short fade. */
+/* Mobile reduces motion: drop transforms, keep a short fade. */
 @media (max-width: 639px) {
     .reveal {
         transform: none;
         transition-duration: var(--duration-base);
-    }
-
-    .reveal-text,
-    .reveal-mask {
-        clip-path: none;
-        opacity: 0;
-        transition: opacity var(--duration-base) var(--ease-out) var(--reveal-delay, 0ms);
-    }
-
-    .reveal-text.is-revealed,
-    .reveal-mask.is-revealed {
-        opacity: 1;
     }
 }
 
@@ -117,12 +84,9 @@
         scroll-behavior: auto !important;
     }
 
-    .reveal,
-    .reveal-text,
-    .reveal-mask {
+    .reveal {
         opacity: 1;
         transform: none;
-        clip-path: none;
         transition: none;
     }
 

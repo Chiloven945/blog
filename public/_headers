@@ -1,12 +1,21 @@
 # Cloudflare Workers static assets custom headers.
 # Generated asset names under /_nuxt and /fonts/slices are content-hashed, so
 # they can be cached forever. The original Latin font filenames are stable and
-# only get a shorter TTL. More specific rules come last so they win.
+# only get a shorter TTL.
 #
 # See https://developers.cloudflare.com/workers/static-assets/headers/
 
-/fonts/*
-  Cache-Control: public, max-age=604800
+/fonts/google-sans/*
+  Cache-Control: public, max-age=2592000
+
+/fonts/google-sans-flex/*
+  Cache-Control: public, max-age=2592000
+
+/fonts/cascadia-code/*
+  Cache-Control: public, max-age=2592000
+
+/fonts/libre-baskerville/*
+  Cache-Control: public, max-age=2592000
 
 /images/*
   Cache-Control: public, max-age=604800

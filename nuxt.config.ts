@@ -3,8 +3,10 @@ import {siteConfig} from './shared/config/site'
 import {discoverNsfwOnlyTagRoutes, discoverNsfwRoutes} from './tools/discover-nsfw-routes'
 
 const localeCodes = ['en', 'zh-cn', 'zh-tw'] as const
-// Comma-separated IPX modifiers avoid Cloudflare's `&` -> `%26` redirect.
-const ipxCommaProvider = fileURLToPath(new URL('./app/image-providers/ipx-comma.ts', import.meta.url))
+const ipxCommaProvider = fileURLToPath(new URL(
+    './app/image-providers/ipx-comma.ts',
+    import.meta.url
+))
 
 // Tag pages that only exist in opt-in NSFW content resolve while the
 // preference is off, but must not be listed in the public sitemap. Both the
@@ -57,6 +59,25 @@ export default defineNuxtConfig({
     ],
 
     css: ['~/assets/css/main.css'],
+
+    hooks: {
+        'build:manifest'(manifest) {
+            for (const chunk of Object.values(manifest)) {
+                if (chunk.resourceType === 'script') {
+                    chunk.prefetch = false
+                } else if (chunk.file.startsWith('fallback-fonts.')) {
+                    chunk.preload = false
+                    chunk.prefetch = false
+                }
+            }
+        },
+    },
+
+    experimental: {
+        defaults: {
+            nuxtLink: {prefetchOn: {visibility: false, interaction: true}},
+        },
+    },
 
     content: {
         renderer: {
@@ -152,8 +173,7 @@ export default defineNuxtConfig({
     },
 
     image: {
-        // Comma-separated modifiers keep prerendered IPX URLs free of `&`,
-        // which Cloudflare otherwise redirects to `%26` on every request.
+        // Cloudflare redirects literal separators in asset paths to their encoded form.
         provider: 'ipxComma',
         providers: {
             ipxComma: {provider: ipxCommaProvider},
@@ -189,6 +209,33 @@ export default defineNuxtConfig({
     },
 
     nitro: {
+        hooks: {
+            async 'prerender:generate'(route, nitro) {
+                if (!route.fileName?.endsWith('.html') || route.error || !route.contents) {
+                    return
+                }
+
+                // IPX parses literal commas during generation. Cloudflare serves the encoded URL.
+                route.contents = route.contents.replace(
+                    /\/_ipx\/[^/"\s]+/g,
+                    path => path.replaceAll(',', '%2C')
+                )
+
+                const locale = localeCodes.find(code => route.route === `/${code}`)
+                if (locale) {
+                    try {
+                        const {generateHomeFonts} = await import('./tools/home-fonts')
+                        await generateHomeFonts(
+                            route.contents,
+                            locale,
+                            nitro.options.output.publicDir
+                        )
+                    } catch (error) {
+                        route.error = error as Error
+                    }
+                }
+            },
+        },
         // No Cloudflare SSR preset: production is fully prerendered static
         // assets, and a tiny Worker only handles unprefixed entry redirects.
         prerender: {

@@ -6,7 +6,7 @@ import {nsfwIdentity} from '~/utils/nsfw'
 
 const {t} = useI18n()
 const route = useRoute()
-const {isOpen, close, toggle} = useSearchModal()
+const {isOpen, close} = useSearchModal()
 const {query, results, status, ensureIndex} = useSearch()
 const {effectiveBlur, isRevealed, reveal} = useNsfwPreferences()
 
@@ -39,7 +39,7 @@ watch(isOpen, async (open) => {
     await ensureIndex()
     await nextTick()
     searchInput.value?.focus()
-})
+}, {immediate: true})
 
 watch(query, () => {
     activeIndex.value = 0
@@ -121,16 +121,6 @@ function onKeydown(event: KeyboardEvent) {
             break;
     }
 }
-
-function onGlobalKeydown(event: KeyboardEvent) {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault()
-        toggle()
-    }
-}
-
-onMounted(() => window.addEventListener('keydown', onGlobalKeydown))
-onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKeydown))
 </script>
 
 <template>

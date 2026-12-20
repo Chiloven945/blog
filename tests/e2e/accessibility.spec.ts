@@ -85,6 +85,19 @@ test.describe('keyboard', () => {
     })
 })
 
+test('the homepage title and avatar are visible before hydration', async ({page}) => {
+    await page.setViewportSize({width: 390, height: 844})
+    await page.route('**/_nuxt/*.js', route => route.abort())
+    await page.goto('/zh-cn')
+
+    const avatar = page.locator('#identity img')
+    await avatar.evaluate(image => (image as HTMLImageElement).decode())
+    for (const element of [page.locator('main h1'), avatar]) {
+        await expect(element).toBeInViewport()
+        expect(await element.evaluate(el => el.checkVisibility({opacityProperty: true}))).toBe(true)
+    }
+})
+
 test.describe('reduced motion', () => {
     test.use({reducedMotion: 'reduce'})
 
@@ -92,7 +105,7 @@ test.describe('reduced motion', () => {
         await gotoHydrated(page, '/en')
 
         const hidden = await page.evaluate(() =>
-            [...document.querySelectorAll('.reveal, .reveal-text, .reveal-mask')]
+            [...document.querySelectorAll('.reveal')]
                 .filter(element => Number(getComputedStyle(element).opacity) < 1).length,
         )
 

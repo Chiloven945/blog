@@ -26,7 +26,7 @@ const {latestArticles, latestNovels} = await useHomeData()
 </script>
 
 <template>
-    <div v-if="profile">
+    <div v-if="profile" class="home-page">
         <HomeHeroMosaic :profile="profile"/>
         <HomeIdentityRegister
                 :names="profile.names"

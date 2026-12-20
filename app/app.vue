@@ -1,10 +1,22 @@
 <script lang="ts" setup>
 import {siteConfig} from '#shared/config/site'
-import {fontPreloadLink, resolveFontFiles} from '~/utils/fonts'
+import {fallbackFonts, fontPreloadLink, resolveFontFiles} from '~/utils/fonts'
 
 const {t, locale} = useI18n()
 const route = useRoute()
 const head = useLocaleHead({seo: false})
+
+const {isOpen: searchOpen, toggle: toggleSearch} = useSearchModal()
+const {isOpen: settingsOpen} = useSettingsModal()
+const loadSearch = computed<boolean>(loaded => loaded || searchOpen.value)
+const loadSettings = computed<boolean>(loaded => loaded || settingsOpen.value)
+
+function onGlobalKeydown(event: KeyboardEvent) {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        toggleSearch()
+    }
+}
 
 // Restore the NSFW preference after hydration. The state is shared via
 // `useState`, so the settings UI and NSFW surfaces read the same values.
@@ -19,8 +31,10 @@ useNsfwContentIndex()
 const {handle: handleNsfwHandoff} = useNsfwLinkHandoff()
 
 onMounted(() => {
+    window.addEventListener('keydown', onGlobalKeydown)
     handleNsfwHandoff()
 })
+onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKeydown))
 
 watch(() => route.query.nsfw, () => {
     handleNsfwHandoff()
@@ -33,6 +47,12 @@ useHead(() => ({
         {property: 'og:site_name', content: siteConfig.name},
     ],
     link: [
+        {
+            rel: 'stylesheet',
+            href: !import.meta.dev && route.meta.layout === 'home'
+                ? `/home-fonts/${locale.value}.css`
+                : fallbackFonts,
+        },
         {
             rel: 'icon',
             type: 'image/png',
@@ -61,7 +81,7 @@ useHead(() => ({
     // be visible. The directive reveals it when JS is on.
     noscript: [
         {
-            innerHTML: '<style>.reveal,.reveal-text,.reveal-mask{opacity:1!important;transform:none!important;clip-path:none!important}</style>',
+            innerHTML: '<style>.reveal{opacity:1!important;transform:none!important}</style>',
         },
     ],
 }))
@@ -75,10 +95,7 @@ useHead(() => ({
             <NuxtPage/>
         </NuxtLayout>
 
-        <!-- Lazy components keep the modal-only code out of the first-load
-             module graph; the global Cmd/Ctrl+K listener lives in SearchModal,
-             so it is still mounted (just loaded asynchronously). -->
-        <LazySearchModal/>
-        <LazySettingsModal/>
+        <LazySearchModal v-if="loadSearch"/>
+        <LazySettingsModal v-if="loadSettings"/>
     </UApp>
 </template>

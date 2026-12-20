@@ -1,3 +1,5 @@
+export {default as fallbackFonts} from '~/assets/css/fallback-fonts.css?url'
+
 /**
  * Self-hosted font files that are candidates for <link rel="preload">.
  *

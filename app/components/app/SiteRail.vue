@@ -26,10 +26,10 @@ const {t} = useI18n()
                     :alt="siteConfig.name"
                     class="size-full object-cover"
                     format="webp"
-                    height="80"
-                    loading="eager"
+                    height="40"
+                    loading="lazy"
                     src="/images/avatar/avatar.png"
-                    width="80"
+                    width="40"
             />
         </NuxtLink>
 

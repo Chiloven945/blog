@@ -23,9 +23,14 @@ Serif, Cascadia Code → system mono → Sarasa Mono CL).
 The full CJK binaries live in `assets/font-sources/` and are **not** deployed. They are split into
 `unicode-range` chunks under `public/fonts/slices/` by `tools/split-fonts.mjs`, so a page only
 downloads the glyph ranges it actually renders. The matching `@font-face` rules are generated into
-`app/assets/css/fonts.generated.css` (imported by `app/assets/css/main.css`).
+`app/assets/css/fonts.generated.css` (imported by `app/assets/css/fallback-fonts.css`).
 
-Run the splitter after changing a source font:
+For each localized homepage, `bun run generate` builds smaller WOFF2 files from the text in the
+prerendered HTML. `tools/home-fonts.ts` groups text by font family and writes a stylesheet for each
+language under `/home-fonts/`. Other pages and the development server use the full set of unicode
+ranges.
+
+Run the splitter after changing a source font.
 
 ```sh
 bun run fonts:split

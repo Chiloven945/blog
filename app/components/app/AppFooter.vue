@@ -36,6 +36,7 @@ function isExternal(url: string): boolean {
                                 :src="cc.badge"
                                 class="h-6 w-auto"
                                 height="42"
+                                loading="lazy"
                                 width="120"
                         >
                     </a>

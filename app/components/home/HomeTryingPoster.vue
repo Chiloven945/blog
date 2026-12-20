@@ -52,7 +52,7 @@ function pad(value: number): string {
 
                     <p
                             :class="item.struck ? 'text-dimmed line-through' : ''"
-                            class="pt-1 text-lg leading-snug font-semibold"
+                            class="pt-1 text-lg leading-snug font-semibold wrap-anywhere"
                     >
                         <span class="me-2">{{ item.icon }}</span>{{ item.text }}<sup
                             v-if="item.note"

@@ -4,6 +4,11 @@
    ========================================================================== */
 
 @layer components {
+    .home-page > section + section {
+        content-visibility: auto;
+        contain-intrinsic-block-size: auto 40rem;
+    }
+
     .home-tone-deep {
         background-color: var(--color-brand-700);
         color: #ffffff;

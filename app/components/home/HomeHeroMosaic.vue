@@ -18,8 +18,7 @@ const letters = ['CHI', 'LOV', 'EN'] as const
             <div class="home-mosaic grid-cols-1 md:grid-cols-12 lg:grid-cols-12">
                 <!-- Name letters -->
                 <div
-                        v-reveal
-                        class="reveal home-tone-strong col-span-1 flex min-h-[13rem] flex-col justify-between p-5 md:col-span-7 md:min-h-[26rem] md:p-8 lg:col-span-7 lg:min-h-[26rem] lg:p-8"
+                        class="home-tone-strong col-span-1 flex min-h-[13rem] flex-col justify-between p-5 md:col-span-7 md:min-h-[26rem] md:p-8 lg:col-span-7 lg:min-h-[26rem] lg:p-8"
                 >
                     <div class="home-kicker flex items-center justify-between opacity-75">
                         <span>{{ siteConfig.shortName }}</span>
@@ -28,10 +27,9 @@ const letters = ['CHI', 'LOV', 'EN'] as const
 
                     <h1 class="home-display font-display-sans text-white">
                         <span
-                                v-for="(line, index) in letters"
+                                v-for="line in letters"
                                 :key="line"
-                                v-reveal="index * 110"
-                                class="reveal-text block"
+                                class="block"
                         >{{ line }}</span>
                     </h1>
                 </div>
@@ -40,24 +38,23 @@ const letters = ['CHI', 'LOV', 'EN'] as const
                      tone that originally sat there. -->
                 <div class="home-mosaic grid-cols-2 md:col-span-5 md:grid-cols-1 lg:col-span-5">
                     <div
-                            v-reveal
-                            class="reveal home-tone-deep flex min-h-[7rem] items-center justify-center p-5 md:items-start md:justify-end lg:items-start lg:justify-end lg:p-5"
+                            class="home-tone-deep flex min-h-[7rem] items-center justify-center p-5 md:items-start md:justify-end lg:items-start lg:justify-end lg:p-5"
                     >
                         <NuxtImg
-                                v-reveal="120"
                                 :alt="siteConfig.author"
-                                class="reveal-mask aspect-square w-36 max-w-full object-cover xl:w-44"
+                                class="aspect-square w-36 max-w-full object-cover xl:w-44"
+                                fetchpriority="high"
                                 format="webp"
-                                height="352"
-                                loading="lazy"
+                                height="176"
+                                loading="eager"
+                                sizes="144px xl:176px"
                                 src="/images/avatar/avatar.png"
-                                width="352"
+                                width="176"
                         />
                     </div>
 
                     <div
-                            v-reveal="180"
-                            class="reveal home-tone-soft flex min-h-[7rem] items-center justify-center p-5"
+                            class="home-tone-soft flex min-h-[7rem] items-center justify-center p-5"
                     >
                         <span class="home-number tabular-nums">945</span>
                     </div>
@@ -65,8 +62,7 @@ const letters = ['CHI', 'LOV', 'EN'] as const
 
                 <!-- Motto -->
                 <div
-                        v-reveal="300"
-                        class="reveal home-paper col-span-1 flex min-h-[9rem] items-end p-5 md:col-span-8 md:min-h-[11rem] md:p-8 lg:col-span-8 lg:min-h-[11rem] lg:p-8"
+                        class="home-paper col-span-1 flex min-h-[9rem] items-end p-5 md:col-span-8 md:min-h-[11rem] md:p-8 lg:col-span-8 lg:min-h-[11rem] lg:p-8"
                 >
                     <p class="font-display-serif text-2xl leading-snug text-highlighted sm:text-3xl lg:text-4xl">
                         {{ profile.motto }}
@@ -75,8 +71,7 @@ const letters = ['CHI', 'LOV', 'EN'] as const
 
                 <!-- Since: label top-left, year bottom-right -->
                 <div
-                        v-reveal="240"
-                        class="reveal home-tone-faint col-span-1 flex min-h-[9rem] flex-col justify-between p-5 md:col-span-4 md:min-h-[11rem] lg:col-span-4 lg:min-h-[11rem]"
+                        class="home-tone-faint col-span-1 flex min-h-[9rem] flex-col justify-between p-5 md:col-span-4 md:min-h-[11rem] lg:col-span-4 lg:min-h-[11rem]"
                 >
                     <span class="home-kicker opacity-70">SINCE</span>
                     <span class="self-end text-3xl font-bold tabular-nums">{{
