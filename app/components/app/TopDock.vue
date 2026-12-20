@@ -15,7 +15,7 @@ const {t} = useI18n()
 <template>
     <nav
             :aria-label="t('nav.primary')"
-            class="site-nav fixed left-1/2 top-4 z-50 hidden -translate-x-1/2 items-center gap-1 rounded-md border border-default bg-default p-1.5 shadow-sm md:flex xl:hidden"
+            class="site-nav @container fixed left-1/2 top-4 z-50 hidden w-[min(96%,54rem)] -translate-x-1/2 items-center gap-1 border p-1.5 md:flex xl:hidden"
     >
         <NuxtLink
                 :aria-label="siteConfig.name"
@@ -40,7 +40,7 @@ const {t} = useI18n()
         <span aria-hidden="true" class="mx-1 h-6 w-px bg-accented"/>
 
         <SearchButton/>
-        <LocaleSwitcher hide-chevron/>
+        <LocaleSwitcher square/>
         <ThemeButton/>
         <SettingsButton/>
     </nav>

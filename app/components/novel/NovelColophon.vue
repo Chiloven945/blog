@@ -20,8 +20,8 @@ const published = computed(() => (props.date
 </script>
 
 <template>
-    <footer class="novel-colophon mt-16 border-t border-default pt-6 text-center text-sm text-muted">
-        <p class="font-mono text-xs tracking-[0.25em] uppercase">
+    <footer class="novel-colophon mt-16 pt-6 text-center text-sm text-muted">
+        <p class="section-label">
             {{ t('post.license') }}
         </p>
 

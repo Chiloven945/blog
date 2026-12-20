@@ -85,7 +85,7 @@ test.describe('keyboard', () => {
     })
 })
 
-test('the homepage title and avatar are visible before hydration', async ({page}) => {
+test('the homepage stays readable when the JavaScript bundle fails to load', async ({page}) => {
     await page.setViewportSize({width: 390, height: 844})
     await page.route('**/_nuxt/*.js', route => route.abort())
     await page.goto('/zh-cn')
@@ -96,6 +96,10 @@ test('the homepage title and avatar are visible before hydration', async ({page}
         await expect(element).toBeInViewport()
         expect(await element.evaluate(el => el.checkVisibility({opacityProperty: true}))).toBe(true)
     }
+
+    const book = page.locator('#fiction ol a').first()
+    await book.scrollIntoViewIfNeeded()
+    expect(await book.evaluate(el => el.checkVisibility({opacityProperty: true}))).toBe(true)
 })
 
 test.describe('reduced motion', () => {

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import type {NavigationItem as NavigationItemData, SystemNavKey,} from '#shared/types/navigation'
+import type {NavigationItem as NavigationItemData, SystemNavKey} from '#shared/types/navigation'
 import NavigationItem from './NavigationItem.vue'
 
 const props = withDefaults(defineProps<{
@@ -19,10 +19,10 @@ const containerClass = computed(() => {
         case 'rail':
             return 'flex flex-col items-center gap-1'
         case 'dock':
-            return 'flex items-center gap-1'
+            return 'flex min-w-0 grow items-center gap-1'
         case 'mobile':
             // Shares the dock with the More button (4:1 grow ratio).
-            return 'flex basis-0 grow-[4] gap-1'
+            return 'flex min-w-0 basis-0 grow-[4] gap-1'
         default:
             return 'flex flex-col gap-1'
     }
@@ -75,21 +75,21 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <div ref="containerRef" class="relative" :class="containerClass">
+    <div ref="containerRef" :class="containerClass" class="nav-list relative">
         <span
                 v-if="indicator"
+                :style="indicator"
                 aria-hidden="true"
                 class="nav-indicator"
-                :style="indicator"
         />
 
-        <NavigationItem
-                v-for="item in items"
-                :key="item.key"
-                :active="item.key === activeKey"
-                indicator
-                :item="item"
-                :variant="variant"
-        />
+        <template v-for="item in items" :key="item.key">
+            <UTooltip v-if="variant === 'rail'" :content="{side: 'right'}" :text="item.label">
+                <NavigationItem :active="item.key === activeKey" :item="item" indicator/>
+            </UTooltip>
+            <NavigationItem
+                    v-else :active="item.key === activeKey" :item="item" :variant="variant"
+                    indicator/>
+        </template>
     </div>
 </template>

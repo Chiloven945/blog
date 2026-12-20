@@ -9,3 +9,7 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "daily"
+    ignore:
+      # TS 7 drops lib/tsc & Volar/typescript-eslint require <7 — keep 6.x until the toolchain catches up
+      - dependency-name: "typescript"
+        update-types: [ "version-update:semver-major" ]

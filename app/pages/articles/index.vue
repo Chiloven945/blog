@@ -128,55 +128,42 @@ usePageMeta({
 
 <template>
     <div>
-        <header class="border-b border-default pb-8">
-            <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">
-                {{ t('articles.label') }}
-            </p>
-            <h1 class="mt-3 font-display-sans text-3xl font-bold tracking-tight text-highlighted sm:text-4xl">
-                {{ t('articles.title') }}
-            </h1>
-            <p class="mt-3 max-w-2xl text-base/7 text-muted">
-                {{ t('articles.description') }}
-            </p>
-        </header>
+        <AppPageBanner section="articles"/>
 
-        <div class="mt-6 flex flex-wrap gap-2">
-            <UButton
-                    :color="activeType === 'all' ? 'primary' : 'neutral'"
-                    :variant="activeType === 'all' ? 'solid' : 'soft'"
-                    size="sm"
+        <div
+                v-reveal
+                :aria-label="t('articles.title')"
+                class="filter-group reveal mt-6 flex flex-wrap gap-2 text-sm/6"
+                role="group"
+        >
+            <button
+                    :aria-pressed="activeType === 'all'"
+                    type="button"
                     @click="setType('all')"
             >
                 {{ t('articles.all') }}
-                <span class="ms-1.5 tabular-nums opacity-60">{{ articles.length }}</span>
-            </UButton>
+                <span class="ms-1.5 tabular-nums">{{ articles.length }}</span>
+            </button>
 
-            <UButton
+            <button
                     v-for="option in availableSubtypes"
                     :key="option.value"
-                    :color="activeType === option.value ? 'primary' : 'neutral'"
-                    :variant="activeType === option.value ? 'solid' : 'soft'"
-                    size="sm"
+                    :aria-pressed="activeType === option.value"
+                    type="button"
                     @click="setType(option.value)"
             >
                 {{ option.label }}
-                <span class="ms-1.5 tabular-nums opacity-60">{{
-                        subtypeCounts.get(option.value) ?? 0
-                    }}</span>
-            </UButton>
+                <span class="ms-1.5 tabular-nums">{{ subtypeCounts.get(option.value) ?? 0 }}</span>
+            </button>
         </div>
 
         <section v-if="feature" class="mt-12">
-            <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">
-                {{ t('articles.featured') }}
-            </p>
+            <p class="section-label">{{ t('articles.featured') }}</p>
             <ArticleFeature :article="feature" class="mt-4"/>
         </section>
 
-        <section class="mt-14">
-            <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">
-                {{ t('articles.index') }}
-            </p>
+        <section v-if="rows.length || !feature" class="mt-14">
+            <h2 class="section-label">{{ t('articles.index') }}</h2>
 
             <ol v-if="rows.length" class="mt-4">
                 <ArticleIndexRow
@@ -187,10 +174,7 @@ usePageMeta({
                 />
             </ol>
 
-            <div
-                    v-else
-                    class="mt-4 rounded-sm border border-dashed border-default px-6 py-16 text-center"
-            >
+            <div v-else class="empty-panel mt-4">
                 <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">
                     {{ t('articles.emptyEyebrow') }}
                 </p>

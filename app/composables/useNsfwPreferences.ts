@@ -16,6 +16,8 @@ export interface UseNsfwPreferences {
 
     setBlur(value: boolean): void
 
+    isMasked(item: { nsfw?: boolean, path: string }): boolean
+
     isRevealed(id: string): boolean
 
     reveal(id: string): void
@@ -107,7 +109,8 @@ export function useNsfwPreferences(): UseNsfwPreferences {
 
         if (import.meta.client) {
             try {
-                window.localStorage.setItem(BLUR_STORAGE_KEY,
+                window.localStorage.setItem(
+                    BLUR_STORAGE_KEY,
                     value
                         ? '1'
                         : '0'
@@ -116,6 +119,10 @@ export function useNsfwPreferences(): UseNsfwPreferences {
                 // Storage may be unavailable; the choice then lasts the session.
             }
         }
+    }
+
+    function isMasked(item: { nsfw?: boolean, path: string }): boolean {
+        return Boolean(item.nsfw && effectiveBlur.value && !isRevealed(nsfwIdentity(item)))
     }
 
     function isRevealed(id: string): boolean {
@@ -150,6 +157,7 @@ export function useNsfwPreferences(): UseNsfwPreferences {
         enable,
         disable,
         setBlur,
+        isMasked,
         isRevealed,
         reveal,
         hide,

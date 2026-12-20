@@ -3,23 +3,17 @@ import NavigationList from './NavigationList.vue'
 import LocaleSwitcher from './LocaleSwitcher.vue'
 import ThemeButton from './ThemeButton.vue'
 
-const emit = defineEmits<{ navigate: [] }>()
+const emit = defineEmits<{ navigate: []; settings: [] }>()
 const {t, locale} = useI18n()
 const localePath = useLocalePath()
 const items = useSiteNavigation()
 const activeKey = useActiveNavKey()
-const settings = useSettingsModal()
 const rssHref = computed(() => `/${locale.value}/rss.xml`)
 
 const moreItems = computed(() => items.value.filter(item => [
     'tags',
     'archives'
 ].includes(item.key)))
-
-function openSettings() {
-    emit('navigate')
-    settings.open('general')
-}
 </script>
 
 <template>
@@ -35,7 +29,7 @@ function openSettings() {
             <NuxtLink
                     :aria-label="t('nav.search')"
                     :to="localePath('/search')"
-                    class="flex w-full items-center gap-3 rounded-sm px-3 py-2.5 text-sm text-muted transition-ui hover:bg-elevated hover:text-highlighted focus-ring"
+                    class="flex min-h-11 w-full items-center gap-3 px-3 py-2.5 text-sm text-muted transition-ui hover:bg-elevated hover:text-highlighted focus-ring aria-[current=page]:bg-(--poster-blue) aria-[current=page]:text-(--poster-white)"
                     @click="emit('navigate')"
             >
                 <UIcon class="size-5 shrink-0" name="i-lucide-search"/>
@@ -44,33 +38,34 @@ function openSettings() {
         </div>
 
         <div class="border-t border-default pt-4">
-            <p class="mb-2 px-3 font-mono text-xs tracking-[0.2em] text-muted uppercase">
+            <p class="section-label mb-2 px-3">
                 {{ t('common.settings') }}
             </p>
 
-            <div class="flex items-center justify-between gap-3 rounded-sm px-3 py-2">
+            <div class="flex flex-wrap items-center justify-between gap-1 px-3 py-1">
                 <span class="text-sm text-default">{{ t('common.language') }}</span>
-                <LocaleSwitcher/>
+                <LocaleSwitcher size="lg"/>
             </div>
 
-            <div class="flex items-center justify-between gap-3 rounded-sm px-3 py-2">
+            <div class="flex flex-wrap items-center justify-between gap-1 px-3 py-1">
                 <span class="text-sm text-default">{{ t('common.theme') }}</span>
-                <ThemeButton/>
+                <ThemeButton size="lg"/>
             </div>
 
             <a
                     :href="rssHref"
                     aria-label="RSS"
-                    class="flex items-center gap-3 rounded-sm px-3 py-2.5 text-sm text-muted transition-ui hover:bg-elevated hover:text-highlighted focus-ring"
+                    class="flex min-h-11 items-center gap-3 px-3 py-2.5 text-sm text-muted transition-ui hover:bg-elevated hover:text-highlighted focus-ring"
             >
                 <UIcon class="size-5 shrink-0" name="i-lucide-rss"/>
                 <span>RSS</span>
             </a>
 
             <button
-                    class="flex w-full items-center justify-between gap-3 rounded-sm px-3 py-2.5 text-sm text-muted transition-ui hover:bg-elevated hover:text-highlighted focus-ring"
+                    aria-haspopup="dialog"
+                    class="flex min-h-11 w-full items-center justify-between gap-3 px-3 py-2.5 text-sm text-muted transition-ui hover:bg-elevated hover:text-highlighted focus-ring"
                     type="button"
-                    @click="openSettings"
+                    @click="emit('settings')"
             >
                 <span class="flex items-center gap-3">
                     <UIcon class="size-5 shrink-0" name="i-lucide-settings-2"/>

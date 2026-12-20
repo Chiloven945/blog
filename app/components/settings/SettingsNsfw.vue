@@ -104,55 +104,58 @@ function disableContent() {
                 v-model:open="confirmOpen"
                 :description="t('settings.content.confirmBody')"
                 :title="t('settings.content.confirmTitle')"
-                :ui="{ content: 'max-w-lg rounded-md shadow-none' }"
+                :ui="{ content: 'w-[calc(100%-1.5rem)] max-w-lg rounded-none shadow-none' }"
         >
             <template #content>
-                <div class="flex max-h-[85vh] flex-col">
-                    <header
-                            class="shrink-0 border-b px-5 py-4"
-                            :style="{borderColor: 'color-mix(in oklab, var(--ui-error) 45%, var(--ui-border))'}"
-                    >
-                        <p
-                                class="font-mono text-[0.6875rem] tracking-[0.3em] uppercase"
-                                :style="{color: 'var(--ui-error)'}"
+                <div class="flex min-h-0 max-h-[90dvh] flex-col">
+                    <div class="min-h-0 overflow-y-auto overscroll-contain wrap-anywhere">
+                        <header
+                                :style="{borderColor: 'color-mix(in oklab, var(--ui-error) 45%, var(--ui-border))'}"
+                                class="border-b p-[min(5vw,1.25rem)]"
                         >
-                            {{ t('settings.content.confirmEyebrow') }}
-                        </p>
-                        <h2 class="mt-2 font-display-sans text-xl font-bold text-highlighted">
-                            {{ t('settings.content.confirmTitle') }}
-                        </h2>
-                    </header>
-
-                    <div class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-5 py-5">
-                        <div
-                                class="flex gap-3 rounded-sm border border-s-2 border-default px-4 py-3"
-                                :style="{
-                                    borderInlineStartColor: 'var(--ui-error)',
-                                    backgroundColor: 'color-mix(in oklab, var(--ui-error) 7%, transparent)',
-                                }"
-                        >
-                            <UIcon
-                                    aria-hidden="true"
-                                    class="mt-1 size-4 shrink-0"
-                                    name="i-lucide-circle-alert"
+                            <p
                                     :style="{color: 'var(--ui-error)'}"
-                            />
-                            <div class="min-w-0 flex-1 space-y-2 text-sm/7 text-default">
-                                <p>{{ t('settings.content.legalNotice') }}</p>
-                                <p>{{ t('settings.content.legalDisclaimer') }}</p>
-                            </div>
-                        </div>
+                                    class="font-mono text-[min(.75rem,4vw)] tracking-[0.2em] uppercase"
+                            >
+                                {{ t('settings.content.confirmEyebrow') }}
+                            </p>
+                            <h2 class="mt-2 font-display-sans text-[min(1.25rem,7vw)] font-bold text-highlighted">
+                                {{ t('settings.content.confirmTitle') }}
+                            </h2>
+                        </header>
 
-                        <UCheckbox
-                                v-model="acknowledged"
-                                :label="t('settings.content.acknowledge')"
-                                data-testid="nsfw-consent"
-                        />
+                        <div class="flex flex-col gap-4 p-[min(5vw,1.25rem)]">
+                            <div
+                                    :style="{
+                                        borderInlineStartColor: 'var(--ui-error)',
+                                        backgroundColor: 'color-mix(in oklab, var(--ui-error) 7%, transparent)',
+                                    }"
+                                    class="flex gap-3 border border-s-2 border-default p-[min(3vw,1rem)]"
+                            >
+                                <UIcon
+                                        :style="{color: 'var(--ui-error)'}"
+                                        aria-hidden="true"
+                                        class="mt-1 hidden size-4 shrink-0 sm:block"
+                                        name="i-lucide-circle-alert"
+                                />
+                                <div class="min-w-0 flex-1 space-y-2 text-sm leading-relaxed text-default">
+                                    <p>{{ t('settings.content.legalNotice') }}</p>
+                                    <p>{{ t('settings.content.legalDisclaimer') }}</p>
+                                </div>
+                            </div>
+
+                            <UCheckbox
+                                    v-model="acknowledged"
+                                    :label="t('settings.content.acknowledge')"
+                                    data-testid="nsfw-consent"
+                            />
+                        </div>
                     </div>
 
-                    <footer class="flex shrink-0 justify-end gap-2 border-t border-default px-5 py-4">
+                    <footer class="flex shrink-0 justify-end gap-2 border-t border-default p-[min(4vw,1rem)]">
                         <UButton
                                 autofocus
+                                class="min-h-11 px-[min(3vw,.75rem)]"
                                 color="neutral"
                                 variant="soft"
                                 @click="cancelConfirm"
@@ -161,6 +164,7 @@ function disableContent() {
                         </UButton>
                         <UButton
                                 :disabled="!acknowledged"
+                                class="min-h-11 px-[min(3vw,.75rem)]"
                                 color="error"
                                 @click="confirmEnable"
                         >

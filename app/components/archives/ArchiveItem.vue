@@ -7,38 +7,65 @@ defineProps<{
 </script>
 
 <template>
-    <li class="group flex items-baseline gap-4 py-3">
-        <time
-                :datetime="post.date"
-                class="w-8 shrink-0 font-mono text-sm tabular-nums text-muted"
-        >
+    <li>
+        <time :datetime="post.date" class="font-mono text-sm tabular-nums">
             {{ String(post.day).padStart(2, '0') }}
         </time>
 
         <NsfwRevealGuard
                 :id="nsfwIdentity(post)"
                 :nsfw="post.nsfw"
-                class="min-w-0 flex-1"
+                class="min-w-0"
                 mode="row"
         >
-            <NuxtLink
-                    :to="post.path"
-                    class="group flex items-baseline gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
+            <NuxtLink :to="post.path">
                 <NsfwBadge v-if="post.nsfw"/>
-
-                <span
-                        class="min-w-0 flex-1 line-clamp-2 font-medium text-highlighted transition-colors group-hover:text-primary md:line-clamp-1"
-                >
-                    {{ post.title }}
-                </span>
-
-                <UIcon
-                        aria-hidden="true"
-                        class="size-4 shrink-0 text-dimmed opacity-0 transition-opacity group-hover:opacity-100"
-                        name="i-lucide-arrow-right"
-                />
+                <span class="min-w-0 flex-1 text-balance wrap-anywhere">{{ post.title }}</span>
+                <AppLinkArrow class="arrow" horizontal/>
             </NuxtLink>
         </NsfwRevealGuard>
     </li>
 </template>
+
+<style scoped>
+li {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    color: var(--poster-ink);
+}
+
+li + li {
+    border-top: 1px solid var(--poster-line);
+}
+
+time {
+    padding-top: 1.45rem;
+}
+
+a {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding-block: 1.25rem;
+    color: inherit;
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+@container (width < 28rem) {
+    li {
+        grid-template-columns: 1.75rem minmax(0, 1fr);
+    }
+
+    time {
+        padding-top: 1.375rem;
+    }
+}
+
+@container (width < 22rem) {
+    .arrow {
+        display: none;
+    }
+}
+</style>

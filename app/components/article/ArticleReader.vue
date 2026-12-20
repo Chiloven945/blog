@@ -25,6 +25,38 @@ const props = defineProps<{
 
 const {t} = useI18n()
 
+function containsLink(node: unknown): boolean {
+    return Array.isArray(node) && (node[0] === 'a' || node.slice(2).some(containsLink))
+}
+
+const content = computed(() => {
+    const {article} = props
+    const nodes = article.body?.value
+    if (!Array.isArray(nodes)) {
+        return {article}
+    }
+
+    const [first] = nodes
+    const repeatTitle = Array.isArray(first) && first[0] === 'h1' && first.length === 3 && first[2] === article.title
+    const value = (repeatTitle
+        ? nodes.slice(1)
+        : nodes).map(node => {
+        if (!Array.isArray(node) || !['h2', 'h3', 'h4'].includes(node[0]) || !containsLink(node)) {
+            return node
+        }
+
+        const [tag, attrs, ...children] = node
+        return [tag, {...attrs, anchor: false}, ...children]
+    })
+
+    return {
+        headingId: repeatTitle && typeof first[1]?.id === 'string'
+            ? first[1].id
+            : undefined,
+        article: {...article, body: {...article.body, value}},
+    }
+})
+
 const tocLinks = computed(() =>
     props.article.body?.toc?.links ?? []
 )
@@ -35,21 +67,23 @@ const showToc = computed(() =>
 
 <template>
     <article class="article-shell mx-auto">
-        <ArticleHeader :article="article" :reading-time="readingTime"/>
+        <ArticleHeader
+                :article="article" :heading-id="content.headingId"
+                :reading-time="readingTime"/>
 
         <figure v-if="article.cover" class="mt-8">
             <img
                     v-if="article.nsfw"
                     :alt="article.coverAlt || article.title"
                     :src="article.cover"
-                    class="w-full rounded-sm border border-default"
+                    class="w-full"
                     loading="lazy"
             >
             <NuxtImg
                     v-else
                     :alt="article.coverAlt || article.title"
                     :src="article.cover"
-                    class="w-full rounded-sm border border-default"
+                    class="w-full"
                     format="webp"
                     height="720"
                     loading="lazy"
@@ -72,7 +106,7 @@ const showToc = computed(() =>
                 class="mt-10"
         >
             <div :class="showToc ? '' : 'mx-auto'" class="article-column min-w-0">
-                <ArticleBody :article="article"/>
+                <ArticleBody :article="content.article"/>
 
                 <PostLicense :license="article.license"/>
 
@@ -84,7 +118,7 @@ const showToc = computed(() =>
                         v-if="article.comments !== false"
                         class="mt-12 border-t border-default pt-6"
                 >
-                    <h2 class="font-mono text-xs tracking-[0.2em] text-muted uppercase">
+                    <h2 class="section-label">
                         {{ t('post.comments') }}
                     </h2>
 

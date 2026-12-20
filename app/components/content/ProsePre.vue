@@ -26,6 +26,7 @@ const props = withDefaults(
 
 const copied = ref(false)
 const preRef = ref<HTMLElement | null>(null)
+const scrollable = ref(true)
 
 const label = computed(() => props.filename || props.language || 'text')
 const showHeader = computed(() => !props.hideHeader && Boolean(label.value))
@@ -33,9 +34,27 @@ const showCopy = computed(() => props.copy !== false)
 const isMermaid = computed(() => props.language.toLowerCase() === 'mermaid')
 
 let timer: ReturnType<typeof setTimeout> | undefined
+let observer: ResizeObserver | undefined
+
+onMounted(() => {
+    const pre = preRef.value
+    if (!pre || typeof ResizeObserver === 'undefined') return
+
+    const measure = () => {
+        scrollable.value = pre.scrollWidth > pre.clientWidth
+    }
+    observer = new ResizeObserver(measure)
+    observer.observe(pre)
+    void document.fonts.ready.then(measure)
+})
+
+onBeforeUnmount(() => {
+    observer?.disconnect()
+    clearTimeout(timer)
+})
 
 async function copyCode() {
-    const text = props.code ?? preRef.value?.textContent ?? ''
+    const text = props.code || preRef.value?.textContent || ''
     try {
         await navigator.clipboard.writeText(text)
         copied.value = true
@@ -82,7 +101,7 @@ async function copyCode() {
                 v-else-if="showCopy"
                 :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
                 aria-label="Copy code"
-                class="absolute inset-e-2 top-2 z-10 opacity-0 transition group-hover:opacity-100"
+                class="absolute inset-e-2 top-2 z-10 opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100"
                 color="neutral"
                 size="xs"
                 variant="outline"
@@ -91,7 +110,8 @@ async function copyCode() {
 
         <pre
                 ref="preRef"
-                class="prose-pre__pre m-0 overflow-x-auto rounded-sm border border-default bg-muted px-4 py-3 font-mono text-sm/6 whitespace-pre"
+                :tabindex="scrollable ? 0 : undefined"
+                class="prose-pre__pre m-0 overflow-x-auto rounded-sm border border-default bg-default px-4 py-3 font-mono text-sm/6 whitespace-pre"
                 v-bind="$attrs"
         ><slot/></pre>
     </div>

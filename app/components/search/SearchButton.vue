@@ -12,13 +12,17 @@ const {open} = useSearchModal()
 </script>
 
 <template>
-    <UButton
-            :aria-label="t('nav.search')"
-            :size="size"
-            :square="square"
-            color="neutral"
-            icon="i-lucide-search"
-            variant="ghost"
-            @click="open()"
-    />
+    <UTooltip :kbds="['meta', 'K']" :text="t('nav.search')">
+        <UButton
+                :aria-label="t('nav.search')"
+                :size="size"
+                :square="square"
+                aria-haspopup="dialog"
+                aria-keyshortcuts="Control+k Meta+k"
+                color="neutral"
+                icon="i-lucide-search"
+                variant="ghost"
+                @click="open()"
+        />
+    </UTooltip>
 </template>

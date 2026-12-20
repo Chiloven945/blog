@@ -21,7 +21,7 @@ function collectText(html: string) {
             const classes = node.attrs.find(attr => attr.name === 'class')?.value.split(/\s+/) ?? []
             if (classes.includes('font-display-serif')) {
                 face = 'serif'
-            } else if (classes.includes('font-mono') || classes.includes('home-kicker')) {
+            } else if (classes.includes('font-mono') || classes.includes('poster-kicker')) {
                 face = 'mono'
             } else if (classes.includes('font-display-sans')) {
                 face = 'sans'

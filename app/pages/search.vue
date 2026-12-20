@@ -7,6 +7,7 @@ const {t} = useI18n()
 const route = useRoute()
 const router = useRouter()
 const {query, results, status, ensureIndex} = useSearch()
+const searchInput = useTemplateRef<{ focus: () => void }>('searchInput')
 
 const terms = computed(() => tokenizeSearchQuery(query.value))
 const hasQuery = computed(() => query.value.trim().length > 0)
@@ -59,6 +60,11 @@ usePageMeta({
     description: () => t('search.description'),
 })
 
+function retry() {
+    searchInput.value?.focus()
+    void ensureIndex()
+}
+
 function select(item: SearchResultItem) {
     navigateTo(item.anchor
         ? `${item.path}#${item.anchor}`
@@ -68,71 +74,98 @@ function select(item: SearchResultItem) {
 
 <template>
     <div>
-        <header class="border-b border-default pb-8">
-            <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">{{
-                    t('search.label')
-                }}</p>
-            <h1 class="mt-3 font-display-sans text-3xl font-bold tracking-tight text-highlighted sm:text-4xl">
-                {{ t('search.title') }}
-            </h1>
-            <p class="mt-3 max-w-2xl text-base/7 text-muted">{{ t('search.description') }}</p>
-        </header>
+        <AppPageBanner section="search"/>
 
-        <div class="mt-6 max-w-2xl">
+        <div class="search-query">
             <SearchInput
+                    ref="searchInput"
                     v-model="query"
                     :placeholder="t('search.placeholder')"
-                    variant="outline"
             />
         </div>
 
-        <section class="mt-10 max-w-3xl" data-testid="search-page-results">
-            <div
-                    v-if="status === 'loading'"
-                    class="flex items-center justify-center gap-2 rounded-sm border border-dashed border-default px-6 py-16 text-center text-sm text-muted"
-            >
-                <UIcon class="size-4 animate-spin" name="i-lucide-loader-circle"/>
-                {{ t('search.loading') }}
-            </div>
-
-            <div
-                    v-else-if="!hasQuery"
-                    class="rounded-sm border border-dashed border-default px-6 py-16 text-center"
-            >
-                <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">
-                    {{ t('search.emptyEyebrow') }}
-                </p>
-                <p class="mt-3 text-lg font-bold text-highlighted">{{ t('search.startTyping') }}</p>
-            </div>
-
-            <div
-                    v-else-if="!results.length"
-                    class="rounded-sm border border-dashed border-default px-6 py-16 text-center"
-            >
-                <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">
-                    {{ t('search.emptyEyebrow') }}
-                </p>
-                <p class="mt-3 text-lg font-bold text-highlighted">{{
-                        t('search.noResults', {query: query.trim()})
-                    }}</p>
-            </div>
-
-            <template v-else>
-                <p class="border-b border-default pb-2 font-mono text-xs tracking-[0.15em] text-dimmed uppercase">
+        <section class="mt-10 max-w-4xl md:ml-[8%]" data-testid="search-page-results">
+            <div role="status">
+                <div v-if="status === 'error'" class="empty-panel">
+                    <p class="text-lg font-bold text-highlighted">{{ t('search.loadError') }}</p>
+                    <UButton class="mt-3" @click="retry">{{ t('search.retry') }}</UButton>
+                </div>
+                <div
+                        v-else-if="hasQuery && status === 'loading'"
+                        class="empty-panel flex items-center justify-center gap-2 text-sm text-muted"
+                >
+                    <UIcon class="size-4 animate-spin" name="i-lucide-loader-circle"/>
+                    {{ t('search.loading') }}
+                </div>
+                <div v-else-if="!results.length" class="empty-panel">
+                    <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">
+                        {{ t('search.emptyEyebrow') }}
+                    </p>
+                    <p class="mt-3 text-lg font-bold text-highlighted">
+                        {{
+                            hasQuery
+                                    ? t('search.noResults', {query: query.trim()})
+                                    : t('search.startTyping')
+                        }}
+                    </p>
+                </div>
+                <p v-else class="section-label">
                     {{ t('search.results', {count: results.length}) }}
                 </p>
+            </div>
 
-                <div class="mt-4 divide-y divide-default">
-                    <SearchResult
-                            v-for="(item, index) in results"
-                            :key="item.id"
-                            :index="index"
-                            :item="item"
-                            :terms="terms"
-                            @select="select(item)"
-                    />
-                </div>
-            </template>
+            <div v-if="results.length" class="mt-4 divide-y divide-default">
+                <SearchResult
+                        v-for="(item, index) in results"
+                        :key="item.id"
+                        :index="index"
+                        :item="item"
+                        :terms="terms"
+                        @select="select(item)"
+                />
+            </div>
         </section>
     </div>
 </template>
+
+<style scoped>
+.search-query {
+    width: min(92%, 56rem);
+    position: relative;
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+    padding: .7rem;
+    background-color: var(--poster-sky);
+    border-block-end: .3rem solid var(--poster-blue);
+    transition: border-color var(--duration-base);
+}
+
+.search-query::before,
+.search-query::after {
+    content: "";
+    position: absolute;
+    inset: 0 100% -.3rem -50vw;
+    background: var(--poster-blue);
+}
+
+.search-query::after {
+    inset: auto auto -.3rem 100%;
+    width: 7%;
+    height: 75%;
+    background: var(--poster-yellow);
+    transform-origin: bottom;
+    transition: transform .45s var(--ease-spring);
+}
+
+.search-query:focus-within {
+    border-color: var(--poster-yellow);
+}
+
+.search-query:focus-within::after {
+    transform: scaleY(1.6);
+}
+
+.search-query :deep(input) {
+    padding-block: .8rem;
+    font-size: 1.1rem;
+}
+</style>

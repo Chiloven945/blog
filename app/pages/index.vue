@@ -26,7 +26,7 @@ const {latestArticles, latestNovels} = await useHomeData()
 </script>
 
 <template>
-    <div v-if="profile" class="home-page">
+    <div v-if="profile" class="home-page" data-replay>
         <HomeHeroMosaic :profile="profile"/>
         <HomeIdentityRegister
                 :names="profile.names"
@@ -37,8 +37,8 @@ const {latestArticles, latestNovels} = await useHomeData()
                 :languages="profile.languages"
         />
         <HomeArticleStrip :articles="latestArticles"/>
-        <HomeInterestWall :interests="profile.interests"/>
         <HomeNovelSpread :novels="latestNovels"/>
+        <HomeInterestWall :interests="profile.interests"/>
         <HomeTryingPoster
                 :notes="profile.notes"
                 :trying="profile.trying"

@@ -112,6 +112,7 @@
     "all": "All",
     "subtypeLabel": "Type",
     "statusLabel": "Status",
+    "latest": "Latest work",
     "currentlyWriting": "Currently writing",
     "recent": "Recent works",
     "series": "Series",
@@ -123,7 +124,7 @@
     "label": "TAGS / 006",
     "title": "Tags",
     "description": "Free-form tags across articles and novels.",
-    "entries": "{count} entries",
+    "entries": "{count} entry | {count} entries",
     "articles": "Articles",
     "novels": "Novels",
     "backToTags": "All tags",
@@ -218,11 +219,13 @@
     "error": "This diagram could not be rendered. Its source is shown above."
   },
   "search": {
-    "label": "SEARCH / 003",
+    "label": "SEARCH / 007",
     "title": "Search",
     "description": "Find keywords across posts and pages in the current language.",
-    "placeholder": "Search posts and pages…",
-    "loading": "Building the index…",
+    "placeholder": "Search the site…",
+    "loading": "Loading the search index…",
+    "loadError": "Couldn’t load the search index.",
+    "retry": "Retry",
     "emptyEyebrow": "EMPTY / 000",
     "startTyping": "Type a keyword to start searching.",
     "noResults": "No results for “{query}”.",
@@ -250,6 +253,16 @@
     }
   },
   "home": {
+    "names": "Aliases",
+    "facts": "About me",
+    "languages": "Languages",
+    "articles": "Latest posts",
+    "fiction": "Latest stories",
+    "interests": "Hobbies",
+    "trying": "In progress",
+    "stats": "Activity",
+    "tools": "Toolkit",
+    "contact": "Get in touch",
     "noArticles": "No articles yet."
   },
   "post": {

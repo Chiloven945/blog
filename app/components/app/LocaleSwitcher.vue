@@ -1,11 +1,9 @@
 <script lang="ts" setup>
 withDefaults(defineProps<{
     square?: boolean
-    hideChevron?: boolean
     size?: 'sm' | 'md' | 'lg'
 }>(), {
     square: false,
-    hideChevron: false,
     size: 'md',
 })
 
@@ -46,12 +44,12 @@ const current = computed(() => availability.value.find(item => item.current)?.na
                 :aria-label="t('common.language')"
                 :size="size"
                 :square="square"
-                :trailing-icon="square || hideChevron ? undefined : 'i-lucide-chevron-down'"
+                :trailing-icon="square ? undefined : 'i-lucide-chevron-down'"
                 color="neutral"
                 icon="i-lucide-languages"
                 variant="ghost"
         >
-            <span v-if="!square" class="hidden xl:inline">{{ current }}</span>
+            <span v-if="!square">{{ current }}</span>
         </UButton>
     </UDropdownMenu>
 </template>

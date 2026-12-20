@@ -11,32 +11,20 @@ export default defineAppConfig({
             neutral: 'zinc',
         },
 
-        // Sharper radii than Nuxt UI defaults.
-        button: {
+        slideover: {
             slots: {
-                base: (base: string) => base.replace('rounded-md', 'rounded-sm'),
-            },
-        },
-        input: {
-            slots: {
-                base: (base: string) => base.replace('rounded-md', 'rounded-sm'),
-            },
-        },
-        card: {
-            slots: {
-                root: (base: string) => base.replace('rounded-lg', 'rounded-sm'),
-            },
-        },
-        modal: {
-            slots: {
-                content: (base: string) => base.replace('rounded-lg', 'rounded-md'),
+                header: 'panel-heading',
+                title: 'text-xl text-inherit',
+                description: 'text-inherit',
+                close: 'panel-close',
             },
         },
 
         // Prose: quiet editorial defaults, sharper radii.
         prose: {
             blockquote: {
-                base: (base: string) => base.replace('border-s-4', 'border-s-2').replace('italic', 'not-italic'),
+                base: (base: string) => base.replace('border-s-4', 'border-s-2')
+                    .replace('italic', 'not-italic'),
             },
             table: {
                 slots: {

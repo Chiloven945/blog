@@ -21,18 +21,18 @@ const variantClass = computed(() => {
         case 'rail':
             return 'size-10 justify-center rounded-sm'
         case 'dock':
-            return 'h-10 gap-2 rounded-sm px-3 text-sm'
+            return 'h-10 min-w-0 grow justify-center gap-2 rounded-sm text-sm'
         case 'row':
-            return 'w-full gap-3 rounded-sm px-3 py-2.5 text-sm'
+            return 'w-full min-h-11 gap-3 rounded-sm px-3 py-2.5 text-sm'
         default:
-            return 'min-w-0 flex-1 flex-col gap-0.5 rounded-sm py-1.5 text-[0.6875rem]'
+            return 'min-w-0 flex-1 flex-col gap-0.5 rounded-sm py-1.5 text-[min(.75rem,3.8vw)]'
     }
 })
 
 const stateClass = computed(() => {
     if (props.active) {
         return props.indicator
-            ? 'text-inverted'
+            ? 'text-(--poster-white)'
             : 'bg-primary text-inverted'
     }
 
@@ -46,11 +46,11 @@ const stateClass = computed(() => {
 const labelClass = computed(() => {
     switch (props.variant) {
         case 'rail':
-            return 'pointer-events-none absolute left-full top-1/2 z-10 ml-2 -translate-y-1/2 whitespace-nowrap rounded-sm border border-default bg-default px-2 py-1 text-xs text-highlighted opacity-0 shadow-sm transition-ui group-hover:opacity-100 group-focus-visible:opacity-100'
+            return 'sr-only'
         case 'dock':
-            return 'pointer-events-none absolute left-1/2 top-full z-10 mt-2 -translate-x-1/2 whitespace-nowrap rounded-sm border border-default bg-default px-2 py-1 text-xs text-highlighted opacity-0 shadow-sm transition-ui group-hover:opacity-100 group-focus-visible:opacity-100 lg:static lg:mt-0 lg:translate-x-0 lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:text-sm lg:text-inherit lg:opacity-100 lg:shadow-none'
+            return 'dock-label'
         default:
-            return 'truncate'
+            return 'max-w-full truncate'
     }
 })
 </script>
@@ -64,7 +64,7 @@ const labelClass = computed(() => {
             :data-nav-key="item.key"
             :to="item.to"
     >
-        <UIcon v-if="item.icon" class="size-5 shrink-0" :name="item.icon"/>
+        <UIcon v-if="item.icon" :name="item.icon" class="size-5 shrink-0"/>
         <span :class="labelClass">{{ item.label }}</span>
     </NuxtLink>
 
@@ -76,7 +76,30 @@ const labelClass = computed(() => {
             :data-nav-key="item.key"
             :title="`${item.label} · ${t('common.comingSoon')}`"
     >
-        <UIcon v-if="item.icon" class="size-5 shrink-0" :name="item.icon"/>
+        <UIcon v-if="item.icon" :name="item.icon" class="size-5 shrink-0"/>
         <span :class="labelClass">{{ item.label }}</span>
     </span>
 </template>
+
+<style scoped>
+@container (width < 51rem) {
+    .dock-label {
+        position: absolute;
+        top: calc(100% + .5rem);
+        z-index: 1;
+        pointer-events: none;
+        font-size: .75rem;
+        padding: .25rem .5rem;
+        white-space: nowrap;
+        color: var(--poster-ink);
+        background: var(--poster-paper);
+        border: 1px solid var(--poster-line);
+        opacity: 0;
+        transition: opacity var(--duration-base);
+    }
+
+    :is(:hover, :focus-visible) > .dock-label {
+        opacity: 1;
+    }
+}
+</style>

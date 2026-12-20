@@ -35,6 +35,7 @@ async function copyLink() {
 }
 
 function backToTop() {
+    document.getElementById('main')?.focus({preventScroll: true})
     window.scrollTo({
         top: 0,
         behavior: prefersReducedMotion()
@@ -46,10 +47,12 @@ function backToTop() {
 onMounted(() => {
     updateProgress()
     window.addEventListener('scroll', updateProgress, {passive: true})
+    window.addEventListener('resize', updateProgress)
 })
 
 onBeforeUnmount(() => {
     window.removeEventListener('scroll', updateProgress)
+    window.removeEventListener('resize', updateProgress)
 })
 </script>
 
@@ -59,21 +62,19 @@ onBeforeUnmount(() => {
     >
         <!-- Pinned top: tools, progress and the contents label. -->
         <div class="shrink-0">
-            <div
-                    class="flex items-center justify-between font-mono text-xs tracking-[0.2em] text-muted uppercase"
-            >
-                <span>{{ t('articles.tools') }}</span>
-                <span class="tabular-nums">{{ Math.round(progress) }}%</span>
+            <div class="flex items-center justify-between">
+                <span class="section-label">{{ t('articles.tools') }}</span>
+                <span class="font-mono text-xs tabular-nums">{{ Math.round(progress) }}%</span>
             </div>
 
-            <div class="mt-2 h-0.5 w-full bg-elevated">
+            <div class="mt-2 h-1 w-full bg-elevated">
                 <div
-                        :style="{width: `${progress}%`}"
-                        class="h-full bg-primary transition-[width] duration-150"
+                        :style="{transform: `scaleX(${progress / 100})`}"
+                        class="h-full origin-left bg-primary transition-transform duration-150"
                 />
             </div>
 
-            <p class="mt-6 font-mono text-xs tracking-[0.2em] text-muted uppercase">
+            <p class="section-label mt-6">
                 {{ t('post.toc') }}
             </p>
         </div>

@@ -23,11 +23,11 @@ function isExternal(url: string): boolean {
                     © {{ siteConfig.since }}–{{ year }} {{ siteConfig.author }}
                 </p>
 
-                <div class="mt-6 flex items-start gap-3">
+                <div class="mt-6 flex flex-wrap items-start gap-3">
                     <a
                             :aria-label="t('license.badgeAlt')"
                             :href="cc.url"
-                            class="shrink-0"
+                            class="tap-target shrink-0"
                             rel="noopener noreferrer"
                             target="_blank"
                     >
@@ -41,7 +41,7 @@ function isExternal(url: string): boolean {
                         >
                     </a>
 
-                    <div class="max-w-md text-xs leading-relaxed opacity-70">
+                    <div class="max-w-md flex-[1_1_15rem] text-sm leading-relaxed opacity-85">
                         <p>{{ t('license.siteLabel') }}</p>
                         <p class="mt-1">{{ t('license.siteNote') }}</p>
                     </div>
@@ -49,9 +49,9 @@ function isExternal(url: string): boolean {
             </div>
 
             <div class="lg:col-span-5">
-                <p class="home-kicker opacity-60">{{ t('common.links') }}</p>
+                <p class="poster-kicker opacity-80">{{ t('common.links') }}</p>
 
-                <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2">
+                <ul class="mt-2 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-x-6">
                     <li
                             v-for="link in featured"
                             :key="link.id"
@@ -60,7 +60,7 @@ function isExternal(url: string): boolean {
                                 :href="localizeInternalUrl(link.url, locale)"
                                 :rel="isExternal(link.url) ? 'noopener noreferrer' : undefined"
                                 :target="isExternal(link.url) ? '_blank' : undefined"
-                                class="text-sm opacity-85 transition-opacity hover:opacity-100 hover:underline"
+                                class="inline-flex min-h-11 items-center text-sm opacity-90 transition-opacity hover:opacity-100 hover:underline"
                         >
                             {{ link.label }}
                         </a>
@@ -70,3 +70,17 @@ function isExternal(url: string): boolean {
         </div>
     </footer>
 </template>
+
+<style scoped>
+.app-footer {
+    overflow-wrap: anywhere;
+}
+
+a {
+    scroll-margin-block: 6rem;
+}
+
+a:focus-visible {
+    outline-color: var(--poster-yellow);
+}
+</style>

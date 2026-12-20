@@ -2,17 +2,23 @@
 import type {FriendItem} from '#shared/types/content'
 import FriendGrid from '~/components/friends/FriendGrid.vue'
 import FriendInvite from '~/components/friends/FriendInvite.vue'
+import {seededShuffle} from '~/utils/shuffle'
 
 const {t} = useI18n()
 
 const {data} = await useAsyncData('friends-page', () => queryCollection('friends').first())
+const visitSeed = ref<number>()
+
+onMounted(() => {
+    visitSeed.value = Math.floor(Math.random() * 2 ** 32)
+})
 
 const friends = computed<FriendItem[]>(() => {
     const items = (data.value?.items ?? []) as FriendItem[]
 
-    return items
-        .slice()
-        .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name))
+    return visitSeed.value === undefined
+        ? items
+        : seededShuffle(items, visitSeed.value)
 })
 
 usePageMeta({
@@ -22,31 +28,31 @@ usePageMeta({
 </script>
 
 <template>
-    <div>
-        <header class="max-w-2xl">
-            <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">
-                {{ t('friends.label') }}
-            </p>
-            <h1 class="mt-3 text-3xl font-bold tracking-tight text-highlighted sm:text-4xl">
-                {{ t('friends.title') }}
-            </h1>
-            <p class="mt-3 text-base/7 text-muted">{{ t('friends.description') }}</p>
-        </header>
+    <div class="@container">
+        <AppPageBanner section="friends"/>
+        <FriendGrid
+                v-if="friends.length" :class="{'awaiting-shuffle': visitSeed === undefined}"
+                :friends="friends"/>
 
-        <div v-if="friends.length" class="mt-10">
-            <FriendGrid :friends="friends"/>
-        </div>
-
-        <div
-                v-else
-                class="mt-10 rounded-sm border border-dashed border-default px-6 py-16 text-center"
-        >
-            <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">
-                {{ t('friends.emptyEyebrow') }}
-            </p>
+        <div v-else class="empty-panel mt-10">
+            <p class="section-label justify-center">{{ t('friends.emptyEyebrow') }}</p>
             <p class="mt-3 text-lg font-bold text-highlighted">{{ t('friends.empty') }}</p>
         </div>
 
         <FriendInvite/>
     </div>
 </template>
+
+<style scoped>
+@media screen and (scripting: enabled) {
+    .awaiting-shuffle {
+        animation: show-fallback 1.5s step-end !important;
+    }
+}
+
+@keyframes show-fallback {
+    from {
+        visibility: hidden;
+    }
+}
+</style>

@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import NovelProgress from './NovelProgress.vue'
+
 defineProps<{
     readingMode: boolean
 }>()
@@ -25,7 +27,7 @@ const sheetOpen = ref(false)
                     variant="outline"
             />
             <template #content>
-                <div class="w-80 p-4">
+                <div class="max-h-(--reka-popover-content-available-height) w-80 overflow-y-auto overscroll-contain p-4">
                     <NovelReadingSettings
                             :include-width="true"
                             :reading-mode="readingMode"
@@ -47,21 +49,13 @@ const sheetOpen = ref(false)
         />
     </div>
 
-    <!-- Mobile: a reading-mode toggle and the settings trigger. They rise
-         into the freed space once reading mode hides the bottom dock. -->
-    <div
-            :class="readingMode
-                ? 'bottom-[calc(1rem+env(safe-area-inset-bottom))]'
-                : 'bottom-[calc(5.5rem+env(safe-area-inset-bottom))]'"
-            class="novel-reading-controls fixed right-4 z-40 flex items-center gap-2 lg:hidden"
-    >
+    <div class="novel-reading-controls fixed inset-x-0 bottom-0 z-40 flex items-center gap-2 border-t border-default bg-default px-4 pt-2 lg:contents">
+        <NovelProgress/>
+
         <button
                 :aria-label="readingMode ? t('novel.reading.exit') : t('novel.reading.readingMode')"
                 :aria-pressed="readingMode"
-                :class="readingMode
-                    ? 'border-primary bg-primary text-inverted'
-                    : 'border-default bg-default text-highlighted hover:bg-elevated'"
-                class="focus-ring flex size-11 items-center justify-center rounded-md border shadow-sm transition-ui"
+                class="focus-ring flex size-11 items-center justify-center border border-default lg:hidden"
                 type="button"
                 @click="emit('toggle-reading-mode')"
         >
@@ -73,7 +67,7 @@ const sheetOpen = ref(false)
 
         <button
                 :aria-label="t('novel.reading.settings')"
-                class="focus-ring flex size-11 items-center justify-center rounded-md border border-default bg-default text-highlighted shadow-sm transition-ui hover:bg-elevated"
+                class="focus-ring flex size-11 items-center justify-center border border-default lg:hidden"
                 type="button"
                 @click="sheetOpen = true"
         >
@@ -85,7 +79,6 @@ const sheetOpen = ref(false)
             v-model:open="sheetOpen"
             :description="t('novel.reading.settingsHint')"
             :title="t('novel.reading.settings')"
-            :ui="{content: 'rounded-t-md'}"
             side="bottom"
     >
         <template #body>

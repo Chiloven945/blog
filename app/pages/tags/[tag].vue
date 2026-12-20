@@ -31,27 +31,25 @@ usePageMeta({
 
 <template>
     <div>
-        <header class="border-b border-default pb-8">
-            <NuxtLink
-                    :to="localePath('/tags')"
-                    class="tap-target focus-ring rounded-xs font-mono text-xs tracking-[0.2em] text-muted uppercase transition-colors hover:text-primary"
-            >
-                {{ t('tags.backToTags') }}
-            </NuxtLink>
-
-            <h1 class="mt-4 font-display-sans text-4xl font-bold tracking-tight wrap-break-word text-highlighted">
-                #{{ label }}
-            </h1>
-
-            <p class="mt-3 font-mono text-sm text-muted">
-                {{ t('tags.entries', {count: tag?.count ?? 0}) }}
-            </p>
-        </header>
+        <AppPageBanner
+                :description="t('tags.entries', {count: tag?.count ?? 0})"
+                :title="`#${label}`"
+                section="tags"
+        >
+            <template #label>
+                <NuxtLink
+                        :to="localePath('/tags')"
+                        class="tap-target inline-flex items-center gap-2 text-inherit">
+                    <AppLinkArrow back horizontal/>
+                    {{ t('tags.backToTags') }}
+                </NuxtLink>
+            </template>
+        </AppPageBanner>
 
         <section v-if="entries.articles.length" class="mt-12">
-            <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">
-                {{ t('tags.articles') }} / {{ entries.articles.length }}
-            </p>
+            <h2 class="section-label">{{ t('tags.articles') }}&emsp;{{
+                    entries.articles.length
+                }}</h2>
 
             <ol class="mt-4">
                 <ArticleIndexRow
@@ -64,26 +62,20 @@ usePageMeta({
         </section>
 
         <section v-if="entries.novels.length" class="mt-14">
-            <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">
-                {{ t('tags.novels') }} / {{ entries.novels.length }}
-            </p>
+            <h2 class="section-label">{{ t('tags.novels') }}&emsp;{{ entries.novels.length }}</h2>
 
-            <div class="mt-4 border-t border-default">
+            <div class="mt-4">
                 <NovelCard
-                        v-for="novel in entries.novels"
+                        v-for="(novel, index) in entries.novels"
                         :key="novel.path"
+                        :index="index"
                         :novel="novel"
                 />
             </div>
         </section>
 
-        <div
-                v-if="!hasEntries"
-                class="mt-10 rounded-sm border border-dashed border-default px-6 py-16 text-center"
-        >
-            <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">
-                {{ t('tags.emptyEyebrow') }}
-            </p>
+        <div v-if="!hasEntries" class="empty-panel mt-10">
+            <p class="section-label justify-center">{{ t('tags.emptyEyebrow') }}</p>
             <p class="mt-3 text-lg font-bold text-highlighted">{{ t('tags.empty') }}</p>
             <p class="mt-2 text-sm text-muted">{{ t('tags.emptyDescription') }}</p>
         </div>

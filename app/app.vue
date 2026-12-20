@@ -6,18 +6,6 @@ const {t, locale} = useI18n()
 const route = useRoute()
 const head = useLocaleHead({seo: false})
 
-const {isOpen: searchOpen, toggle: toggleSearch} = useSearchModal()
-const {isOpen: settingsOpen} = useSettingsModal()
-const loadSearch = computed<boolean>(loaded => loaded || searchOpen.value)
-const loadSettings = computed<boolean>(loaded => loaded || settingsOpen.value)
-
-function onGlobalKeydown(event: KeyboardEvent) {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault()
-        toggleSearch()
-    }
-}
-
 // Restore the NSFW preference after hydration. The state is shared via
 // `useState`, so the settings UI and NSFW surfaces read the same values.
 useNsfwPreferences()
@@ -30,11 +18,7 @@ useNsfwContentIndex()
 // protected path was requested, and the reader opts in from Settings -> Content.
 const {handle: handleNsfwHandoff} = useNsfwLinkHandoff()
 
-onMounted(() => {
-    window.addEventListener('keydown', onGlobalKeydown)
-    handleNsfwHandoff()
-})
-onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKeydown))
+onMounted(() => handleNsfwHandoff())
 
 watch(() => route.query.nsfw, () => {
     handleNsfwHandoff()
@@ -59,7 +43,8 @@ useHead(() => ({
             href: '/favicon-32.png',
         },
         {
-            rel: 'alternate icon',
+            rel: 'icon',
+            type: 'image/x-icon',
             href: '/favicon.ico',
         },
         {
@@ -77,13 +62,6 @@ useHead(() => ({
         // pages/novels/[slug].vue).
         fontPreloadLink(resolveFontFiles(locale.value).sans),
     ],
-    // Reveal animation is an enhancement: without JS the content must still
-    // be visible. The directive reveals it when JS is on.
-    noscript: [
-        {
-            innerHTML: '<style>.reveal{opacity:1!important;transform:none!important}</style>',
-        },
-    ],
 }))
 </script>
 
@@ -95,7 +73,6 @@ useHead(() => ({
             <NuxtPage/>
         </NuxtLayout>
 
-        <LazySearchModal v-if="loadSearch"/>
-        <LazySettingsModal v-if="loadSettings"/>
+        <AppOverlays/>
     </UApp>
 </template>

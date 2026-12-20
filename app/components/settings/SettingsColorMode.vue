@@ -9,9 +9,9 @@ const options = computed(() => [
 ])
 
 const tabUi = {
-    list: 'w-auto rounded-sm',
-    indicator: 'rounded-sm shadow-none',
-    trigger: 'rounded-sm',
+    list: 'w-full',
+    indicator: 'shadow-none',
+    trigger: 'min-h-11',
 } as const
 </script>
 

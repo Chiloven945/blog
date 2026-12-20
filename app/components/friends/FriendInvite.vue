@@ -5,97 +5,112 @@ const entry = {
     url: 'https://www.chiloven.top',
     avatar: 'https://www.chiloven.top/avatar.png',
     name: 'Chiloven945',
-    color: '#527398',
+    color: '#2855a0',
     blog: "Chiloven's Blog",
     desc: '幻想慘死於現實麾下，愛昰墓誌銘。',
 } as const
-
-const host = entry.url.replace(/^https?:\/\//, '')
-const avatarSrc = '/avatar.png'
 </script>
 
 <template>
-    <section v-reveal class="reveal mt-16 border-t border-default pt-10">
-        <header class="max-w-2xl">
-            <h2 class="text-2xl font-bold tracking-tight text-highlighted">
-                {{ t('friends.invite.title') }}
-            </h2>
-            <p class="mt-3 text-sm/6 text-muted">{{ t('friends.invite.description') }}</p>
+    <section v-reveal class="invite reveal">
+        <header>
+            <h2>{{ t('friends.invite.title') }}</h2>
+            <p class="mt-4 text-base/7">{{ t('friends.invite.description') }}</p>
         </header>
 
-        <article
-                class="group relative mt-6 overflow-hidden rounded-sm border border-default bg-default p-6 transition-ui hover:border-primary"
-        >
-            <span
-                    aria-hidden="true"
-                    class="absolute inset-y-0 left-0 w-1"
-                    :style="{backgroundColor: entry.color}"
-            />
-
-            <div class="flex items-start gap-5">
-                <img
-                        :alt="entry.name"
-                        :src="avatarSrc"
-                        class="size-16 shrink-0 rounded-sm border border-default object-cover"
-                        height="180"
+        <article>
+            <div class="flex flex-wrap items-center gap-5">
+                <NuxtImg
+                        alt=""
+                        class="size-20 shrink-0"
+                        format="webp"
+                        height="96"
                         loading="lazy"
-                        referrerpolicy="no-referrer"
-                        width="180"
-                >
-
-                <div class="min-w-0 flex-1">
-                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <h3 class="text-lg font-bold text-highlighted">{{ entry.name }}</h3>
-                        <span
-                                class="rounded-full border border-default px-2 py-0.5 font-mono text-[10px] tracking-[0.15em] text-muted uppercase"
-                        >
-                            {{ entry.blog }}
-                        </span>
-                    </div>
-                    <p class="mt-2 text-sm/6 text-muted">{{ entry.desc }}</p>
+                        src="/avatar.png"
+                        width="96"
+                />
+                <div class="min-w-0 grow basis-36">
+                    <h3 class="text-2xl text-inherit">{{ entry.name }}</h3>
+                    <p class="mt-1 font-display-serif text-sm" lang="zh-Hant">{{ entry.desc }}</p>
                 </div>
             </div>
-
-            <dl class="mt-6 grid gap-x-6 gap-y-4 border-t border-default pt-4 sm:grid-cols-2">
-                <div>
-                    <dt class="font-mono text-[10px] tracking-[0.2em] text-muted lowercase">url</dt>
-                    <dd class="mt-1 select-all break-words font-mono text-xs text-highlighted">{{ host }}</dd>
-                </div>
-
-                <div>
-                    <dt class="font-mono text-[10px] tracking-[0.2em] text-muted lowercase">avatar</dt>
-                    <dd class="mt-1 select-all break-words font-mono text-xs text-highlighted">
-                        {{ entry.avatar.replace(/^https?:\/\//, '') }}
-                    </dd>
-                </div>
-
-                <div>
-                    <dt class="font-mono text-[10px] tracking-[0.2em] text-muted lowercase">name</dt>
-                    <dd class="mt-1 select-all font-mono text-xs text-highlighted">{{ entry.name }}</dd>
-                </div>
-
-                <div>
-                    <dt class="font-mono text-[10px] tracking-[0.2em] text-muted lowercase">color</dt>
-                    <dd class="mt-1 flex items-center gap-2 select-all font-mono text-xs text-highlighted">
+            <dl>
+                <div v-for="(value, key) in entry" :key="key">
+                    <dt class="font-mono text-xs tracking-widest uppercase">{{ key }}</dt>
+                    <dd class="select-all font-mono text-xs sm:text-sm">
                         <span
-                                aria-hidden="true"
-                                class="size-3 shrink-0 rounded-full border border-default"
+                                v-if="key === 'color'"
                                 :style="{backgroundColor: entry.color}"
+                                aria-hidden="true"
+                                class="me-2 inline-block size-3 outline outline-white/40"
                         />
-                        {{ entry.color }}
+                        {{ value }}
                     </dd>
-                </div>
-
-                <div>
-                    <dt class="font-mono text-[10px] tracking-[0.2em] text-muted lowercase">blog</dt>
-                    <dd class="mt-1 select-all font-mono text-xs text-highlighted">{{ entry.blog }}</dd>
-                </div>
-
-                <div>
-                    <dt class="font-mono text-[10px] tracking-[0.2em] text-muted lowercase">desc</dt>
-                    <dd class="mt-1 select-all break-words font-mono text-xs text-highlighted">{{ entry.desc }}</dd>
                 </div>
             </dl>
         </article>
     </section>
 </template>
+
+<style scoped>
+.invite {
+    display: grid;
+    grid-template-columns: 31.25% 1fr;
+    align-items: start;
+    gap: 6.25%;
+    margin-top: clamp(5rem, 9vw, 8rem);
+    overflow-wrap: anywhere;
+}
+
+header {
+    margin: 3rem -30% 0 -50vw;
+    padding: clamp(1.5rem, 4vw, 3rem) 40% clamp(1.5rem, 4vw, 3rem) 50vw;
+    background: var(--poster-yellow);
+    color: var(--poster-dark);
+}
+
+h2 {
+    font-size: clamp(1.625rem, 3vw, 3rem);
+    letter-spacing: -.04em;
+    color: inherit;
+}
+
+article {
+    padding: clamp(1.5rem, 4vw, 3rem);
+    padding-right: 50vw;
+    margin-right: -50vw;
+    background: var(--poster-navy);
+    color: var(--poster-white);
+}
+
+dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 2rem;
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+
+@container (width < 57rem) {
+    dl {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@container (width < 45rem) {
+    .invite {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    header {
+        margin: 0 6.25% -1.5rem -50vw;
+        padding: 1.75rem 6.25% 3.25rem 50vw;
+    }
+
+    article {
+        margin-left: 6.25%;
+    }
+}
+</style>

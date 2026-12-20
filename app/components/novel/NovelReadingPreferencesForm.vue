@@ -41,54 +41,54 @@ function setWidth(value: NovelWidth) {
 }
 
 const tabUi = {
-    list: 'w-full rounded-sm',
-    indicator: 'rounded-sm shadow-none',
-    trigger: 'min-h-11 rounded-sm',
+    list: 'w-full',
+    indicator: 'shadow-none',
+    trigger: 'min-h-11',
 } as const
 </script>
 
 <template>
     <div class="space-y-5">
         <div :aria-label="t('novel.reading.size')" role="group">
-            <p class="font-mono text-xs tracking-[0.2em] text-muted uppercase">
+            <p class="section-label">
                 {{ t('novel.reading.size') }}
             </p>
             <UTabs
-                    class="mt-2"
                     :content="false"
                     :items="sizeOptions"
                     :model-value="prefs.size"
                     :ui="tabUi"
+                    class="mt-2"
                     variant="pill"
                     @update:model-value="value => setSize(String(value) as 's' | 'm' | 'l')"
             />
         </div>
 
         <div :aria-label="t('novel.reading.leading')" role="group">
-            <p class="font-mono text-xs tracking-[0.2em] text-muted uppercase">
+            <p class="section-label">
                 {{ t('novel.reading.leading') }}
             </p>
             <UTabs
-                    class="mt-2"
                     :content="false"
                     :items="leadingOptions"
                     :model-value="prefs.leading"
                     :ui="tabUi"
+                    class="mt-2"
                     variant="pill"
                     @update:model-value="value => setLeading(String(value) as NovelLeading)"
             />
         </div>
 
         <div v-if="includeWidth" :aria-label="t('novel.reading.width')" role="group">
-            <p class="font-mono text-xs tracking-[0.2em] text-muted uppercase">
+            <p class="section-label">
                 {{ t('novel.reading.width') }}
             </p>
             <UTabs
-                    class="mt-2"
                     :content="false"
                     :items="widthOptions"
                     :model-value="prefs.width"
                     :ui="tabUi"
+                    class="mt-2"
                     variant="pill"
                     @update:model-value="value => setWidth(String(value) as NovelWidth)"
             />

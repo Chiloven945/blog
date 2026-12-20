@@ -45,7 +45,7 @@ async function renderDiagram() {
             securityLevel: 'strict',
             theme: 'base',
             themeVariables: themeVariables(),
-            flowchart: {htmlLabels: false, curve: 'basis'},
+            flowchart: {curve: 'basis'},
         })
 
         await mermaid.parse(source)
@@ -79,6 +79,5 @@ watch(() => colorMode.value, () => {
             v-show="rendered"
             ref="container"
             class="mermaid-diagram"
-            role="img"
     />
 </template>

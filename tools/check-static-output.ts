@@ -30,10 +30,7 @@ const mustExist = [
     '/en/novels/causerie-2/index.html',
     '/zh-cn/novels/causerie-2/index.html',
     '/zh-tw/novels/causerie-2/index.html',
-    // The NSFW article placeholder and the NSFW data endpoints are always
-    // built.
     ...locales.flatMap(locale => [
-        `/${locale}/nsfw/articles/nsfw-note/index.html`,
         `/nsfw-data/content/${locale}.json`,
         `/nsfw-data/search/${locale}.json`,
     ]),

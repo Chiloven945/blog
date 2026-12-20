@@ -12,7 +12,7 @@ const {data: page} = await useAsyncData(
 )
 
 if (!page.value) {
-    throw createError({statusCode: 404, statusMessage: t('error.pageNotFound')})
+    throw createError({statusCode: 404, message: t('error.pageNotFound')})
 }
 
 usePageMeta({
@@ -23,24 +23,18 @@ usePageMeta({
 </script>
 
 <template>
-    <article v-if="page" class="mx-auto max-w-3xl">
-        <header class="mb-8">
-            <h1 class="text-3xl font-bold tracking-tight text-highlighted sm:text-4xl">
-                {{ page.title }}
-            </h1>
-            <p v-if="page.description" class="mt-3 text-base/7 text-muted">
-                {{ page.description }}
-            </p>
-        </header>
+    <article v-if="page">
+        <AppPageBanner :description="page.description" :title="page.title"/>
+        <div class="mx-auto mt-10 max-w-3xl">
+            <PostCover
+                    v-if="page.cover"
+                    :alt="page.coverAlt || page.title"
+                    :src="page.cover"
+            />
 
-        <PostCover
-                v-if="page.cover"
-                :alt="page.coverAlt || page.title"
-                :src="page.cover"
-        />
-
-        <div class="post-body post-body--editorial mt-8">
-            <ContentRenderer :value="page"/>
+            <div class="post-body post-body--editorial mt-8">
+                <ContentRenderer :value="page"/>
+            </div>
         </div>
     </article>
 </template>

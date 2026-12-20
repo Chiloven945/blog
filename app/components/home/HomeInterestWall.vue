@@ -5,61 +5,173 @@ defineProps<{
     interests: ProfileData['interests']
 }>()
 
-const spans = [
-    'col-span-2 row-span-2 lg:col-span-3 lg:row-span-2',
-    'col-span-1 lg:col-span-1',
-    'col-span-1 row-span-2 lg:col-span-2',
-    'col-span-2 lg:col-span-2',
-    'col-span-1 lg:col-span-1',
-    'col-span-2 lg:col-span-2',
-    'col-span-1 lg:col-span-1',
-    'col-span-1 row-span-2 lg:col-span-1 lg:row-span-2',
-    'col-span-2 lg:col-span-2',
-    'col-span-1 lg:col-span-1',
-]
-
-const tones = ['home-tone-faint', 'home-tone-soft', 'home-tone-faint', 'home-tone-strong']
-
-function spanClass(index: number): string {
-    return spans[index % spans.length] ?? 'col-span-1'
-}
-
-function toneClass(index: number): string {
-    return tones[index % tones.length] ?? 'home-tone-faint'
-}
+const {t} = useI18n()
 </script>
 
 <template>
-    <section
-            id="interests"
-            class="border-b border-default"
-    >
-        <div class="container-page py-14 lg:py-20">
-            <div
-                    v-reveal
-                    class="reveal flex items-baseline justify-between gap-4 border-b border-default pb-3"
-            >
-                <h2 class="home-kicker text-muted">INTERESTS</h2>
-                <span class="font-mono text-xs text-dimmed tabular-nums">{{ interests.length }}</span>
-            </div>
+    <section v-if="interests.length" id="interests" class="home-section">
+        <header v-reveal class="reveal">
+            <span class="poster-kicker">05&emsp;{{ t('home.interests') }}</span>
+            <h2 class="home-title">Interests</h2>
+            <span class="count">
+                <span>{{ interests.length }}</span>
+            </span>
+        </header>
 
-            <div
-                    class="home-mosaic mt-8 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
-                    style="grid-auto-flow: dense"
-            >
-                <div
-                        v-for="(interest, index) in interests"
-                        :key="interest.text"
-                        v-reveal="index * 45"
-                        class="reveal flex min-h-[5.5rem] flex-col justify-between p-4 lg:min-h-[7rem] lg:p-5"
-                        :class="[spanClass(index), toneClass(index)]"
-                >
-                    <span class="text-xl">{{ interest.icon }}</span>
-                    <p class="mt-3 text-base leading-snug font-bold lg:text-lg">
-                        {{ interest.text }}
-                    </p>
-                </div>
-            </div>
-        </div>
+        <ul>
+            <li
+                    v-for="(interest, index) in interests" :key="interest.text"
+                    v-reveal="(index % 2) * 50" class="reveal">
+                <span v-if="interest.icon" aria-hidden="true">{{ interest.icon }}</span>
+                <p>{{ interest.text }}</p>
+            </li>
+        </ul>
     </section>
 </template>
+
+<style scoped>
+#interests {
+    padding-block: 6.25cqw 3.125cqw;
+}
+
+header {
+    position: relative;
+    isolation: isolate;
+    margin: 0 12.5cqw 3.125cqw;
+}
+
+.count {
+    position: absolute;
+    isolation: isolate;
+    right: 3.125cqw;
+    bottom: 0;
+    font: 680 9.375cqw/1 var(--font-display-sans);
+    letter-spacing: -.06em;
+}
+
+.count > span {
+    display: block;
+    padding-right: .1em;
+    color: transparent;
+    background: linear-gradient(to right, var(--poster-ink) .5em, var(--poster-dark) .5em) text;
+}
+
+.count::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 -50vw -.12em .5em;
+    background: var(--poster-yellow);
+}
+
+ul {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: 6.25cqw;
+    margin-inline: 12.5cqw 6.25cqw;
+    isolation: isolate;
+}
+
+li {
+    --reveal-x: -4cqw;
+    --reveal-y: 0;
+    position: relative;
+    display: flex;
+    gap: .875em;
+    align-items: center;
+    min-height: 6.25cqw;
+    padding-block: 1em;
+    font-size: clamp(1rem, 1.5cqw, 1.375rem);
+    line-height: 1.5;
+    font-weight: 550;
+}
+
+li span {
+    flex: none;
+    font-size: 1.35em;
+}
+
+li:nth-child(4n+3), li:nth-child(4n) {
+    padding-left: 6.25cqw;
+}
+
+li:nth-child(4n+3)::before, li:nth-child(4n)::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 -50vw 0 3.125cqw;
+    background: var(--poster-sky);
+}
+
+li:nth-child(8n+7)::before, li:nth-child(8n)::before {
+    inset-inline: -50vw -3.125cqw;
+    background: var(--poster-blue);
+}
+
+li:nth-child(8n+7), li:nth-child(8n) {
+    color: var(--poster-white);
+}
+
+li:nth-child(8n+7) span, li:nth-child(8n) span {
+    filter: brightness(2.7);
+}
+
+@media (min-width: 768px) {
+    li:nth-child(4n+3) {
+        margin-right: -6.25cqw;
+    }
+
+    li:nth-child(4n) {
+        padding-left: 3.125cqw;
+    }
+
+    li:nth-child(4n+3)::before {
+        right: -4.5cqw;
+    }
+
+    li:nth-child(4n)::before {
+        left: -4.5cqw;
+    }
+}
+
+@media (max-width: 767px) {
+    #interests {
+        padding-block: 12.5cqw 6.25cqw;
+    }
+
+    header {
+        margin-inline: 6.25cqw;
+        margin-bottom: 6.25cqw;
+    }
+
+    .count {
+        font-size: 13cqw;
+    }
+
+    ul {
+        grid-template-columns: 1fr;
+        margin-inline: 6.25cqw;
+    }
+
+    li {
+        min-height: 3rem;
+        padding-block: .65em;
+        font-size: .95rem;
+    }
+
+    li p {
+        text-wrap: balance;
+    }
+}
+
+li:nth-child(even) {
+    --reveal-x: 4cqw;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    header.is-revealed .count {
+        --reveal-x: 7cqw;
+        animation: slide-in .6s var(--ease-spring) backwards;
+    }
+}
+</style>

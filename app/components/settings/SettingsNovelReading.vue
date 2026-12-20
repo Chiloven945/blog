@@ -17,7 +17,9 @@ function reset() {
         </div>
 
         <div class="mt-4 border-t border-default pt-4">
-            <UButton color="neutral" icon="i-lucide-rotate-ccw" variant="soft" @click="reset">
+            <UButton
+                    class="min-h-11" color="neutral" icon="i-lucide-rotate-ccw" variant="soft"
+                    @click="reset">
                 {{ t('settings.features.reset') }}
             </UButton>
         </div>

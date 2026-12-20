@@ -90,12 +90,14 @@ const galleryImages = [
 const sampleCode = 'export function greet(name: string) {\n  return `Hello, ${name}!`\n}'
 
 const mermaidFlowchart = `graph TD
+    accTitle: Request handling with a cache
     A[Request] --> B{Cached?}
     B -- Yes --> C[Serve cache]
     B -- No --> D[Build page]
     D --> C`
 
 const mermaidSequence = `sequenceDiagram
+    accTitle: Fetching the article list
     participant U as User
     participant S as Server
     U->>S: GET /articles
@@ -117,19 +119,14 @@ const licenseList = licenseKeys.map((key) => {
 
 <template>
     <div class="space-y-12">
-        <header class="space-y-3 border-b border-default pb-6">
-            <p class="text-xs uppercase tracking-[0.2em] text-muted">
-                Dev reference
-            </p>
-            <h1 class="text-3xl font-bold text-highlighted">
-                Style &amp; Content Reference
-            </h1>
-            <p class="text-muted">
-                Unlisted, noindex reference for design tokens, components, prose, math,
-                and footnotes. Not linked from the site — reach it directly at
-                <code>/dev/style</code> when debugging the theme or MDC rendering.
-            </p>
-        </header>
+        <AppPageBanner title="Style &amp; Content Reference">
+            <template #label>Dev reference</template>
+        </AppPageBanner>
+        <p class="text-muted">
+            Unlisted, noindex reference for design tokens, components, prose, math,
+            and footnotes. Not linked from the site — reach it directly at
+            <code>/dev/style</code> when debugging the theme or MDC rendering.
+        </p>
 
         <section class="space-y-4">
             <h2 class="text-xl font-bold text-highlighted">
@@ -162,7 +159,7 @@ const licenseList = licenseKeys.map((key) => {
                             class="flex h-10 w-16 items-end justify-center rounded-xs"
                     >
             <span
-                    :class="s < 400 ? 'text-black' : 'text-white'"
+                    :class="s < 500 ? 'text-black' : 'text-white'"
                     class="text-[10px]"
             >{{ s }}</span>
                     </div>

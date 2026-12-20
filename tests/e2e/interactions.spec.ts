@@ -4,6 +4,38 @@ import {gotoHydrated} from './helpers'
 const desktop = {width: 1440, height: 900}
 const mobile = {width: 390, height: 844}
 
+test('returning from the footer replays the homepage entrance', async ({page}) => {
+    await page.emulateMedia({reducedMotion: 'no-preference'})
+    await gotoHydrated(page, '/zh-cn')
+
+    const portrait = page.locator('#identity img')
+    await expect(portrait).toBeInViewport()
+    await page.locator('.app-footer').scrollIntoViewIfNeeded()
+    await expect(page.locator('#identity')).not.toBeInViewport()
+
+    await portrait.evaluate(image => new Promise<void>(resolve => {
+        image.addEventListener('animationstart', () => resolve(), {once: true})
+        window.scrollTo({top: 0, behavior: 'instant'})
+    }))
+    await expect(portrait).toBeInViewport()
+})
+
+test(
+    'keyboard focus shows the matching novel preview and Enter opens that novel',
+    async ({page}) => {
+        await page.setViewportSize(mobile)
+        await gotoHydrated(page, '/en')
+
+        const fiction = page.locator('#fiction')
+        const book = fiction.locator('ol a').nth(1)
+        const title = await book.getByRole('heading').innerText()
+        await book.focus()
+        await expect(fiction.locator('header').getByText(title, {exact: true})).toBeVisible()
+        await page.keyboard.press('Enter')
+        await expect(page.getByRole('heading', {level: 1})).toHaveText(title)
+    }
+)
+
 test.describe(
     'navigation',
     () => {
@@ -255,7 +287,7 @@ test.describe(
                 const first = page.locator('[data-testid="search-result"]').first()
                 await expect(first).toBeVisible({timeout: 20_000})
                 await first.click()
-                await expect(page).toHaveURL(/^http:\/\/localhost:8787\/en\//)
+                await expect(page).toHaveURL(url => url.pathname.startsWith('/en/articles/'))
             }
         )
 

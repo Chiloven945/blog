@@ -1,5 +1,6 @@
 import {type NovelSubtype, novelSubtypes} from '#shared/config/novel-subtypes'
 import {type NovelStatus, novelStatuses} from '#shared/config/statuses'
+import type {NovelCardItem} from '#shared/types/novel'
 
 /** Resolve a novel subtype key to its config, or null when unknown. */
 export function resolveNovelSubtype(subtype?: string) {
@@ -20,20 +21,25 @@ export function isNovelInProgress(status?: string): boolean {
     return status === 'wip'
 }
 
-/**
- * Pick the novel to feature at the top of /novels. Prefers an explicitly
- * featured work, then the first in-progress serial, then the newest.
- */
-export function pickNovelFeature<T extends {
-    status?: string;
-    featured?: boolean
-}>(items: T[]): T | null {
-    if (items.length === 0) {
-        return null
+export function groupNovelSections(newestFirst: readonly NovelCardItem[]) {
+    const [latest, ...others] = newestFirst
+    const writing: NovelCardItem[] = []
+    const recent: NovelCardItem[] = []
+    const series = new Set<string>()
+
+    if (latest?.series) {
+        series.add(latest.series.trim())
     }
 
-    return items.find(item => item.featured === true)
-        ?? items.find(item => isNovelInProgress(item.status))
-        ?? items[0]
-        ?? null
+    for (const novel of others) {
+        const key = novel.series?.trim()
+        if (writing.length < 3 && isNovelInProgress(novel.status) && (!key || !series.has(key))) {
+            writing.push(novel)
+            if (key) series.add(key)
+        } else {
+            recent.push(novel)
+        }
+    }
+
+    return {latest, writing, recent}
 }

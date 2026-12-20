@@ -93,12 +93,15 @@ test.describe(
     '404',
     () => {
         test(
-            'an unknown localized route returns 404',
-            async ({request}) => {
-                // The static deployment serves a bare 404 for invalid localized
-                // paths; the Worker must not rewrite them to another locale.
-                const response = await request.get('/en/does-not-exist')
-                expect(response.status()).toBe(404)
+            'a localized 404 offers a working route back home',
+            async ({page}) => {
+                const response = await page.goto('/zh-cn/does-not-exist')
+                expect(response?.status()).toBe(404)
+                await expect(page).toHaveTitle(/404/)
+                await expect(page.locator('main h1')).toBeVisible()
+                await page.getByRole('button', {name: '返回首页'}).click()
+                await expect(page).toHaveURL(/\/zh-cn$/)
+                await expect(page.locator('#identity')).toBeVisible()
             }
         )
 

@@ -15,7 +15,7 @@ const {t} = useI18n()
 <template>
     <nav
             :aria-label="t('nav.primary')"
-            class="site-nav fixed left-4 top-1/2 z-50 hidden -translate-y-1/2 flex-col items-center gap-1 rounded-md border border-default bg-default p-1.5 shadow-sm xl:flex"
+            class="site-nav fixed left-4 top-1/2 z-50 hidden max-h-[calc(100dvh-1.5rem)] -translate-y-1/2 flex-col items-center gap-1 overflow-y-auto overscroll-contain border p-1.5 *:shrink-0 xl:flex"
     >
         <NuxtLink
                 :aria-label="siteConfig.name"

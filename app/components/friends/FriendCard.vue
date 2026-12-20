@@ -6,6 +6,16 @@ const props = defineProps<{
 }>()
 
 const {locale} = useI18n()
+const failed = ref(false)
+const pending = ref(true)
+const avatar = useTemplateRef<HTMLImageElement>('avatar')
+
+onMounted(() => {
+    if (avatar.value?.complete) {
+        pending.value = false
+        failed.value = !avatar.value.naturalWidth
+    }
+})
 
 const description = computed(
     () =>
@@ -29,57 +39,130 @@ const isRemote = computed(() => /^https?:\/\//i.test(props.friend.avatar ?? ''))
 <template>
     <a
             :href="friend.url"
-            class="group transition-ui flex h-full flex-col rounded-sm border border-default bg-default p-5 hover:-translate-y-0.5 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            class="friend"
             rel="noopener noreferrer"
             target="_blank"
     >
-        <div class="flex items-center gap-3">
-            <div
-                    class="size-12 shrink-0 overflow-hidden rounded-sm border border-default bg-elevated"
+        <div class="portrait">
+            <span v-if="!friend.avatar || failed || (isRemote && pending)" aria-hidden="true">
+                {{ Array.from(friend.name)[0] }}
+            </span>
+            <img
+                    v-if="isRemote && !failed"
+                    ref="avatar"
+                    :src="friend.avatar"
+                    alt=""
+                    height="96"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    width="96"
+                    @error="failed = true"
+                    @load="pending = false"
             >
-                <NuxtImg
-                        v-if="friend.avatar && !isRemote"
-                        :alt="friend.name"
-                        :src="friend.avatar"
-                        class="h-full w-full object-cover"
-                        format="webp"
-                        height="96"
-                        loading="lazy"
-                        width="96"
-                />
-
-                <!-- Remote avatars stay remote; add their host to
-                     `image.domains` in nuxt.config to optimize them. -->
-                <img
-                        v-else-if="isRemote"
-                        :alt="friend.name"
-                        :src="friend.avatar"
-                        class="h-full w-full object-cover"
-                        loading="lazy"
-                        referrerpolicy="no-referrer"
-                >
-
-                <div v-else class="flex h-full w-full items-center justify-center text-muted">
-                    <UIcon aria-hidden="true" class="size-5" name="i-lucide-user"/>
-                </div>
-            </div>
-
-            <div class="min-w-0 flex-1">
-                <p class="truncate font-bold text-highlighted transition-colors group-hover:text-primary">
-                    {{ friend.name }}
-                </p>
-                <p class="truncate font-mono text-xs text-muted">{{ domain }}</p>
-            </div>
-
-            <UIcon
-                    aria-hidden="true"
-                    class="size-4 shrink-0 text-dimmed transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    name="i-lucide-arrow-up-right"
+            <NuxtImg
+                    v-else-if="friend.avatar && !failed"
+                    :src="friend.avatar"
+                    alt=""
+                    format="webp"
+                    height="96"
+                    loading="lazy"
+                    width="96"
+                    @error="failed = true"
             />
         </div>
-
-        <p v-if="description" class="mt-4 line-clamp-3 text-sm/6 text-muted">
-            {{ description }}
-        </p>
+        <div class="friend-copy min-w-0 wrap-anywhere">
+            <p class="font-mono text-xs">{{ domain }}</p>
+            <h2>{{ friend.name }}</h2>
+            <p v-if="description" class="mt-2 text-sm/6">{{ description }}</p>
+        </div>
+        <AppLinkArrow class="arrow"/>
     </a>
 </template>
+
+<style scoped>
+.friend {
+    --avatar: clamp(3.5rem, 7.5vw, 6rem);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: var(--avatar) 1fr auto;
+    align-items: center;
+    gap: clamp(.875rem, 1.8vw, 1.75rem);
+    height: 100%;
+    padding: clamp(1.5rem, 3vw, 2.75rem) 5% clamp(1.5rem, 3vw, 2.75rem) 0;
+    color: inherit;
+}
+
+.friend::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 var(--right, 0) 0 var(--left, calc(var(--avatar) / 2));
+    border-top: 1px solid var(--panel, var(--poster-line));
+    background: var(--panel, transparent);
+}
+
+.portrait {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    background: var(--poster-navy);
+    color: var(--poster-white);
+    font: 700 2rem/1 var(--font-display-sans);
+    box-shadow: -.5rem .5rem var(--tab, var(--poster-sky));
+}
+
+.portrait > * {
+    grid-area: 1 / 1;
+}
+
+.portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+h2 {
+    margin-top: .375rem;
+    font-size: clamp(1.25rem, 2vw, 1.875rem);
+    letter-spacing: -.035em;
+    color: inherit;
+}
+
+.arrow {
+    align-self: start;
+    font-size: 1.5rem;
+}
+
+.portrait {
+    transition: transform .4s var(--ease-spring);
+}
+
+.friend:is(:hover, :focus-visible) {
+    text-decoration: none;
+}
+
+.friend:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+}
+
+.friend:is(:hover, :focus-visible) .portrait {
+    transform: translate(.25rem, -.25rem);
+}
+
+@container (width < 16rem) {
+    .friend {
+        grid-template-columns: 1fr auto;
+        --left: -1rem;
+    }
+
+    .portrait {
+        width: var(--avatar);
+    }
+
+    .friend-copy {
+        grid-area: 2 / 1 / auto / -1;
+    }
+}
+</style>

@@ -40,6 +40,8 @@
 
     /* Inline code reads as a token, not prose. */
     .prose-article :where(code):not(:where(pre code)) {
+        max-width: 100%;
+        overflow-wrap: anywhere;
         background-color: var(--ui-bg-elevated);
         border: 1px solid var(--ui-border);
         border-radius: 2px;
@@ -50,6 +52,11 @@
     /* Tabular numerals keep spec/table columns aligned. */
     .prose-article :where(table) {
         font-variant-numeric: tabular-nums;
+    }
+
+    .prose-article :is(td, th) > a {
+        line-height: 2;
+        padding-block: .2rem;
     }
 
     /* Code blocks can break out slightly wider than the text column. */

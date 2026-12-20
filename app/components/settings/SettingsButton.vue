@@ -21,6 +21,7 @@ const label = computed(() => t('settings.button'))
                     :aria-label="label"
                     :size="size"
                     :square="square"
+                    aria-haspopup="dialog"
                     color="neutral"
                     icon="i-lucide-settings-2"
                     variant="ghost"

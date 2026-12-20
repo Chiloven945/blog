@@ -12,6 +12,7 @@
     --duration-art-fast: 500ms;
     --duration-art: 700ms;
 
+    --ease-spring: cubic-bezier(.2, 1.35, .32, 1);
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
     --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -34,63 +35,81 @@
         top: 0;
         left: 0;
         z-index: 0;
-        border-radius: var(--radius-sm);
-        background-color: var(--ui-primary);
+        background-color: var(--poster-blue);
+        box-shadow: inset 0 -3px var(--poster-yellow);
         pointer-events: none;
         transition-property: transform, width, height;
-        transition-duration: var(--duration-base);
-        transition-timing-function: var(--ease-out);
+        transition-duration: 330ms;
+        transition-timing-function: var(--ease-spring);
     }
 }
 
-/* --------------------------------------------------------------------------
-   Reveal primitives.
-   The `<noscript>` rule in app.vue keeps content visible without JS, and the
-   reduced-motion query below reveals everything immediately.
-   -------------------------------------------------------------------------- */
-.reveal {
-    opacity: 0;
-    transform: translateY(1.25rem);
-    transition: opacity var(--duration-art) var(--ease-out) var(--reveal-delay, 0ms),
-    transform var(--duration-art) var(--ease-out) var(--reveal-delay, 0ms);
+@keyframes slide-in {
+    from {
+        translate: var(--reveal-x, 0) var(--reveal-y, 0);
+    }
 }
 
-.reveal.is-revealed {
-    opacity: 1;
-    transform: none;
+@keyframes drop-in {
+    from {
+        translate: 0 -12cqw;
+    }
 }
 
-/* Normal-UI reveal (120–220ms) for reading pages and lists. */
-.reveal--fast {
-    transition-duration: var(--duration-slow);
+@keyframes poster-enter {
+    from {
+        opacity: var(--reveal-opacity, .7);
+        translate: var(--reveal-x, 0) calc(var(--reveal-y, 1.3rem) * var(--reveal-direction, 1));
+    }
 }
 
-/* Mobile reduces motion: drop transforms, keep a short fade. */
-@media (max-width: 639px) {
+@media (prefers-reduced-motion: no-preference) {
+    .reveal.is-queued {
+        --reveal-opacity: 0;
+    }
+
+    .reveal.from-above {
+        --reveal-direction: -1;
+    }
+
+    .reveal.is-queued:not(.is-revealed, :focus-within, :target) {
+        opacity: 0;
+    }
+
+    .reveal.is-revealed {
+        animation: poster-enter var(--reveal-duration, 480ms) var(--ease-out) var(--reveal-delay, 0ms) backwards;
+    }
+
+    .reveal.is-revealed:is(:focus-within, :target) {
+        animation-duration: 0s;
+        animation-delay: 0s;
+    }
+
+    :is(.nav-list a, .filter-group button, .panel-close):active {
+        scale: .96;
+    }
+
+    .reveal--fast {
+        --reveal-duration: 330ms;
+    }
+}
+
+@media print {
     .reveal {
-        transform: none;
-        transition-duration: var(--duration-base);
+        opacity: 1 !important;
+        animation: none !important;
     }
 }
 
-/* Reduced motion is mandatory. */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
+        animation-delay: 0s !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
+        transition-delay: 0s !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
-    }
-
-    .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-
-    .nav-indicator {
-        transition: none;
     }
 }

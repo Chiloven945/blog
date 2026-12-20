@@ -17,7 +17,7 @@ const badge = computed(() => entry.value.badge ?? null)
 
 <template>
     <div class="mt-12 border-t border-default pt-4 text-sm text-muted">
-        <p class="font-mono text-xs tracking-[0.2em] uppercase">
+        <p class="section-label">
             {{ t('post.license') }}
         </p>
 

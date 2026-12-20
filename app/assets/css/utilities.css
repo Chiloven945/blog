@@ -3,11 +3,24 @@
    ========================================================================== */
 
 @layer components {
+    @media (width < 48rem) {
+        html:not(.reading-mode) {
+            scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+        }
+    }
+
+    @media (48rem <= width < 80rem) {
+        html:not(.reading-mode) {
+            scroll-padding-top: 5.5rem;
+        }
+    }
+
     /* App shell: fixed floating navigation lives outside the flow, so the
        content column reserves space for the active nav layout. */
     .app-shell {
         display: flex;
         min-height: 100vh;
+        overflow-x: clip;
         flex-direction: column;
         /* Mobile: only the floating bottom dock reserves space. */
         padding-top: 0;
@@ -91,11 +104,6 @@
        Prose components; this only guards against long-word overflow. */
     .post-body {
         overflow-wrap: break-word;
-    }
-
-    /* Custom anchors (`:span{#id}`) and footnotes must clear the header. */
-    .post-body :where([id]) {
-        scroll-margin-top: calc(var(--ui-header-height) + 1.5rem);
     }
 
     /* Code blocks: line numbers via the Shiki `.line` spans. */
@@ -221,21 +229,6 @@
         }
     }
 
-    /* Homepage art direction. Display type is the hero. */
-    .home-display {
-        font-size: clamp(3.25rem, 13vw, 10rem);
-        line-height: 0.88;
-        font-weight: 700;
-        letter-spacing: -0.04em;
-    }
-
-    .home-number {
-        font-size: clamp(2.25rem, 5vw, 4rem);
-        line-height: 1;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-    }
-
     /* Enlarge the hit area of small text controls without changing their
        painted size. WCAG 2.5.8 asks for 24px; coarse pointers get 44px. */
     .tap-target {
@@ -261,6 +254,10 @@
 }
 
 @layer utilities {
+    .post-body [id] {
+        scroll-margin-top: 1.5rem;
+    }
+
     .focus-ring:focus-visible {
         outline: 2px solid var(--ui-primary);
         outline-offset: 2px;

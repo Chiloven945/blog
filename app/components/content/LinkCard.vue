@@ -46,11 +46,7 @@ const isRemoteImage = computed(() => /^https?:\/\//i.test(props.image))
         <div class="min-w-0 flex-1">
             <div class="flex items-center gap-1 font-medium text-highlighted">
                 <span>{{ title }}</span>
-                <UIcon
-                        v-if="isExternal"
-                        class="size-3.5 text-muted"
-                        name="i-lucide-arrow-up-right"
-                />
+                <AppLinkArrow v-if="isExternal" class="size-3.5 text-muted"/>
             </div>
             <p v-if="description" class="mt-1 text-sm text-muted">
                 {{ description }}

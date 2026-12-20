@@ -15,10 +15,7 @@ const {t} = useI18n()
             aria-labelledby="related-articles"
             class="mt-12 border-t border-default pt-6"
     >
-        <h2
-                id="related-articles"
-                class="font-mono text-xs tracking-[0.2em] text-muted uppercase"
-        >
+        <h2 id="related-articles" class="section-label">
             {{ t('article.related') }}
         </h2>
 

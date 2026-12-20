@@ -94,8 +94,9 @@ export default defineNuxtConfig({
                 // matches Nuxt UI's `.dark` class on <html>.
                 highlight: {
                     theme: {
-                        default: 'github-light',
-                        dark: 'github-dark',
+                        default: 'github-light-high-contrast',
+                        light: 'github-light-high-contrast',
+                        dark: 'github-dark-high-contrast',
                     },
                     langs: [
                         'java',
@@ -231,7 +232,13 @@ export default defineNuxtConfig({
                             nitro.options.output.publicDir
                         )
                     } catch (error) {
-                        route.error = error as Error
+                        route.error = Object.assign(new Error(
+                            'Failed to generate home fonts',
+                            {cause: error}
+                        ), {
+                            statusCode: 500,
+                            statusMessage: 'Home font generation failed',
+                        })
                     }
                 }
             },

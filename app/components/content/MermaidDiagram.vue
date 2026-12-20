@@ -68,6 +68,7 @@ async function copySource() {
         <pre
                 v-if="!rendered"
                 class="mermaid-source"
+                tabindex="0"
         ><code>{{ code }}</code></pre>
 
         <p

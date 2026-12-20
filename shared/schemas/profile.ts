@@ -7,7 +7,7 @@ export const profileSchema = z.object({
         .object({
             description: z.string().default(''),
         })
-        .default({}),
+        .prefault({}),
 
     motto: z.string(),
 
@@ -77,7 +77,7 @@ export const profileSchema = z.object({
             description: z.string().default(''),
             image: z.string().default(''),
         })
-        .default({}),
+        .prefault({}),
 
     notes: z.record(z.string(), z.string()).default({}),
 })

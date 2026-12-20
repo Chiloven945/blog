@@ -8,7 +8,7 @@ import SettingsNovelReading from './SettingsNovelReading.vue'
 const {t} = useI18n()
 const route = useRoute()
 const isMobile = useMediaQuery('(max-width: 767px)')
-const {isOpen, activeSection, close} = useSettingsModal()
+const {isOpen, close} = useSettingsModal()
 
 // Close on route changes (e.g. a language switch) so modal state does not
 // survive a full localized navigation.
@@ -21,7 +21,7 @@ watch(() => route.fullPath, () => {
 const modalUi = computed(() => ({
     content: isMobile.value
         ? 'rounded-none shadow-none'
-        : 'h-[min(42rem,82vh)] max-w-5xl rounded-md shadow-none',
+        : 'h-[min(42rem,82vh)] max-w-5xl rounded-none shadow-none',
 }))
 </script>
 
@@ -34,19 +34,20 @@ const modalUi = computed(() => ({
             :ui="modalUi"
     >
         <template #content>
-            <div class="flex h-full flex-col">
-                <header class="flex items-start justify-between gap-4 border-b border-default px-5 py-4">
+            <div class="flex min-h-0 flex-1 flex-col">
+                <header class="panel-heading flex items-center justify-between gap-2 px-[min(5vw,1.25rem)] py-4">
                     <div>
-                        <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">
+                        <p class="font-mono text-[min(.75rem,3.75vw)] tracking-[0.2em] uppercase">
                             {{ t('settings.eyebrow') }}
                         </p>
-                        <h2 class="mt-1 text-xl font-bold text-highlighted">
+                        <h2 class="mt-1 text-[min(1.875rem,9vw)] leading-tight font-bold text-inherit">
                             {{ t('settings.title') }}
                         </h2>
                     </div>
 
                     <UButton
                             :aria-label="t('settings.close')"
+                            class="panel-close"
                             color="neutral"
                             icon="i-lucide-x"
                             variant="ghost"
@@ -54,52 +55,31 @@ const modalUi = computed(() => ({
                     />
                 </header>
 
-                <div
-                        :class="isMobile ? 'flex-col' : 'flex-row'"
-                        class="flex min-h-0 flex-1"
-                >
-                    <SettingsCategoryNav :variant="isMobile ? 'strip' : 'rail'"/>
-
-                    <div class="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-6">
-                        <section
-                                v-if="activeSection === 'general'"
-                                id="settings-panel-general"
-                                :aria-label="t('settings.categories.general')"
-                                role="tabpanel"
-                        >
-                            <h3 class="mb-1 font-display-sans text-lg font-bold text-highlighted">
-                                {{ t('settings.categories.general') }}
-                            </h3>
-                            <SettingsLanguage/>
-                            <SettingsColorMode/>
-                        </section>
-
-                        <section
-                                v-if="activeSection === 'content'"
-                                id="settings-panel-content"
-                                :aria-label="t('settings.categories.content')"
-                                role="tabpanel"
-                        >
-                            <h3 class="mb-1 font-display-sans text-lg font-bold text-highlighted">
-                                {{ t('settings.categories.content') }}
-                            </h3>
-                            <SettingsNsfw/>
-                        </section>
-
-                        <section
-                                v-if="activeSection === 'features'"
-                                id="settings-panel-features"
-                                :aria-label="t('settings.categories.features')"
-                                role="tabpanel"
-                        >
-                            <h3 class="mb-1 font-display-sans text-lg font-bold text-highlighted">
-                                {{ t('settings.categories.features') }}
-                            </h3>
-                            <SettingsNovelReading/>
-                        </section>
-                    </div>
-                </div>
+                <SettingsCategoryNav :variant="isMobile ? 'strip' : 'rail'">
+                    <template #general>
+                        <SettingsLanguage/>
+                        <SettingsColorMode/>
+                    </template>
+                    <template #content>
+                        <SettingsNsfw/>
+                    </template>
+                    <template #features>
+                        <SettingsNovelReading/>
+                    </template>
+                </SettingsCategoryNav>
             </div>
         </template>
     </UModal>
 </template>
+
+<style scoped>
+@media (max-height: 25rem) {
+    .panel-heading {
+        padding-block: .5rem;
+    }
+
+    .panel-heading p {
+        display: none;
+    }
+}
+</style>

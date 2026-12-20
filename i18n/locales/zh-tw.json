@@ -112,6 +112,7 @@
     "all": "全部",
     "subtypeLabel": "類型",
     "statusLabel": "狀態",
+    "latest": "最新作品",
     "currentlyWriting": "連載中",
     "recent": "近期作品",
     "series": "系列",
@@ -218,11 +219,13 @@
     "error": "此圖表無法繪製，已在上方顯示原始碼。"
   },
   "search": {
-    "label": "搜尋 / 003",
+    "label": "搜尋 / 007",
     "title": "搜尋",
     "description": "在目前語言的文章與頁面正文中尋找關鍵字。",
     "placeholder": "搜尋文章與頁面…",
-    "loading": "正在建立索引…",
+    "loading": "正在載入搜尋索引…",
+    "loadError": "搜尋索引載入失敗。",
+    "retry": "重試",
     "emptyEyebrow": "EMPTY / 000",
     "startTyping": "輸入關鍵字開始搜尋。",
     "noResults": "找不到與「{query}」相關的內容。",
@@ -250,6 +253,16 @@
     }
   },
   "home": {
+    "names": "名字",
+    "facts": "關於我",
+    "languages": "語言",
+    "articles": "文章",
+    "fiction": "小說",
+    "interests": "興趣",
+    "trying": "正在嘗試",
+    "stats": "統計",
+    "tools": "工具",
+    "contact": "聯絡方式",
     "noArticles": "還沒有文章。"
   },
   "post": {

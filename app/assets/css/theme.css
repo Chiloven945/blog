@@ -1,93 +1,83 @@
-/* ==========================================================================
-   theme.css — design tokens, color system, light / dark themes
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   Brand palette — a single, quiet brand color.
-   Assigned to the `primary` semantic color in app/app.config.ts.
-   Base hue preserves the legacy accent (#34495e).
-   -------------------------------------------------------------------------- */
 @theme static {
-    --color-brand-50: #f3f6f9;
-    --color-brand-100: #e6ecf2;
-    --color-brand-200: #c9d6e3;
-    --color-brand-300: #a3b8cd;
-    --color-brand-400: #7493b1;
-    --color-brand-500: #527398;
-    --color-brand-600: #3f5b7a;
-    --color-brand-700: #34495e;
-    --color-brand-800: #2b3b4b;
-    --color-brand-900: #25313d;
-    --color-brand-950: #171f27;
+    --color-brand-50: #eef4fa;
+    --color-brand-100: #dfebf6;
+    --color-brand-200: #c1d6ed;
+    --color-brand-300: #93b9e8;
+    --color-brand-400: #73a2e9;
+    --color-brand-500: #4074c7;
+    --color-brand-600: #2855a0;
+    --color-brand-700: #204581;
+    --color-brand-800: #243b54;
+    --color-brand-900: #142944;
+    --color-brand-950: #101c2b;
 }
 
-/* --------------------------------------------------------------------------
-   Global layout variables (Nuxt UI + project)
-   Hard-coded in the design system, never exposed as user options.
-   -------------------------------------------------------------------------- */
 :root,
 :host,
 .light {
-    /* Nuxt UI global layout variables */
-    --ui-radius: 0.25rem; /* 4px → radius-sm / md / lg derive from this */
-    --ui-container: 80rem; /* 1280px max content width */
-    --ui-header-height: 4rem; /* 64px sticky header */
-
-    /* Project aliases */
+    --ui-radius: 0rem;
+    --ui-container: 80rem;
+    --ui-header-height: 4rem;
     --header-height: var(--ui-header-height);
     --container-max: var(--ui-container);
-    --post-width: 45rem; /* 720px reading column */
-    --toc-width: 14rem; /* 224px table of contents */
+    --post-width: 45rem;
+    --toc-width: 14rem;
 
-    /* Light — quiet editorial neutral (zinc) */
-    --ui-text-dimmed: #a1a1aa;
-    --ui-text-muted: #71717a;
-    --ui-text-toned: #52525b;
-    --ui-text: #3f3f46;
-    --ui-text-highlighted: #18181b;
-    --ui-text-inverted: #ffffff;
+    --poster-paper: #f7f6ef;
+    --poster-ink: var(--color-brand-900);
+    --poster-blue: var(--color-brand-600);
+    --poster-navy: var(--color-brand-800);
+    --poster-sky: var(--color-brand-200);
+    --poster-yellow: #ffcf42;
+    --poster-dark: #142638;
+    --poster-white: #fff;
+    --poster-line: color-mix(in srgb, var(--poster-ink) 20%, transparent);
 
-    --ui-bg: #ffffff;
-    --ui-bg-muted: #fafafa;
-    --ui-bg-elevated: #f4f4f5;
-    --ui-bg-accented: #e4e4e7;
-    --ui-bg-inverted: #18181b;
+    --ui-primary: var(--poster-blue);
+    --ui-text-dimmed: #596b80;
+    --ui-text-muted: #4e637a;
+    --ui-text-toned: #374c64;
+    --ui-text: #243951;
+    --ui-text-highlighted: var(--poster-ink);
+    --ui-text-inverted: var(--poster-white);
 
-    --ui-border: #e4e4e7;
-    --ui-border-muted: #e4e4e7;
-    --ui-border-accented: #d4d4d8;
-    --ui-border-inverted: #18181b;
-
+    --ui-bg: var(--poster-paper);
+    --ui-bg-muted: #eeefe9;
+    --ui-bg-elevated: #e1eaf3;
+    --ui-bg-accented: var(--poster-sky);
+    --ui-bg-inverted: var(--poster-ink);
+    --ui-border: var(--poster-line);
+    --ui-border-muted: #d9dede;
+    --ui-border-accented: #98adc2;
+    --ui-border-inverted: var(--poster-ink);
     color-scheme: light;
 }
 
 .dark {
-    /* Dark — same neutral ramp, inverted */
-    --ui-text-dimmed: #71717a;
-    --ui-text-muted: #a1a1aa;
-    --ui-text-toned: #d4d4d8;
-    --ui-text: #e4e4e7;
-    --ui-text-highlighted: #ffffff;
-    --ui-text-inverted: #18181b;
+    --poster-paper: #111b2a;
+    --poster-ink: #f2f5f9;
+    --poster-blue: #2c569d;
+    --poster-navy: #263f58;
+    --poster-sky: #345070;
+    --poster-yellow: #ffd255;
+    --poster-dark: var(--color-brand-950);
+    --poster-white: #f6f9ff;
 
-    --ui-bg: #18181b;
-    --ui-bg-muted: #27272a;
-    --ui-bg-elevated: #27272a;
-    --ui-bg-accented: #3f3f46;
-    --ui-bg-inverted: #fafafa;
+    --ui-primary: #99c1ff;
+    --ui-text-dimmed: #94a8c1;
+    --ui-text-muted: #acbfd8;
+    --ui-text-toned: #c7d6e6;
+    --ui-text: #e0e8f2;
+    --ui-text-inverted: var(--poster-dark);
 
-    --ui-border: #27272a;
-    --ui-border-muted: #3f3f46;
-    --ui-border-accented: #3f3f46;
-    --ui-border-inverted: #fafafa;
-
+    --ui-bg-muted: #18273a;
+    --ui-bg-elevated: #20334c;
+    --ui-bg-accented: var(--poster-sky);
+    --ui-border-muted: #2e445d;
+    --ui-border-accented: #4b6686;
     color-scheme: dark;
 }
 
-/* --------------------------------------------------------------------------
-   Global focus — accessible brand-colored ring.
-   Sits in the base layer so component utilities (Nuxt UI rings) win.
-   -------------------------------------------------------------------------- */
 @layer base {
     :focus-visible {
         outline: 2px solid var(--ui-primary);
@@ -99,8 +89,8 @@
    Selection
    -------------------------------------------------------------------------- */
 ::selection {
-    background-color: color-mix(in oklab, var(--ui-primary) 22%, transparent);
-    color: var(--ui-text-highlighted);
+    background-color: var(--poster-yellow);
+    color: var(--poster-dark);
 }
 
 /* --------------------------------------------------------------------------

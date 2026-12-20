@@ -15,15 +15,11 @@ const emit = defineEmits<{
 
 const input = useTemplateRef<{ inputRef: HTMLInputElement | null }>('input')
 
-function focus() {
-    input.value?.inputRef?.focus()
-}
+defineExpose({focus: () => input.value?.inputRef?.focus()})
 
 function onInput(value: string | number) {
     emit('update:modelValue', String(value))
 }
-
-defineExpose({focus})
 </script>
 
 <template>
@@ -37,11 +33,14 @@ defineExpose({focus})
             :model-value="props.modelValue"
             :placeholder="props.placeholder"
             :role="props.combobox ? 'combobox' : undefined"
+            :ui="{base: 'text-base placeholder:text-toned'}"
             :variant="props.variant ?? 'none'"
+            autocomplete="off"
             autofocus
             class="w-full"
             icon="i-lucide-search"
             size="lg"
+            type="search"
             @update:model-value="onInput"
     />
 </template>

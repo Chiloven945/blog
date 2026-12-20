@@ -15,18 +15,23 @@ function update() {
 onMounted(() => {
     update()
     window.addEventListener('scroll', update, {passive: true})
+    window.addEventListener('resize', update)
 })
 
 onBeforeUnmount(() => {
     window.removeEventListener('scroll', update)
+    window.removeEventListener('resize', update)
 })
 </script>
 
 <template>
-    <div aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 z-40 h-0.5">
+    <div
+            aria-hidden="true"
+            class="pointer-events-none me-3 h-1 flex-1 bg-accented lg:fixed lg:inset-x-0 lg:top-0 lg:z-40 lg:me-0 lg:h-0.5 lg:bg-transparent"
+    >
         <div
-                :style="{width: `${progress}%`}"
-                class="h-full bg-primary transition-[width] duration-150"
+                :style="{transform: `scaleX(${progress / 100})`}"
+                class="h-full origin-left bg-primary transition-transform duration-150"
         />
     </div>
 </template>

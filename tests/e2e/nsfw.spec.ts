@@ -91,6 +91,50 @@ test(
 )
 
 test(
+    'search withholds protected matches until the reader reveals them',
+    async ({page}) => {
+        await page.route('**/nsfw-data/search/en.json', route => route.fulfill({
+            json: [
+                {
+                    id: 'masked-match',
+                    path: '/en/nsfw/articles/nsfw-note',
+                    title: 'MaskCheck title',
+                    titles: ['Private heading'],
+                    content: 'MaskCheck excerpt',
+                    level: 1,
+                    nsfw: true,
+                }
+            ],
+        }))
+        await gotoHydrated(page, '/en')
+        await enableNsfw(page)
+        await gotoHydrated(page, '/en/search?q=maskcheck')
+
+        const result = page.getByTestId('search-page-results').getByTestId('search-result')
+        await expect(result).toHaveAccessibleName(/NSFW.*Reveal/)
+        await expect(result).not.toContainText(/MaskCheck|Private heading/)
+        await result.click()
+        await expect(result).toContainText('MaskCheck excerpt')
+        await expect(result.locator('mark')).toHaveCount(2)
+
+        await page.reload()
+        await expect(result).toHaveAccessibleName(/NSFW.*Reveal/)
+        await page.keyboard.press('Control+k')
+        const input = page.getByRole('combobox')
+        await input.fill('maskcheck')
+        const option = page.getByRole('option')
+        await expect(option).toHaveAccessibleName(/NSFW.*Reveal/)
+        await expect(option).not.toContainText(/MaskCheck|Private heading/)
+        await page.keyboard.down('Enter')
+        await page.keyboard.down('Enter')
+        await page.keyboard.up('Enter')
+        await expect(input).toBeFocused()
+        await expect(option).toContainText('MaskCheck title')
+        await expect(option).toContainText('NSFW')
+    }
+)
+
+test(
     'a blurred NSFW preview reveals, keeps its badge, and re-blurs after reload',
     async ({page}) => {
         await page.setViewportSize(desktop)

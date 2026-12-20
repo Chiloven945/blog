@@ -13,7 +13,7 @@ const to = computed(() => localePath(tagPath(props.tag)))
 <template>
     <NuxtLink
             :to="to"
-            class="tap-target focus-ring rounded-xs font-mono text-xs text-muted transition-colors hover:text-primary"
+            class="focus-ring inline-flex min-h-6 items-center font-mono text-xs text-muted transition-colors hover:text-primary pointer-coarse:min-h-11"
     >
         #{{ tag }}<span
             v-if="count !== undefined"

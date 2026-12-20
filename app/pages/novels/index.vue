@@ -2,6 +2,7 @@
 import type {NovelCardItem} from '#shared/types/novel'
 import NovelCard from '~/components/novel/NovelCard.vue'
 import NovelFeature from '~/components/novel/NovelFeature.vue'
+import NovelSerial from '~/components/novel/NovelSerial.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -83,6 +84,23 @@ function validQuery(key: 'type' | 'status', options: Array<{ value: string }>) {
 const activeType = computed(() => validQuery('type', availableSubtypes.value))
 const activeStatus = computed(() => validQuery('status', availableStatuses.value))
 
+const filters = computed(() => [
+    {
+        key: 'type',
+        label: t('novels.subtypeLabel'),
+        active: activeType.value,
+        options: availableSubtypes.value,
+        counts: subtypeCounts.value,
+    },
+    {
+        key: 'status',
+        label: t('novels.statusLabel'),
+        active: activeStatus.value,
+        options: availableStatuses.value,
+        counts: statusCounts.value,
+    },
+] as const)
+
 const filtered = computed(() =>
     novels.value.filter(novel =>
         (activeType.value === 'all' || novel.subtype === activeType.value)
@@ -90,25 +108,17 @@ const filtered = computed(() =>
     ),
 )
 
-const writing = computed(() => filtered.value.filter(novel => isNovelInProgress(novel.status)))
-const recent = computed(() => filtered.value.filter(novel => !isNovelInProgress(novel.status)))
+const sections = computed(() => groupNovelSections(filtered.value))
 
-function setFilter(key: 'type' | 'status', value: string) {
-    const query = {...route.query}
-
-    if (key === 'type') {
-        if (value === 'all') {
-            delete query.type
-        } else {
-            query.type = value
+function setFilter(key: 'type' | 'status' | 'all', value = 'all') {
+    const next = key === 'all'
+        ? {type: undefined, status: undefined}
+        : {
+            [key]: value === 'all'
+                ? undefined
+                : value
         }
-    } else if (value === 'all') {
-        delete query.status
-    } else {
-        query.status = value
-    }
-
-    router.push({query})
+    router.push({query: {...route.query, ...next}})
 }
 
 if (import.meta.client) {
@@ -145,100 +155,70 @@ usePageMeta({
 </script>
 
 <template>
-    <div>
-        <header class="border-b border-default pb-8">
-            <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">
-                {{ t('novels.label') }}
-            </p>
-            <h1 class="mt-3 font-display-serif text-3xl font-bold tracking-tight text-highlighted sm:text-4xl">
-                {{ t('novels.title') }}
-            </h1>
-            <p class="mt-3 max-w-2xl font-reading-serif text-base/7 text-muted">
-                {{ t('novels.description') }}
-            </p>
-        </header>
+    <div class="@container">
+        <AppPageBanner section="novels"/>
 
-        <div class="mt-6 space-y-3">
-            <div class="flex flex-wrap items-center gap-2">
-                <span class="font-mono text-[0.6875rem] tracking-[0.2em] text-muted uppercase">
-                    {{ t('novels.subtypeLabel') }}
-                </span>
-                <UButton
-                        :color="activeType === 'all' ? 'primary' : 'neutral'"
-                        :variant="activeType === 'all' ? 'solid' : 'soft'"
-                        size="sm"
-                        @click="setFilter('type', 'all')"
-                >
-                    {{ t('novels.all') }}
-                    <span class="ms-1.5 tabular-nums opacity-60">{{ novels.length }}</span>
-                </UButton>
-                <UButton
-                        v-for="option in availableSubtypes"
-                        :key="option.value"
-                        :color="activeType === option.value ? 'primary' : 'neutral'"
-                        :variant="activeType === option.value ? 'solid' : 'soft'"
-                        size="sm"
-                        @click="setFilter('type', option.value)"
-                >
-                    {{ option.label }}
-                    <span class="ms-1.5 tabular-nums opacity-60">{{
-                            subtypeCounts.get(option.value) ?? 0
-                        }}</span>
-                </UButton>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-                <span class="font-mono text-[0.6875rem] tracking-[0.2em] text-muted uppercase">
-                    {{ t('novels.statusLabel') }}
-                </span>
-                <UButton
-                        :color="activeStatus === 'all' ? 'primary' : 'neutral'"
-                        :variant="activeStatus === 'all' ? 'solid' : 'soft'"
-                        size="sm"
-                        @click="setFilter('status', 'all')"
-                >
-                    {{ t('novels.all') }}
-                    <span class="ms-1.5 tabular-nums opacity-60">{{ novels.length }}</span>
-                </UButton>
-                <UButton
-                        v-for="option in availableStatuses"
-                        :key="option.value"
-                        :color="activeStatus === option.value ? 'primary' : 'neutral'"
-                        :variant="activeStatus === option.value ? 'solid' : 'soft'"
-                        size="sm"
-                        @click="setFilter('status', option.value)"
-                >
-                    {{ option.label }}
-                    <span class="ms-1.5 tabular-nums opacity-60">{{
-                            statusCounts.get(option.value) ?? 0
-                        }}</span>
-                </UButton>
-            </div>
+        <div v-reveal class="reveal mt-6 grid grid-cols-1 gap-3 text-sm/6 @xs:grid-cols-[auto_1fr]">
+            <template v-for="filter in filters" :key="filter.key">
+                <span class="poster-kicker mt-3.5">{{ filter.label }}</span>
+                <div
+                        :aria-label="filter.label" class="filter-group flex flex-wrap gap-2"
+                        role="group">
+                    <button
+                            :aria-pressed="filter.active === 'all'"
+                            type="button"
+                            @click="setFilter(filter.key)"
+                    >
+                        {{ t('novels.all') }}
+                        <span class="ms-1.5 tabular-nums">{{ novels.length }}</span>
+                    </button>
+                    <button
+                            v-for="option in filter.options"
+                            :key="option.value"
+                            :aria-pressed="filter.active === option.value"
+                            type="button"
+                            @click="setFilter(filter.key, option.value)"
+                    >
+                        {{ option.label }}
+                        <span class="ms-1.5 tabular-nums">{{
+                                filter.counts.get(option.value) ?? 0
+                            }}</span>
+                    </button>
+                </div>
+            </template>
         </div>
 
-        <section v-if="writing.length" class="mt-14">
-            <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">
-                {{ t('novels.currentlyWriting') }}
-            </p>
+        <section v-if="sections.latest" class="mt-12">
+            <h2 class="section-label">{{ t('novels.latest') }}</h2>
+            <NovelFeature :key="sections.latest.path" :novel="sections.latest" class="mt-5"/>
+        </section>
 
-            <div class="mt-5 space-y-6">
-                <NovelFeature v-for="novel in writing" :key="novel.path" :novel="novel"/>
+        <section v-if="sections.writing.length" class="mt-14">
+            <h2 class="section-label">{{ t('novels.currentlyWriting') }}</h2>
+
+            <div class="mt-7 space-y-7">
+                <NovelSerial
+                        v-for="(novel, index) in sections.writing"
+                        :key="novel.path"
+                        :index="index"
+                        :novel="novel"
+                />
             </div>
         </section>
 
-        <section v-if="recent.length" class="mt-14">
-            <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">
-                {{ t('novels.recent') }}
-            </p>
+        <section v-if="sections.recent.length" class="mt-14">
+            <h2 class="section-label">{{ t('novels.recent') }}</h2>
 
-            <div class="mt-4 border-t border-default">
-                <NovelCard v-for="novel in recent" :key="novel.path" :novel="novel"/>
+            <div class="mt-5">
+                <NovelCard
+                        v-for="(novel, index) in sections.recent" :key="novel.path"
+                        :index="index" :novel="novel"/>
             </div>
         </section>
 
         <section
                 v-if="!filtered.length"
-                class="mt-16 border-t border-default py-20 text-center"
+                class="empty-panel mt-16"
         >
             <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">
                 {{ t('novels.emptyEyebrow') }}
@@ -254,10 +234,22 @@ usePageMeta({
                     v-if="activeType !== 'all' || activeStatus !== 'all'"
                     class="mt-6"
                     variant="outline"
-                    @click="setFilter('type', 'all'); setFilter('status', 'all')"
+                    @click="setFilter('all')"
             >
                 {{ t('novels.all') }}
             </UButton>
         </section>
     </div>
 </template>
+
+<style scoped>
+@container (width < 30rem) {
+    .filter-group button {
+        padding-inline: .5625rem;
+    }
+
+    .filter-group:lang(en):has(> :nth-child(4)) button {
+        flex: 1 0 40%;
+    }
+}
+</style>

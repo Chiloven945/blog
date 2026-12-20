@@ -22,38 +22,20 @@ usePageMeta({
 </script>
 
 <template>
-    <div>
-        <header class="border-b border-default pb-8">
-            <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">
-                {{ t('tags.label') }}
-            </p>
-            <h1 class="mt-3 font-display-sans text-3xl font-bold tracking-tight text-highlighted sm:text-4xl">
-                {{ t('tags.title') }}
-            </h1>
-            <p class="mt-3 max-w-2xl text-base/7 text-muted">
-                {{ t('tags.description') }}
-            </p>
-        </header>
+    <div class="@container">
+        <AppPageBanner section="tags"/>
 
-        <div
-                v-if="orderedTags.length"
-                class="tag-mosaic mt-10 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
-        >
+        <ul v-if="orderedTags.length" class="tag-mosaic mt-10">
             <TagTile
                     v-for="(tag, index) in orderedTags"
                     :key="tag.key"
                     :index="index"
                     :tag="tag"
             />
-        </div>
+        </ul>
 
-        <div
-                v-else
-                class="mt-10 rounded-sm border border-dashed border-default px-6 py-16 text-center"
-        >
-            <p class="font-mono text-xs tracking-[0.3em] text-muted uppercase">
-                {{ t('tags.emptyEyebrow') }}
-            </p>
+        <div v-else class="empty-panel mt-10">
+            <p class="section-label justify-center">{{ t('tags.emptyEyebrow') }}</p>
             <p class="mt-3 text-lg font-bold text-highlighted">{{ t('tags.empty') }}</p>
             <p class="mt-2 text-sm text-muted">{{ t('tags.emptyDescription') }}</p>
         </div>

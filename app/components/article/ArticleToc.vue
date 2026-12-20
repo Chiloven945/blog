@@ -14,6 +14,7 @@ const props = withDefaults(
 const {t} = useI18n()
 const activeId = ref('')
 const navRef = ref<HTMLElement | null>(null)
+const open = ref(false)
 
 const flatLinks = computed(() => {
     const result: TocLinkLike[] = []
@@ -31,13 +32,15 @@ const flatLinks = computed(() => {
     return result
 })
 
-// Headings sit under the floating nav, so treat everything above this line
-// as "already read" when deciding the active section.
-const ACTIVATION_OFFSET = 112
-
 function updateActive() {
-    let current = ''
+    if (props.variant === 'desktop'
+        ? !navRef.value?.clientHeight
+        : !open.value) {
+        return
+    }
 
+    const padding = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+    let current = ''
     for (const link of flatLinks.value) {
         const element = document.getElementById(link.id)
 
@@ -45,11 +48,11 @@ function updateActive() {
             continue
         }
 
-        if (element.getBoundingClientRect().top <= ACTIVATION_OFFSET) {
-            current = link.id
-        } else {
+        const top = Math.round(element.getBoundingClientRect().top)
+        if (top > padding && top > padding + Number.parseFloat(getComputedStyle(element).scrollMarginTop)) {
             break
         }
+        current = link.id
     }
 
     activeId.value = current || flatLinks.value[0]?.id || ''
@@ -60,7 +63,7 @@ function updateActive() {
 function followActive() {
     const nav = navRef.value
 
-    if (!nav) {
+    if (!nav || nav.contains(document.activeElement)) {
         return
     }
 
@@ -95,6 +98,8 @@ watch(activeId, () => {
     nextTick(followActive)
 })
 
+watch(open, updateActive, {flush: 'post'})
+
 onMounted(() => {
     updateActive()
     followActive()
@@ -119,16 +124,14 @@ onBeforeUnmount(() => {
             aria-label="Table of contents"
             class="min-h-0 flex-1 overflow-y-auto"
     >
-        <ul class="space-y-0.5">
+        <ul class="toc-list">
             <li v-for="link in flatLinks" :key="link.id">
                 <a
-                        :class="activeId === link.id
-                            ? 'border-primary font-medium text-highlighted'
-                            : 'border-transparent text-muted hover:text-default'"
+                        :aria-current="activeId === link.id ? 'location' : undefined"
                         :data-active="activeId === link.id ? 'true' : 'false'"
                         :href="`#${link.id}`"
                         :style="{paddingLeft: link.depth > 2 ? '1.5rem' : '0.75rem'}"
-                        class="-ml-px block border-l-2 py-1 pl-3 text-sm/5 transition-colors"
+                        class="block py-1 text-sm/5"
                 >
                     {{ link.text }}
                 </a>
@@ -136,28 +139,72 @@ onBeforeUnmount(() => {
         </ul>
     </nav>
 
-    <UCollapsible v-else class="lg:hidden">
+    <UCollapsible v-else v-model:open="open" class="lg:hidden">
         <UButton
                 :label="t('post.toc')"
                 block
+                class="min-h-11"
                 color="neutral"
                 trailing-icon="i-lucide-chevron-down"
                 variant="ghost"
         />
 
         <template #content>
-            <ul class="mt-2 space-y-0.5 border-s border-default pl-1">
-                <li v-for="link in flatLinks" :key="link.id">
-                    <a
-                            :class="activeId === link.id ? 'text-primary' : 'text-muted hover:text-highlighted'"
-                            :href="`#${link.id}`"
-                            :style="{paddingLeft: link.depth > 2 ? '1.5rem' : '0.75rem'}"
-                            class="block py-1 text-sm transition-colors"
-                    >
-                        {{ link.text }}
-                    </a>
-                </li>
-            </ul>
+            <nav :aria-label="t('post.toc')">
+                <ul class="toc-list mt-2">
+                    <li v-for="link in flatLinks" :key="link.id">
+                        <a
+                                :aria-current="activeId === link.id ? 'location' : undefined"
+                                :href="`#${link.id}`"
+                                :style="{paddingLeft: link.depth > 2 ? '1.5rem' : '0.75rem'}"
+                                class="block py-3 text-sm"
+                        >
+                            {{ link.text }}
+                        </a>
+                    </li>
+                </ul>
+            </nav>
         </template>
     </UCollapsible>
 </template>
+
+<style scoped>
+.toc-list a {
+    position: relative;
+    padding-inline-end: .5rem;
+    color: var(--ui-text-muted);
+    overflow-wrap: anywhere;
+    text-decoration: none;
+    outline-offset: -2px;
+    transition: background-color var(--duration-base), color var(--duration-base);
+}
+
+.toc-list a::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: .25rem;
+    background: var(--poster-yellow);
+    transform: scaleY(0);
+    transition: transform var(--duration-slow) var(--ease-spring);
+}
+
+.toc-list a:is(:hover, :focus-visible) {
+    background: var(--ui-bg-elevated);
+    color: var(--poster-ink);
+}
+
+.toc-list a[aria-current] {
+    background: var(--poster-blue);
+    color: var(--poster-white);
+}
+
+.toc-list a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+}
+
+.toc-list a:is(:hover, [aria-current])::before {
+    transform: none;
+}
+</style>

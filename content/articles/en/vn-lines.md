@@ -11,7 +11,7 @@ tags:
 Something I tinkered with when I was bored, storing it here It’s basically some kind of
 dialogue/stage description file that could be used for a VN??
 
-### XML
+## XML
 
 XML is really handy 💀💀💀
 
@@ -37,7 +37,7 @@ XML is really handy 💀💀💀
 </stage>
 ```
 
-### YAML
+## YAML
 
 No need to write a bunch of angle brackets, though in some cases it’s still not as handy as XML
 
@@ -78,7 +78,7 @@ stage:
         game:trigger: "1234"
 ```
 
-### JSON
+## JSON
 
 This really isn’t suitable...
 

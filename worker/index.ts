@@ -208,6 +208,17 @@ export default {
         // A localized path reached the Worker only because no static asset exists.
         // Do not rewrite it to another locale; let it become a real 404.
         if (alreadyLocalized(url.pathname)) {
+            if (request.method === 'GET' && request.headers.get('Accept')
+                ?.includes('text/html') && !looksLikeStaticAsset(url.pathname)) {
+                const page = await env.ASSETS.fetch(new Request(new URL('/404', url)))
+                return new Response(page.body, {
+                    status: 404,
+                    headers: {
+                        'Content-Type': 'text/html; charset=utf-8',
+                        'Cache-Control': 'no-store',
+                    },
+                })
+            }
             return env.ASSETS.fetch(request)
         }
 

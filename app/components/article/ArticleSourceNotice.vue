@@ -11,12 +11,12 @@ const authors = computed(() => props.source.authors ?? [])
 </script>
 
 <template>
-    <aside class="border-s-2 border-primary bg-elevated px-4 py-3 text-sm">
-        <p class="font-mono text-xs tracking-[0.2em] text-primary uppercase">
+    <aside class="source-notice text-sm">
+        <p class="section-label">
             {{ t('articles.source') }}
         </p>
 
-        <p class="mt-1 text-default">
+        <p class="font-semibold">
             <a
                     v-if="source.url"
                     :href="source.url"
@@ -38,3 +38,38 @@ const authors = computed(() => props.source.authors ?? [])
         </p>
     </aside>
 </template>
+
+<style scoped>
+.source-notice {
+    display: grid;
+    gap: .25rem 1.5rem;
+    width: fit-content;
+    max-width: 100%;
+    padding: 1rem 1.5rem;
+    background: var(--ui-bg-elevated);
+    overflow-wrap: anywhere;
+}
+
+.section-label {
+    align-self: start;
+    width: fit-content;
+    background: var(--poster-yellow);
+    color: var(--poster-dark);
+    padding: .375rem .625rem;
+    margin: -.125rem 0 .375rem -2rem;
+}
+
+.section-label::before {
+    content: none;
+}
+
+@media (min-width: 640px) {
+    .section-label {
+        grid-row: 1 / span 3;
+    }
+
+    .source-notice > :not(.section-label) {
+        grid-column: 2;
+    }
+}
+</style>

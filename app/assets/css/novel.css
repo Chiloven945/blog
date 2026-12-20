@@ -24,6 +24,17 @@
         font-family: var(--font-reading-serif), serif;
     }
 
+    .novel-colophon .section-label {
+        justify-content: center;
+    }
+
+    .novel-colophon .section-label::after {
+        content: '';
+        width: 1.8em;
+        height: .72em;
+        background: var(--poster-blue);
+    }
+
     .novel-epigraph blockquote {
         border: 0;
         padding: 0;
@@ -100,49 +111,62 @@
     }
 }
 
-/* --------------------------------------------------------------------------
-   Reader chrome (§37, §69)
-   On novel routes the floating navigation is quiet; reading mode removes it
-   and the footer entirely. Keyboard focus always restores full contrast.
-   -------------------------------------------------------------------------- */
-.site-nav {
-    transition: opacity var(--duration-base) var(--ease-out);
-}
-
-html.novel-reading:not(.reading-mode) .site-nav {
-    opacity: 0.5;
-}
-
-html.novel-reading:not(.reading-mode) .site-nav:hover,
-html.novel-reading:not(.reading-mode) .site-nav:has(:focus-visible) {
-    opacity: 1;
-}
-
 html.reading-mode .site-nav,
 html.reading-mode .app-footer {
-    opacity: 0;
-    pointer-events: none;
+    visibility: hidden;
 }
 
-/* The reading controls get the same quiet treatment as the navigation so the
-   two opaque buttons do not stand out against the faded bar; focus restores
-   full contrast. */
-.novel-reading-controls {
-    transition: opacity var(--duration-base) var(--ease-out);
+.reading-mode .novel-title-page .binding {
+    background: transparent;
+    color: var(--ui-text-muted);
 }
 
-html.novel-reading:not(.reading-mode) .novel-reading-controls {
-    opacity: 0.5;
+.reading-mode .novel-title-page :is(.binding, .section-label)::before,
+.reading-mode .novel-title-page :is(.binding, .section-label)::after {
+    visibility: hidden;
 }
 
-html.novel-reading:not(.reading-mode) .novel-reading-controls:hover,
-html.novel-reading:not(.reading-mode) .novel-reading-controls:has(:focus-visible) {
-    opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .site-nav,
-    .novel-reading-controls {
-        transition: none;
+@media (width < 64rem) {
+    html.novel-reading {
+        --reader-bottom: calc(.5rem + env(safe-area-inset-bottom));
+        scroll-padding-bottom: calc(3.5rem + var(--reader-bottom));
     }
+
+    html.novel-reading .app-shell {
+        padding-bottom: calc(3.5rem + var(--reader-bottom));
+    }
+
+    .novel-reading-controls {
+        padding-bottom: var(--reader-bottom, calc(5.5rem + env(safe-area-inset-bottom)));
+    }
+}
+
+@media (width < 48rem) {
+    html.novel-reading:not(.reading-mode) {
+        --reader-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+}
+
+.novel-reading-controls button {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    justify-content: center;
+    border-radius: 0;
+    background: var(--poster-paper);
+    color: var(--poster-ink);
+    transition: translate var(--duration-slow) var(--ease-spring),
+    background-color var(--duration-base), color var(--duration-base);
+}
+
+.novel-reading-controls button[aria-pressed="true"] {
+    background: var(--poster-blue);
+    border-color: var(--poster-blue);
+    color: var(--poster-white);
+}
+
+.novel-reading-controls button:is(:hover, :focus-visible) {
+    translate: 0 -.22rem;
+    background: var(--poster-yellow);
+    border-color: var(--poster-yellow);
+    color: var(--poster-dark);
 }
