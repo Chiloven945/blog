@@ -8,6 +8,7 @@ interface Env {
 
 const LOCALES = new Set<Locale>(['en', 'zh-cn', 'zh-tw'])
 const DEFAULT_LOCALE: Locale = 'en'
+const ANTHROPIC_BOT = /(?:^|[\s;(,])(?:ClaudeBot|Claude-SearchBot|Claude-User|anthropic-ai|Claude-Web)(?=$|[\s/;,)])/i
 
 export function readCookie(request: Request, name: string): string | null {
     const header = request.headers.get('Cookie')
@@ -114,6 +115,29 @@ function looksLikeStaticAsset(pathname: string): boolean {
     return last.includes('.')
 }
 
+function isContentPath(pathname: string): boolean {
+    return alreadyLocalized(pathname)
+        || pathname.startsWith('/search-index/')
+        || pathname.startsWith('/__nuxt_content/')
+        || isNsfwDataPath(pathname)
+        || !looksLikeStaticAsset(pathname)
+}
+
+function crawlerResponse(method: string): Response {
+    const body = method === 'HEAD'
+        ? null
+        : btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(768))))
+
+    return new Response(body, {
+        headers: {
+            'Cache-Control': 'private, no-store',
+            'Content-Type': 'text/plain; charset=utf-8',
+            'X-Content-Type-Options': 'nosniff',
+            Vary: 'User-Agent',
+        },
+    })
+}
+
 function redirectLocale(request: Request, locale: Locale): Response {
     const target = new URL(request.url)
 
@@ -189,6 +213,12 @@ export default {
     async fetch(request: Request, env: Env): Promise<Response> {
         const url = new URL(request.url)
 
+        if ((request.method === 'GET' || request.method === 'HEAD')
+            && ANTHROPIC_BOT.test(request.headers.get('User-Agent') ?? '')
+            && isContentPath(url.pathname)) {
+            return crawlerResponse(request.method)
+        }
+
         // NSFW must be gated before any localized/asset passthrough, otherwise
         // the prerendered NSFW documents would be served unprotected.
         const nsfwDocument = isNsfwDocumentPath(url.pathname)
@@ -205,10 +235,10 @@ export default {
                 : notFound()
         }
 
-        // A localized path reached the Worker only because no static asset exists.
-        // Do not rewrite it to another locale; let it become a real 404.
         if (alreadyLocalized(url.pathname)) {
-            if (request.method === 'GET' && request.headers.get('Accept')
+            const asset = await env.ASSETS.fetch(request)
+
+            if (asset.status === 404 && request.method === 'GET' && request.headers.get('Accept')
                 ?.includes('text/html') && !looksLikeStaticAsset(url.pathname)) {
                 const page = await env.ASSETS.fetch(new Request(new URL('/404', url)))
                 return new Response(page.body, {
@@ -219,7 +249,7 @@ export default {
                     },
                 })
             }
-            return env.ASSETS.fetch(request)
+            return asset
         }
 
         // Missing physical/static assets are not language pages.

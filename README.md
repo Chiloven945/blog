@@ -58,7 +58,7 @@ small, dependency-light runtime.
 | i18n                      | `@nuxtjs/i18n` (`en`, `zh-cn`, `zh-tw`)                                                                     |
 | SEO                       | `@nuxtjs/sitemap`, `@nuxtjs/robots`                                                                         |
 | Comments                  | Giscus (locale-neutral discussion key)                                                                      |
-| Deployment                | Cloudflare Workers (Nitro server build)                                                                     |
+| Deployment                | Cloudflare Workers Static Assets                                                                            |
 | Testing                   | Vitest (unit), Playwright (end-to-end)                                                                      |
 | Linting                   | ESLint (`@nuxt/eslint`)                                                                                     |
 
@@ -192,8 +192,8 @@ i18n/content integrity (locale message-key parity and content slug parity):
 bun run test
 ```
 
-End-to-end tests generate the static site (`bun run generate`) and serve it with `wrangler dev`, so
-the prerendered assets and the tiny locale-redirect Worker run exactly as they do in production.
+End-to-end tests generate the static site (`bun run generate`) and serve the prerendered assets
+and the production Worker with `wrangler dev`.
 They cover the core pages and readers, navigation, language entry/fallback/switch, the unprefixed
 redirects, theme, search, filters, three responsive breakpoints, accessibility, and SEO (internal
 links, RSS, sitemap, canonical/hreflang):
@@ -217,8 +217,13 @@ PLAYWRIGHT_CHROMIUM_EXECUTABLE=/path/to/chromium bun run test:e2e
 
 `bun run generate` emits a fully static `.output/public` (localized HTML, feeds, search indexes,
 sitemap, and robots), and `bun run check:static` verifies the deployment invariants. Production runs
-on Cloudflare Workers at <https://www.chiloven.top> (custom domain, root base path): the prerendered
-assets are served directly, and a tiny Worker only resolves unprefixed language-entry paths.
+on Cloudflare Workers at <https://www.chiloven.top>. The Worker handles language redirects,
+localized documents, feeds, Nuxt payloads, content databases, search indexes and NSFW access.
+Cloudflare serves scripts, styles, fonts, public images and `robots.txt` directly.
+
+For content requests identifying as `ClaudeBot`, `Claude-SearchBot`, `Claude-User`, `anthropic-ai`
+or `Claude-Web`, the Worker returns uncached random text on GET and an empty body on HEAD.
+This policy matches the User-Agent string and does not verify the caller's identity.
 
 ## License
 

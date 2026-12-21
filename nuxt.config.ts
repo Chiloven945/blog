@@ -243,8 +243,6 @@ export default defineNuxtConfig({
                 }
             },
         },
-        // No Cloudflare SSR preset: production is fully prerendered static
-        // assets, and a tiny Worker only handles unprefixed entry redirects.
         prerender: {
             crawlLinks: true,
             routes: [

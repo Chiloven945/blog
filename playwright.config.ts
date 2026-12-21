@@ -1,9 +1,5 @@
 import {defineConfig, devices} from '@playwright/test'
 
-// The suite runs against the built static deployment (`bun run generate`) served
-// by `wrangler dev`: the prerendered assets plus the tiny locale-redirect
-// Worker, exactly as Cloudflare runs it. Chromium is the reference engine;
-// Firefox/WebKit are checked manually before a release.
 const chromiumExecutable = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE
 
 // Some sandboxes set an HTTP proxy without excluding loopback; keep the local
