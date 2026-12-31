@@ -1,4 +1,4 @@
-const LOCALE_SEGMENTS = new Set(['en', 'zh-cn', 'zh-tw'])
+const LOCALE_SEGMENTS = new Set(["en", "zh-cn", "zh-tw"]);
 
 /**
  * Build the locale-neutral Giscus discussion term for a route path.
@@ -12,17 +12,12 @@ const LOCALE_SEGMENTS = new Set(['en', 'zh-cn', 'zh-tw'])
  * the same slug in different collections never shares a discussion.
  */
 export function normalizeGiscusTerm(pathname: string): string {
-    const [path = ''] = pathname
-        .split(/[?#]/, 1)
-    const segments = path
-        .split('/')
-        .filter(segment => segment.length > 0)
+    const [path = ""] = pathname.split(/[?#]/, 1);
+    const segments = path.split("/").filter((segment) => segment.length > 0);
 
     if (segments.length > 0 && LOCALE_SEGMENTS.has(segments[0]!)) {
-        segments.shift()
+        segments.shift();
     }
 
-    return segments.length > 0
-        ? `/${segments.join('/')}`
-        : '/'
+    return segments.length > 0 ? `/${segments.join("/")}` : "/";
 }

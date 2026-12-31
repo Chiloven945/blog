@@ -43,24 +43,27 @@
         justify-content: space-between;
         gap: 1rem;
         height: 100%;
-        padding: clamp(.875rem, 1.8vw, 1.625rem);
+        padding: clamp(0.875rem, 1.8vw, 1.625rem);
         color: var(--tile-ink);
         background: var(--tile-bg);
-        transition: transform .4s var(--ease-spring), background-color var(--duration-base), color var(--duration-base);
+        transition:
+            transform 0.4s var(--ease-spring),
+            background-color var(--duration-base),
+            color var(--duration-base);
     }
 
     .tag-block__label {
         font-family: var(--font-display-sans), sans-serif;
         font-weight: 700;
         line-height: 1.15;
-        letter-spacing: -.035em;
+        letter-spacing: -0.035em;
         overflow-wrap: anywhere;
     }
 
     .tag-block:is(:hover, :focus-visible) {
         position: relative;
         z-index: 1;
-        transform: translateY(-.375rem);
+        transform: translateY(-0.375rem);
         background: var(--poster-yellow);
         color: var(--poster-dark);
         text-decoration: none;

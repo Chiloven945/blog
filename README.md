@@ -21,8 +21,8 @@ small, dependency-light runtime.
 - **Rich Markdown** — syntax-highlighted code with line numbers and copy, callouts, figures,
   galleries, link cards, KaTeX math, custom anchors, and client-rendered Mermaid diagrams (the raw
   source is server-rendered as the fallback).
-- **Search** — a `Ctrl/Cmd + K` command palette and a shareable `/search?q=`
-  page, scoped to the active language.
+- **Search** — a `Ctrl/Cmd + K` command palette and a shareable `/search?q=` page, scoped to the
+  active language.
 - **Sections** — a solid-tone mosaic homepage built from the authored profile (names, facts,
   interests, trying list, stats, tools) with distinct blocks for latest articles and latest fiction,
   plus the full contact/link mosaic; a technical article index with a subtype filter and featured
@@ -43,13 +43,13 @@ small, dependency-light runtime.
 - **Comments & feed** — lazy, color-mode/locale-aware Giscus comments with a single locale-neutral
   discussion key shared by all three locales, and a per-language RSS feed (`/en/rss.xml`,
   `/zh-cn/rss.xml`, `/zh-tw/rss.xml`).
-- **Accessible motion** — reveal animations are an enhancement and respect
-  `prefers-reduced-motion`; content is fully visible without JavaScript.
+- **Accessible motion** — reveal animations are an enhancement and respect `prefers-reduced-motion`;
+  content is fully visible without JavaScript.
 
 ## Technologies
 
 | Concern                   | Choice                                                                                                      |
-|---------------------------|-------------------------------------------------------------------------------------------------------------|
+| ------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | Runtime / package manager | [Bun](https://bun.sh) 1.4.2                                                                                 |
 | Framework                 | [Nuxt 4](https://nuxt.com)                                                                                  |
 | UI primitives             | [Nuxt UI 4](https://ui.nuxt.com)                                                                            |
@@ -118,17 +118,17 @@ and a slug must be unique across articles and novels within a locale. Series des
 title: My article
 description: A short summary.
 date: "2026-09-11"
-subtype: tutorial        # article subtype (shared/config/article-subtypes.ts)
-status: published        # article status (shared/config/statuses.ts)
-tags: [ Java, JEP ]
+subtype: tutorial # article subtype (shared/config/article-subtypes.ts)
+status: published # article status (shared/config/statuses.ts)
+tags: [Java, JEP]
 source:
-  title: "JEP 512: Compact Source Files and Instance Main Methods"
-  url: https://openjdk.org/jeps/512
-  note: |-
-    See [JEP 495](https://openjdk.org/jeps/495) for the earlier preview.
-    The examples below use the final version of `main`.
+    title: "JEP 512: Compact Source Files and Instance Main Methods"
+    url: https://openjdk.org/jeps/512
+    note: |-
+        See [JEP 495](https://openjdk.org/jeps/495) for the earlier preview.
+        The examples below use the final version of `main`.
 statement: |-
-  I tested these examples with **JDK 25**.
+    I tested these examples with **JDK 25**.
 cover: /images/posts/my-article/cover.png
 comments: true
 toc: true
@@ -136,25 +136,25 @@ featured: false
 ---
 ```
 
-| Field      | Default        | Notes                                               |
-|------------|----------------|-----------------------------------------------------|
-| `date`     | required       | `YYYY-MM-DD` or an ISO timestamp                    |
-| `subtype`  | required       | Article or novel subtype (per collection)           |
-| `status`   | `published`    | Articles: `published`; novels default to `complete` |
-| `tags`     | `[]`           | Free-form tags, normalized per locale               |
-| `cover`    | –              | Path under `public/`                                |
-| `source`   | –              | Source title, URL, authors and optional Markdown note |
-| `statement` | –             | Optional Markdown notice for an article             |
-| `license`  | per kind       | Key from `shared/config/licenses.ts`                |
-| `comments` | `true`         | Set to `false` to hide Giscus                       |
-| `toc`      | `true`/`false` | Articles `true`; novels default to `false`          |
-| `series`   | –              | Series slug; set `seriesOrder` alongside it         |
-| `featured` | `false`        |                                                     |
+| Field       | Default        | Notes                                                 |
+| ----------- | -------------- | ----------------------------------------------------- |
+| `date`      | required       | `YYYY-MM-DD` or an ISO timestamp                      |
+| `subtype`   | required       | Article or novel subtype (per collection)             |
+| `status`    | `published`    | Articles: `published`; novels default to `complete`   |
+| `tags`      | `[]`           | Free-form tags, normalized per locale                 |
+| `cover`     | –              | Path under `public/`                                  |
+| `source`    | –              | Source title, URL, authors and optional Markdown note |
+| `statement` | –              | Optional Markdown notice for an article               |
+| `license`   | per kind       | Key from `shared/config/licenses.ts`                  |
+| `comments`  | `true`         | Set to `false` to hide Giscus                         |
+| `toc`       | `true`/`false` | Articles `true`; novels default to `false`            |
+| `series`    | –              | Series slug; set `seriesOrder` alongside it           |
+| `featured`  | `false`        |                                                       |
 
-Both `source.note` and `statement` support Markdown links, emphasis, inline code and lists.
-Use a YAML literal block (`|-`) to preserve line breaks. Blank notes and statements stay hidden.
-The note appears below the source title and authors. The statement appears in a separate
-notice before the table of contents. Either notice can appear on its own.
+Both `source.note` and `statement` support Markdown links, emphasis, inline code and lists. Use a
+YAML literal block (`|-`) to preserve line breaks. Blank notes and statements stay hidden. The note
+appears below the source title and authors. The statement appears in a separate notice before the
+table of contents. Either notice can appear on its own.
 
 Articles default to `license: cc-by-nc-sa-4.0`; novels default to `all-rights-reserved`. Production
 hides `status: draft` (develop with `?drafts=1`).
@@ -175,7 +175,7 @@ language-entry redirectors only. Entry detection reads the saved locale preferen
 then the browser/system language, and falls back to English:
 
 | Content     | en                    | zh-cn                    | zh-tw                    |
-|-------------|-----------------------|--------------------------|--------------------------|
+| ----------- | --------------------- | ------------------------ | ------------------------ |
 | Article     | `/en/articles/<slug>` | `/zh-cn/articles/<slug>` | `/zh-tw/articles/<slug>` |
 | Novel       | `/en/novels/<slug>`   | `/zh-cn/novels/<slug>`   | `/zh-tw/novels/<slug>`   |
 | Custom page | `/en/<slug>`          | `/zh-cn/<slug>`          | `/zh-tw/<slug>`          |
@@ -185,7 +185,7 @@ UI copy lives in `i18n/locales/`; long-form content lives under `content/`.
 ## Scripts
 
 | Script                 | Description                                    |
-|------------------------|------------------------------------------------|
+| ---------------------- | ---------------------------------------------- |
 | `bun run dev`          | Start the dev server                           |
 | `bun run build`        | Build for production                           |
 | `bun run generate`     | Static-generate to `.output/public`            |
@@ -207,11 +207,10 @@ i18n/content integrity (locale message-key parity and content slug parity):
 bun run test
 ```
 
-End-to-end tests generate the static site (`bun run generate`) and serve the prerendered assets
-and the production Worker with `wrangler dev`.
-They cover the core pages and readers, navigation, language entry/fallback/switch, the unprefixed
-redirects, theme, search, filters, three responsive breakpoints, accessibility, and SEO (internal
-links, RSS, sitemap, canonical/hreflang):
+End-to-end tests generate the static site (`bun run generate`) and serve the prerendered assets and
+the production Worker with `wrangler dev`. They cover the core pages and readers, navigation,
+language entry/fallback/switch, the unprefixed redirects, theme, search, filters, three responsive
+breakpoints, accessibility, and SEO (internal links, RSS, sitemap, canonical/hreflang):
 
 ```bash
 bunx playwright install          # Chromium
@@ -237,8 +236,8 @@ localized documents, feeds, Nuxt payloads, content databases, search indexes and
 Cloudflare serves scripts, styles, fonts, public images and `robots.txt` directly.
 
 For content requests identifying as `ClaudeBot`, `Claude-SearchBot`, `Claude-User`, `anthropic-ai`
-or `Claude-Web`, the Worker returns uncached random text on GET and an empty body on HEAD.
-This policy matches the User-Agent string and does not verify the caller's identity.
+or `Claude-Web`, the Worker returns uncached random text on GET and an empty body on HEAD. This
+policy matches the User-Agent string and does not verify the caller's identity.
 
 ## License
 

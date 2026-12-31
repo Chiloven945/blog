@@ -1,17 +1,17 @@
 export function useSearchModal() {
-    const isOpen = useState('search-modal-open', () => false)
+    const isOpen = useState("search-modal-open", () => false);
 
     function open() {
-        isOpen.value = true
+        isOpen.value = true;
     }
 
     function close() {
-        isOpen.value = false
+        isOpen.value = false;
     }
 
     function toggle() {
-        isOpen.value = !isOpen.value
+        isOpen.value = !isOpen.value;
     }
 
-    return {isOpen, open, close, toggle}
+    return { isOpen, open, close, toggle };
 }

@@ -1,11 +1,11 @@
 <script lang="ts" setup>
-const {t} = useI18n()
+    const { t } = useI18n();
 </script>
 
 <template>
     <span
-            :aria-label="t('nsfw.badge')"
-            class="nsfw-badge"
+        :aria-label="t('nsfw.badge')"
+        class="nsfw-badge"
     >
         NSFW
     </span>

@@ -1,4 +1,4 @@
-export {default as fallbackFonts} from '~/assets/css/fallback-fonts.css?url'
+export { default as fallbackFonts } from "~/assets/css/fallback-fonts.css?url";
 
 /**
  * Self-hosted font files that are candidates for <link rel="preload">.
@@ -10,31 +10,31 @@ export {default as fallbackFonts} from '~/assets/css/fallback-fonts.css?url'
  */
 export interface FontAssets {
     /** UI + article reading Latin sans. */
-    sans: string
+    sans: string;
     /** Novel reading Latin serif. */
-    serif: string
+    serif: string;
     /** Code face. */
-    code: string
+    code: string;
 }
 
 const fontAssets: FontAssets = {
-    sans: '/fonts/google-sans-flex/GoogleSansFlex-VF.woff2',
-    serif: '/fonts/libre-baskerville/LibreBaskerville-VF.woff2',
-    code: '/fonts/cascadia-code/CascadiaCode-VF.woff2',
-}
+    sans: "/fonts/google-sans-flex/GoogleSansFlex-VF.woff2",
+    serif: "/fonts/libre-baskerville/LibreBaskerville-VF.woff2",
+    code: "/fonts/cascadia-code/CascadiaCode-VF.woff2",
+};
 
 /** The fixed font asset set (kept locale-independent by design). */
 export function resolveFontFiles(_locale?: string): FontAssets {
-    return fontAssets
+    return fontAssets;
 }
 
 /** Build a `<link rel="preload">` descriptor for a self-hosted font file. */
 export function fontPreloadLink(href: string) {
     return {
-        rel: 'preload' as const,
-        as: 'font' as const,
-        type: 'font/woff2',
+        rel: "preload" as const,
+        as: "font" as const,
+        type: "font/woff2",
         href,
-        crossorigin: 'anonymous' as const,
-    }
+        crossorigin: "anonymous" as const,
+    };
 }

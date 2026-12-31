@@ -1,15 +1,15 @@
 <template>
     <div class="app-shell home-shell">
-        <AppFloatingNavigation/>
+        <AppFloatingNavigation />
 
         <main
-                id="main"
-                class="flex-1"
-                tabindex="-1"
+            id="main"
+            class="flex-1"
+            tabindex="-1"
         >
-            <slot/>
+            <slot />
         </main>
 
-        <AppFooter/>
+        <AppFooter />
     </div>
 </template>

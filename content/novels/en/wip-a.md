@@ -5,16 +5,15 @@ date: 2025-12-20
 subtype: serial
 status: wip
 tags:
-  - 恋爱
-  - furry
-  - 兽人
-  - 狼
-  - 龙
-  - 纯爱
-  - bl
+    - 恋爱
+    - furry
+    - 兽人
+    - 狼
+    - 龙
+    - 纯爱
+    - bl
 license: all-rights-reserved
 toc: false
 ---
 
 This post is only available in Chinese.
-

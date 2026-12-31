@@ -1,15 +1,17 @@
 ---
 title: Untitled
-description: It’s actually just me slacking off a little while doing my homework~ I didn’t really put much effort into developing the character.
+description:
+    It’s actually just me slacking off a little while doing my homework~ I didn’t really put much
+    effort into developing the character.
 date: 2024-10-23
 subtype: short-story
 status: complete
 tags:
-  - Romance
-  - BL
-  - Non-Explicit
-  - Furry
-  - Causerie
+    - Romance
+    - BL
+    - Non-Explicit
+    - Furry
+    - Causerie
 license: all-rights-reserved
 toc: false
 ---
@@ -34,8 +36,7 @@ people adapt to a life racing at the speed of light—the ceaseless grind of nin
 become second nature, leaving none with even a spare breath to cast a passing glance at the world
 around them. And I—how did I come to wander into this sycamore grove?
 
-::scene-break
-::
+::scene-break ::
 
 “Where do you think we go when we die?”
 
@@ -63,8 +64,7 @@ an unspoken foreboding brushing against my heart, leaving an ache that tasted bi
 
 “Alright, alright…”
 
-::scene-break
-::
+::scene-break ::
 
 The musky scent of decaying leaves and damp earth never nauseated me; rather, it held me spellbound.
 Whenever those shifting, earthy notes hung in the air, my thoughts would drift back to that
@@ -93,8 +93,7 @@ dissolve like a soap bubble at dawn, leaving nothing behind.
 In the end, all he became was a square metal box, neither heavy nor light, weighing precisely four
 pounds.
 
-::scene-break
-::
+::scene-break ::
 
 “My favorite place? Probably the sea.”
 
@@ -108,8 +107,7 @@ against the glass.
 My eyes followed his to the distant horizon where deep navy and soft cyan merged at the edge of the
 world, touched by an elusive shimmer of white whose glare forced me to look away.
 
-::scene-break
-::
+::scene-break ::
 
 The traffic lights cycled mechanically through red, yellow, and green; the sidewalks stretched out
 in hushed silence; old streetlamps cast a hazy amber glow; along the embankment, moss crept across
@@ -137,8 +135,7 @@ Yet lost him I had. Could I not even keep this box as a token to hold onto?
 His voice seemed to brush past my ear, like a spectral hand gently tousling my hair, caressing my
 cheek, grazing the sharp points of my canines.
 
-::scene-break
-::
+::scene-break ::
 
 “I’ll be watching you from the edge of the sky…”
 
@@ -152,8 +149,7 @@ He turned toward me, wearing that familiar, unchanging smile.
 
 Silence was the only answer I could offer.
 
-::scene-break
-::
+::scene-break ::
 
 I looked up: the sky that had once glowed with liquid gold had surrendered to a mantle of bruised
 indigo and violet as the curtain of night fell in silence. The stars reemerged, seemingly more
@@ -161,8 +157,7 @@ abundant this time, like countless unblinking eyes watching over the earth, rend
 beneath their celestial brilliance all the more humble and dim. In this fleeting expanse between
 heaven and earth, there was only the vast sea of stars to keep me company.
 
-::scene-break
-::
+::scene-break ::
 
 “Then how am I supposed to know which one is you?”
 
@@ -173,8 +168,7 @@ trace his path?
 
 “The brightest one to you.”
 
-::scene-break
-::
+::scene-break ::
 
 A horn hummed from a distant freighter, while the nearby lighthouse cut its first beam into the
 emerging dark. Turning to the heavens, I saw it: the brightest star pulsing gently, as if waving,
@@ -186,8 +180,7 @@ leaving me utterly spellbound.
 The fine dust of calcium, phosphorus, oxygen, and carbon finally dissolved into the sea, drifting
 into the currents alongside that single sycamore leaf.
 
-::scene-break
-::
+::scene-break ::
 
 I returned to the sycamore grove.
 
@@ -197,5 +190,4 @@ fruit. There were no withered leaves this time, no drone of insects, no lingerin
 Yet in their place, I found tender shoots, the return of birdsong, the stirrings of life, and an
 all-embracing warmth.
 
-*“Weep not for my parting, for I have never left your side.”*
-
+_“Weep not for my parting, for I have never left your side.”_

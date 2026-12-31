@@ -29,9 +29,9 @@
     }
 
     .novel-colophon .section-label::after {
-        content: '';
+        content: "";
         width: 1.8em;
-        height: .72em;
+        height: 0.72em;
         background: var(--poster-blue);
     }
 
@@ -128,7 +128,7 @@ html.reading-mode .app-footer {
 
 @media (width < 64rem) {
     html.novel-reading {
-        --reader-bottom: calc(.5rem + env(safe-area-inset-bottom));
+        --reader-bottom: calc(0.5rem + env(safe-area-inset-bottom));
         scroll-padding-bottom: calc(3.5rem + var(--reader-bottom));
     }
 
@@ -154,8 +154,10 @@ html.reading-mode .app-footer {
     border-radius: 0;
     background: var(--poster-paper);
     color: var(--poster-ink);
-    transition: translate var(--duration-slow) var(--ease-spring),
-    background-color var(--duration-base), color var(--duration-base);
+    transition:
+        translate var(--duration-slow) var(--ease-spring),
+        background-color var(--duration-base),
+        color var(--duration-base);
 }
 
 .novel-reading-controls button[aria-pressed="true"] {
@@ -165,7 +167,7 @@ html.reading-mode .app-footer {
 }
 
 .novel-reading-controls button:is(:hover, :focus-visible) {
-    translate: 0 -.22rem;
+    translate: 0 -0.22rem;
     background: var(--poster-yellow);
     border-color: var(--poster-yellow);
     color: var(--poster-dark);

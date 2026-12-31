@@ -1,3 +1,3 @@
-import {buildRss} from '../../utils/rss'
+import { buildRss } from "../../utils/rss";
 
-export default defineEventHandler(event => buildRss(event, 'zh-tw'))
+export default defineEventHandler((event) => buildRss(event, "zh-tw"));

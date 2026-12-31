@@ -1,4 +1,4 @@
-import {z} from 'zod'
+import { z } from "zod";
 
 export const linkItemSchema = z.object({
     id: z.string(),
@@ -12,12 +12,12 @@ export const linkItemSchema = z.object({
     order: z.number().default(0),
 
     description: z.record(z.string(), z.string()).default({}),
-})
+});
 
-export type LinkItem = z.infer<typeof linkItemSchema>
+export type LinkItem = z.infer<typeof linkItemSchema>;
 
 export const linksSchema = z.object({
     items: z.array(linkItemSchema).default([]),
-})
+});
 
-export type LinksData = z.infer<typeof linksSchema>
+export type LinksData = z.infer<typeof linksSchema>;

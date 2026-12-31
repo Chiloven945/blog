@@ -1,6 +1,6 @@
-import type {Ref} from 'vue'
-import type {NovelCardItem, NovelDocument} from '#shared/types/novel'
-import {rankRelated} from '~/utils/related-score'
+import type { Ref } from "vue";
+import type { NovelCardItem, NovelDocument } from "#shared/types/novel";
+import { rankRelated } from "~/utils/related-score";
 
 /**
  * Same-kind related novels (never articles), scored deterministically.
@@ -8,46 +8,43 @@ import {rankRelated} from '~/utils/related-score'
  * content-discovery surface.
  */
 export function useRelatedNovels(current: Ref<NovelDocument | null>, limit = 3) {
-    const active = useActiveContentCollection()
-    const {novels: nsfwNovels} = useNsfwContentIndex()
+    const active = useActiveContentCollection();
+    const { novels: nsfwNovels } = useNsfwContentIndex();
 
-    const {data} = useAsyncData(
+    const { data } = useAsyncData(
         () => `related-novels-${active.value.novels}`,
-        () => applyPublicStatus(
-            queryCollection(active.value.novels)
-                .select(
-                    'path',
-                    'title',
-                    'description',
-                    'date',
-                    'subtype',
-                    'status',
-                    'tags',
-                    'series',
-                    'seriesOrder',
-                    'cover',
-                    'coverAlt',
-                    'featured',
-                )
-        )
-            .order('date', 'DESC')
-            .all(),
-    )
+        () =>
+            applyPublicStatus(
+                queryCollection(active.value.novels).select(
+                    "path",
+                    "title",
+                    "description",
+                    "date",
+                    "subtype",
+                    "status",
+                    "tags",
+                    "series",
+                    "seriesOrder",
+                    "cover",
+                    "coverAlt",
+                    "featured",
+                ),
+            )
+                .order("date", "DESC")
+                .all(),
+    );
 
     const related = computed<NovelCardItem[]>(() => {
-        const item = current.value
+        const item = current.value;
 
         if (!item) {
-            return []
+            return [];
         }
 
-        const items = [
-            ...((data.value ?? []) as unknown as NovelCardItem[]),
-            ...nsfwNovels.value,
-        ]
+        const items = [...((data.value ?? []) as unknown as NovelCardItem[]), ...nsfwNovels.value];
 
-        return rankRelated(item, items, limit)
-    })
+        return rankRelated(item, items, limit);
+    });
 
-    return {related}
+    return { related };
 }

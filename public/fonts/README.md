@@ -4,7 +4,7 @@ License files for the font stack. Each bundled family is distributed under the S
 1.1 (OFL). Keep the license files alongside the fonts and preserve the copyright notices.
 
 | Font              | Role                    | Files                     | License file                                       | Source                                          |
-|-------------------|-------------------------|---------------------------|----------------------------------------------------|-------------------------------------------------|
+| ----------------- | ----------------------- | ------------------------- | -------------------------------------------------- | ----------------------------------------------- |
 | Google Sans Flex  | Latin sans (UI/article) | `google-sans-flex`        | `google-sans-flex/google-sans-flex-OFL.txt`        | https://github.com/googlefonts/googlesans-flex  |
 | Google Sans       | Greek/Cyrillic sans     | `google-sans`             | `google-sans/google-sans-OFL.txt`                  | https://fonts.google.com/specimen/Google+Sans   |
 | Source Han Sans   | CJK sans fallback       | `slices/source-han-sans`  | `slices/source-han-sans/source-han-sans-OFL.txt`   | https://github.com/adobe-fonts/source-han-sans  |

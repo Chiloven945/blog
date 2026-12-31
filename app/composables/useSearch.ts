@@ -3,7 +3,7 @@ import {
     type SearchSection,
     searchSections,
     type SearchStatus,
-} from '~/utils/search'
+} from "~/utils/search";
 
 /**
  * Search sections for the active locale.
@@ -15,110 +15,99 @@ import {
  * those sections immediately without reloading. Scoring stays local.
  */
 export function useSearch() {
-    const {locale} = useI18n()
-    const {enabled} = useNsfwPreferences()
+    const { locale } = useI18n();
+    const { enabled } = useNsfwPreferences();
 
     // Locale is an explicit data dimension: one index per language, so
     // switching languages never reuses another locale's results.
-    const statuses = useState<Record<string, SearchStatus>>('search-status', () => ({}))
-    const indices = useState<Record<string, SearchSection[]>>('search-index', () => ({}))
-    const nsfwStatuses = useState<Record<string, SearchStatus>>('nsfw-search-status', () => ({}))
-    const nsfwIndices = useState<Record<string, SearchSection[]>>('nsfw-search-index', () => ({}))
-    const query = ref('')
+    const statuses = useState<Record<string, SearchStatus>>("search-status", () => ({}));
+    const indices = useState<Record<string, SearchSection[]>>("search-index", () => ({}));
+    const nsfwStatuses = useState<Record<string, SearchStatus>>("nsfw-search-status", () => ({}));
+    const nsfwIndices = useState<Record<string, SearchSection[]>>("nsfw-search-index", () => ({}));
+    const query = ref("");
 
-    const status = computed<SearchStatus>(() =>
-        statuses.value[locale.value] ?? 'idle'
-    )
-    const nsfwStatus = computed<SearchStatus>(() =>
-        nsfwStatuses.value[locale.value] ?? 'idle'
-    )
+    const status = computed<SearchStatus>(() => statuses.value[locale.value] ?? "idle");
+    const nsfwStatus = computed<SearchStatus>(() => nsfwStatuses.value[locale.value] ?? "idle");
 
-    const normalSections = computed<SearchSection[]>(() =>
-        indices.value[locale.value] ?? []
-    )
+    const normalSections = computed<SearchSection[]>(() => indices.value[locale.value] ?? []);
     // Cached NSFW sections only ever surface while the preference is on.
     const nsfwSections = computed<SearchSection[]>(() =>
-        enabled.value
-            ? (nsfwIndices.value[locale.value] ?? [])
-            : []
-    )
+        enabled.value ? (nsfwIndices.value[locale.value] ?? []) : [],
+    );
 
     const sections = computed<SearchSection[]>(() => [
         ...normalSections.value,
         ...nsfwSections.value,
-    ])
+    ]);
 
     async function loadIndex(code: string, nsfw: boolean): Promise<SearchSection[]> {
-        const path = nsfw
-            ? `/nsfw-data/search/${code}.json`
-            : `/search-index/${code}.json`
+        const path = nsfw ? `/nsfw-data/search/${code}.json` : `/search-index/${code}.json`;
 
-        return await $fetch<SearchSection[]>(path)
+        return await $fetch<SearchSection[]>(path);
     }
 
     async function ensureNormalIndex() {
-        const code = locale.value
+        const code = locale.value;
 
-        if (statuses.value[code] === 'ready' || statuses.value[code] === 'loading') {
-            return
+        if (statuses.value[code] === "ready" || statuses.value[code] === "loading") {
+            return;
         }
 
-        statuses.value = {...statuses.value, [code]: 'loading'}
+        statuses.value = { ...statuses.value, [code]: "loading" };
 
         try {
-            const built = await loadIndex(code, false)
-            indices.value = {...indices.value, [code]: built}
-            statuses.value = {...statuses.value, [code]: 'ready'}
+            const built = await loadIndex(code, false);
+            indices.value = { ...indices.value, [code]: built };
+            statuses.value = { ...statuses.value, [code]: "ready" };
         } catch (error) {
-            statuses.value = {...statuses.value, [code]: 'error'}
-            console.error('[search] failed to build the search index', error)
+            statuses.value = { ...statuses.value, [code]: "error" };
+            console.error("[search] failed to build the search index", error);
         }
     }
 
     async function ensureNsfwIndex() {
-        const code = locale.value
+        const code = locale.value;
 
         if (!enabled.value) {
-            return
+            return;
         }
 
-        if (nsfwStatuses.value[code] === 'ready' || nsfwStatuses.value[code] === 'loading') {
-            return
+        if (nsfwStatuses.value[code] === "ready" || nsfwStatuses.value[code] === "loading") {
+            return;
         }
 
-        nsfwStatuses.value = {...nsfwStatuses.value, [code]: 'loading'}
+        nsfwStatuses.value = { ...nsfwStatuses.value, [code]: "loading" };
 
         try {
-            const built = await loadIndex(code, true)
-            nsfwIndices.value = {...nsfwIndices.value, [code]: built}
-            nsfwStatuses.value = {...nsfwStatuses.value, [code]: 'ready'}
+            const built = await loadIndex(code, true);
+            nsfwIndices.value = { ...nsfwIndices.value, [code]: built };
+            nsfwStatuses.value = { ...nsfwStatuses.value, [code]: "ready" };
         } catch (error) {
-            nsfwStatuses.value = {...nsfwStatuses.value, [code]: 'error'}
-            console.error('[search] failed to build the NSFW search index', error)
+            nsfwStatuses.value = { ...nsfwStatuses.value, [code]: "error" };
+            console.error("[search] failed to build the NSFW search index", error);
         }
     }
 
     // Runs when Search opens (never at opt-in), keeping the heavier NSFW index
     // lazy. The normal index is always loaded.
     async function ensureIndex() {
-        await ensureNormalIndex()
+        await ensureNormalIndex();
 
         if (enabled.value) {
-            await ensureNsfwIndex()
+            await ensureNsfwIndex();
         }
     }
 
     if (import.meta.client) {
-        watch(enabled, value => {
+        watch(enabled, (value) => {
             if (!value) {
-                nsfwIndices.value = {}
-                nsfwStatuses.value = {}
+                nsfwIndices.value = {};
+                nsfwStatuses.value = {};
             }
-        })
+        });
     }
 
-    const results = computed<SearchResultItem[]>(() =>
-        searchSections(sections.value, query.value))
+    const results = computed<SearchResultItem[]>(() => searchSections(sections.value, query.value));
 
     return {
         query,
@@ -126,6 +115,6 @@ export function useSearch() {
         sections,
         status,
         nsfwStatus,
-        ensureIndex
-    }
+        ensureIndex,
+    };
 }

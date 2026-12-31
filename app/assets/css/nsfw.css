@@ -71,8 +71,9 @@
         font-size: 0.8125rem;
         font-weight: 600;
         cursor: pointer;
-        transition: border-color var(--duration-fast, 120ms) var(--ease-out, ease-out),
-        background-color var(--duration-fast, 120ms) var(--ease-out, ease-out);
+        transition:
+            border-color var(--duration-fast, 120ms) var(--ease-out, ease-out),
+            background-color var(--duration-fast, 120ms) var(--ease-out, ease-out);
     }
 
     .nsfw-guard__reveal:hover {

@@ -1,8 +1,8 @@
 <script lang="ts" setup>
-defineProps<{
-    text?: string
-    source?: string
-}>()
+    defineProps<{
+        text?: string;
+        source?: string;
+    }>();
 </script>
 
 <template>
@@ -10,7 +10,10 @@ defineProps<{
         <blockquote class="text-center">
             <slot>{{ text }}</slot>
         </blockquote>
-        <figcaption v-if="source" class="mt-3 text-center text-sm text-muted">
+        <figcaption
+            v-if="source"
+            class="mt-3 text-center text-sm text-muted"
+        >
             — {{ source }}
         </figcaption>
     </figure>

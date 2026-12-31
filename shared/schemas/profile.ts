@@ -1,11 +1,11 @@
-import {z} from 'zod'
+import { z } from "zod";
 
-const noteId = z.string()
+const noteId = z.string();
 
 export const profileSchema = z.object({
     meta: z
         .object({
-            description: z.string().default(''),
+            description: z.string().default(""),
         })
         .prefault({}),
 
@@ -74,12 +74,12 @@ export const profileSchema = z.object({
 
     skills: z
         .object({
-            description: z.string().default(''),
-            image: z.string().default(''),
+            description: z.string().default(""),
+            image: z.string().default(""),
         })
         .prefault({}),
 
     notes: z.record(z.string(), z.string()).default({}),
-})
+});
 
-export type ProfileData = z.infer<typeof profileSchema>
+export type ProfileData = z.infer<typeof profileSchema>;

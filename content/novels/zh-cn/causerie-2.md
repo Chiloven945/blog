@@ -5,9 +5,9 @@ date: 2026-04-19
 subtype: short-story
 status: complete
 tags:
-  - 清水
-  - 随笔
-  - 文学
+    - 清水
+    - 随笔
+    - 文学
 license: all-rights-reserved
 toc: false
 ---
@@ -78,8 +78,7 @@ toc: false
 
 信在此处结束。没有落款，没有日期。最后一个字没有写完，拖出一条长长的铅笔痕，像手指滑过纸面。
 
-::scene-break
-::
+::scene-break ::
 
 邮局的人后来告诉伊万，这封信是从一个护士手里辗转来的。
 
@@ -112,4 +111,3 @@ toc: false
 那年他十七岁。前路漫长，身后的人一个都不在了。但胸口的信是热的。
 
 至少，信是热的。
-

@@ -1,65 +1,65 @@
 items:
-  - id: bigcake
-    name: 晓雨杂记
-    url: https://www.notbigcake.net
-    avatar: https://objects.notbigcake.net/bigcake-blog-images/brand/avatar-128x.webp
-    description:
-      zh-cn: 也许我们会分别，但我们将永远不会忘记彼此
-      zh-tw: 也許我們會分別，但我們將永遠不會忘記彼此
-      en: 也许我们会分别，但我们将永远不会忘记彼此
-  - id: guaizai
-    name: GuaiZai's Blog
-    url: https://blog.guaizai.top/
-    avatar: https://raw.githubusercontent.com/GuaiZai233/GuaiZai233/refs/heads/main/gz-q-head2.png
-    description:
-      zh-cn: Tech Inspires!!!
-      zh-tw: Tech Inspires!!!
-      en: Tech Inspires!!!
-  - id: hill233
-    name: Hill233的小窝
-    url: https://suki.ink/
-    avatar: https://suki.ink/upload/avatar.webp
-    description:
-      zh-cn: 只是一个普普通通的 blog 罢了
-      zh-tw: 只是一個普普通通的 blog 罷了
-      en: 只是一个普普通通的 blog 罢了
-  - id: localsauce
-    name: localsauce
-    url: https://www.pixiv.net/users/49092680
-    avatar: /images/friends/localsauce.png
-    description:
-      zh-cn: 都给我去看山雨欲来风满楼口牙！！！
-      zh-tw: 都給我去看山雨欲來風滿樓口牙！！！
-      en: 都给我去看山雨欲来风满楼口牙！！！
-  - id: luigid
-    name: Luigid
-    url: https://x.com/Luigid215
-    avatar: /images/friends/luigid.jpg
-    description:
-      zh-cn: 努力养oc的音游吃
-      zh-tw: 努力養oc的音游吃
-      en: 努力养oc的音游吃
-  - id: ooooorangeclover
-    name: OoooorangeClover
-    url: https://blog.ooooo.cool/
-    avatar: https://avatars.githubusercontent.com/u/121479279
-    description:
-      zh-cn: 汪！
-      zh-tw: 汪！
-      en: 汪！
-  - id: tangge233
-    name: tangge233 的备忘录
-    url: https://blog.tangge233.top/
-    avatar: https://blog.tangge233.top/avatars/tangge233.webp
-    description:
-      zh-cn: 一只鸽子的备忘录
-      zh-tw: 一隻鴿子的備忘錄
-      en: 一只鸽子的备忘录
-  - id: xphost008
-    name: xphost008
-    url: https://xphost008.github.io/
-    avatar: https://avatars.githubusercontent.com/u/61784773
-    description:
-      zh-cn: 那就这个了
-      zh-tw: 那就這個了
-      en: 那就这个了
+    - id: bigcake
+      name: 晓雨杂记
+      url: https://www.notbigcake.net
+      avatar: https://objects.notbigcake.net/bigcake-blog-images/brand/avatar-128x.webp
+      description:
+          zh-cn: 也许我们会分别，但我们将永远不会忘记彼此
+          zh-tw: 也許我們會分別，但我們將永遠不會忘記彼此
+          en: 也许我们会分别，但我们将永远不会忘记彼此
+    - id: guaizai
+      name: GuaiZai's Blog
+      url: https://blog.guaizai.top/
+      avatar: https://raw.githubusercontent.com/GuaiZai233/GuaiZai233/refs/heads/main/gz-q-head2.png
+      description:
+          zh-cn: Tech Inspires!!!
+          zh-tw: Tech Inspires!!!
+          en: Tech Inspires!!!
+    - id: hill233
+      name: Hill233的小窝
+      url: https://suki.ink/
+      avatar: https://suki.ink/upload/avatar.webp
+      description:
+          zh-cn: 只是一个普普通通的 blog 罢了
+          zh-tw: 只是一個普普通通的 blog 罷了
+          en: 只是一个普普通通的 blog 罢了
+    - id: localsauce
+      name: localsauce
+      url: https://www.pixiv.net/users/49092680
+      avatar: /images/friends/localsauce.png
+      description:
+          zh-cn: 都给我去看山雨欲来风满楼口牙！！！
+          zh-tw: 都給我去看山雨欲來風滿樓口牙！！！
+          en: 都给我去看山雨欲来风满楼口牙！！！
+    - id: luigid
+      name: Luigid
+      url: https://x.com/Luigid215
+      avatar: /images/friends/luigid.jpg
+      description:
+          zh-cn: 努力养oc的音游吃
+          zh-tw: 努力養oc的音游吃
+          en: 努力养oc的音游吃
+    - id: ooooorangeclover
+      name: OoooorangeClover
+      url: https://blog.ooooo.cool/
+      avatar: https://avatars.githubusercontent.com/u/121479279
+      description:
+          zh-cn: 汪！
+          zh-tw: 汪！
+          en: 汪！
+    - id: tangge233
+      name: tangge233 的备忘录
+      url: https://blog.tangge233.top/
+      avatar: https://blog.tangge233.top/avatars/tangge233.webp
+      description:
+          zh-cn: 一只鸽子的备忘录
+          zh-tw: 一隻鴿子的備忘錄
+          en: 一只鸽子的备忘录
+    - id: xphost008
+      name: xphost008
+      url: https://xphost008.github.io/
+      avatar: https://avatars.githubusercontent.com/u/61784773
+      description:
+          zh-cn: 那就这个了
+          zh-tw: 那就這個了
+          en: 那就这个了

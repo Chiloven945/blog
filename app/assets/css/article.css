@@ -56,7 +56,7 @@
 
     .prose-article :is(td, th) > a {
         line-height: 2;
-        padding-block: .2rem;
+        padding-block: 0.2rem;
     }
 
     /* Code blocks can break out slightly wider than the text column. */

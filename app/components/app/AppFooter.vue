@@ -1,16 +1,16 @@
 <script lang="ts" setup>
-import {licenses} from '#shared/config/licenses'
-import {siteConfig} from '#shared/config/site'
+    import { licenses } from "#shared/config/licenses";
+    import { siteConfig } from "#shared/config/site";
 
-const {t, locale} = useI18n()
-const {featured} = useLinks()
+    const { t, locale } = useI18n();
+    const { featured } = useLinks();
 
-const year = new Date().getFullYear()
-const cc = licenses['cc-by-nc-sa-4.0']
+    const year = new Date().getFullYear();
+    const cc = licenses["cc-by-nc-sa-4.0"];
 
-function isExternal(url: string): boolean {
-    return /^https?:\/\//i.test(url)
-}
+    function isExternal(url: string): boolean {
+        return /^https?:\/\//i.test(url);
+    }
 </script>
 
 <template>
@@ -25,42 +25,44 @@ function isExternal(url: string): boolean {
 
                 <div class="mt-6 flex flex-wrap items-start gap-3">
                     <a
-                            :aria-label="t('license.badgeAlt')"
-                            :href="cc.url"
-                            class="tap-target shrink-0"
-                            rel="noopener noreferrer"
-                            target="_blank"
+                        :aria-label="t('license.badgeAlt')"
+                        :href="cc.url"
+                        class="tap-target shrink-0"
+                        rel="noopener noreferrer"
+                        target="_blank"
                     >
                         <img
-                                :alt="t('license.badgeAlt')"
-                                :src="cc.badge"
-                                class="h-6 w-auto"
-                                height="42"
-                                loading="lazy"
-                                width="120"
-                        >
+                            :alt="t('license.badgeAlt')"
+                            :src="cc.badge"
+                            class="h-6 w-auto"
+                            height="42"
+                            loading="lazy"
+                            width="120"
+                        />
                     </a>
 
                     <div class="max-w-md flex-[1_1_15rem] text-sm leading-relaxed opacity-85">
-                        <p>{{ t('license.siteLabel') }}</p>
-                        <p class="mt-1">{{ t('license.siteNote') }}</p>
+                        <p>{{ t("license.siteLabel") }}</p>
+                        <p class="mt-1">{{ t("license.siteNote") }}</p>
                     </div>
                 </div>
             </div>
 
             <div class="lg:col-span-5">
-                <p class="poster-kicker opacity-80">{{ t('common.links') }}</p>
+                <p class="poster-kicker opacity-80">{{ t("common.links") }}</p>
 
-                <ul class="mt-2 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-x-6">
+                <ul
+                    class="mt-2 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-x-6"
+                >
                     <li
-                            v-for="link in featured"
-                            :key="link.id"
+                        v-for="link in featured"
+                        :key="link.id"
                     >
                         <a
-                                :href="localizeInternalUrl(link.url, locale)"
-                                :rel="isExternal(link.url) ? 'noopener noreferrer' : undefined"
-                                :target="isExternal(link.url) ? '_blank' : undefined"
-                                class="inline-flex min-h-11 items-center text-sm opacity-90 transition-opacity hover:opacity-100 hover:underline"
+                            :href="localizeInternalUrl(link.url, locale)"
+                            :rel="isExternal(link.url) ? 'noopener noreferrer' : undefined"
+                            :target="isExternal(link.url) ? '_blank' : undefined"
+                            class="inline-flex min-h-11 items-center text-sm opacity-90 transition-opacity hover:opacity-100 hover:underline"
                         >
                             {{ link.label }}
                         </a>
@@ -72,15 +74,15 @@ function isExternal(url: string): boolean {
 </template>
 
 <style scoped>
-.app-footer {
-    overflow-wrap: anywhere;
-}
+    .app-footer {
+        overflow-wrap: anywhere;
+    }
 
-a {
-    scroll-margin-block: 6rem;
-}
+    a {
+        scroll-margin-block: 6rem;
+    }
 
-a:focus-visible {
-    outline-color: var(--poster-yellow);
-}
+    a:focus-visible {
+        outline-color: var(--poster-yellow);
+    }
 </style>

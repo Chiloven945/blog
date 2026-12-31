@@ -5,7 +5,7 @@ date: 2025-11-18T01:54:47+08:00
 subtype: experiment
 status: published
 tags:
-  - 杂物
+    - 杂物
 ---
 
 闲着没事搞的东西，存这了（  
@@ -43,42 +43,41 @@ XML 是真的好用啊（（
 
 ```yaml
 stage:
-  id: "game:stage1"
+    id: "game:stage1"
 
-  characters:
-    # char: is deletable when no simplified form is used. Array / Map
-    char:
-      - id: "a"
-        value: "A"
-      - id: "b"
-        value: "game:b"
-        type: "1"
-    # simplified form is limited to id and value only!
-    c: "C"
-    d: "game:d"
+    characters:
+        # char: is deletable when no simplified form is used. Array / Map
+        char:
+            - id: "a"
+              value: "A"
+            - id: "b"
+              value: "game:b"
+              type: "1"
+        # simplified form is limited to id and value only!
+        c: "C"
+        d: "game:d"
 
-  sequence:
-    # line only <character>: <value>
-    - a: "test"
+    sequence:
+        # line only <character>: <value>
+        - a: "test"
 
-    # Full version
-    - line:
-        id: "b"
-        value: "test 1 2 3 4 57"
+        # Full version
+        - line:
+              id: "b"
+              value: "test 1 2 3 4 57"
 
-    - event:
-        id: "game:trigger"
-        value: "123"
+        - event:
+              id: "game:trigger"
+              value: "123"
 
-    # General simplified form, limited to id and value only!
-    - line:
-        b: "test"
-    
-    - event:
-        game:trigger: "1234"
+        # General simplified form, limited to id and value only!
+        - line:
+              b: "test"
+
+        - event:
+              game:trigger: "1234"
 ```
 
 ## JSON
 
 这东西真的不适合……
-

@@ -3,15 +3,15 @@
 // label and icon, and never chooses a card renderer.
 export const kinds = {
     article: {
-        labelKey: 'blog.type.article',
-        icon: 'i-lucide-file-text',
+        labelKey: "blog.type.article",
+        icon: "i-lucide-file-text",
     },
     novel: {
-        labelKey: 'blog.type.novel',
-        icon: 'i-lucide-book-open',
+        labelKey: "blog.type.novel",
+        icon: "i-lucide-book-open",
     },
-} as const
+} as const;
 
-export type Kind = keyof typeof kinds
+export type Kind = keyof typeof kinds;
 
-export const kindKeys = Object.keys(kinds) as [Kind, ...Kind[]]
+export const kindKeys = Object.keys(kinds) as [Kind, ...Kind[]];

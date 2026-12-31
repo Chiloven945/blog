@@ -5,9 +5,9 @@ date: 2026-04-19
 subtype: short-story
 status: complete
 tags:
-  - 清水
-  - 隨筆
-  - 文學
+    - 清水
+    - 隨筆
+    - 文學
 license: all-rights-reserved
 toc: false
 ---
@@ -78,8 +78,7 @@ toc: false
 
 信在此處結束。沒有落款，沒有日期。最後一個字沒有寫完，拖出一條長長的鉛筆痕，像手指滑過紙面。
 
-::scene-break
-::
+::scene-break ::
 
 郵局的人後來告訴伊萬，這封信是從一個護士手裡輾轉來的。
 
@@ -112,4 +111,3 @@ toc: false
 那年他十七歲。前路漫長，身後的人一個都不在了。但胸口的信是熱的。
 
 至少，信是熱的。
-

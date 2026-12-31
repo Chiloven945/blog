@@ -6,14 +6,13 @@
  * `useMotionPreference()` exposes reactive refs for setup functions.
  */
 export function prefersReducedMotion(): boolean {
-    return import.meta.client
-        && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    return import.meta.client && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 export function useMotionPreference() {
-    const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+    const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 
-    const motionAllowed = computed(() => !reducedMotion.value)
+    const motionAllowed = computed(() => !reducedMotion.value);
 
-    return {reducedMotion, motionAllowed}
+    return { reducedMotion, motionAllowed };
 }

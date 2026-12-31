@@ -1,11 +1,11 @@
 <script setup lang="ts">
-defineProps<{
-    src: string
-    alt?: string
-    caption?: string
-    width?: string | number
-    height?: string | number
-}>()
+    defineProps<{
+        src: string;
+        alt?: string;
+        caption?: string;
+        width?: string | number;
+        height?: string | number;
+    }>();
 </script>
 
 <template>
@@ -18,7 +18,10 @@ defineProps<{
             loading="lazy"
             class="mx-auto block h-auto max-w-full rounded-sm border border-default"
         />
-        <figcaption v-if="caption" class="mt-2 text-center text-sm text-muted">
+        <figcaption
+            v-if="caption"
+            class="mt-2 text-center text-sm text-muted"
+        >
             {{ caption }}
         </figcaption>
     </figure>
