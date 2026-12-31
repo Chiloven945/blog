@@ -18,6 +18,7 @@ export interface ArticleDocument {
     cover?: string;
     coverAlt?: string;
     source?: ArticleSource;
+    statement?: string | null;
     license?: string;
     comments?: boolean;
     toc?: boolean;

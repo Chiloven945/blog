@@ -121,6 +121,14 @@ date: "2026-09-11"
 subtype: tutorial        # article subtype (shared/config/article-subtypes.ts)
 status: published        # article status (shared/config/statuses.ts)
 tags: [ Java, JEP ]
+source:
+  title: "JEP 512: Compact Source Files and Instance Main Methods"
+  url: https://openjdk.org/jeps/512
+  note: |-
+    See [JEP 495](https://openjdk.org/jeps/495) for the earlier preview.
+    The examples below use the final version of `main`.
+statement: |-
+  I tested these examples with **JDK 25**.
 cover: /images/posts/my-article/cover.png
 comments: true
 toc: true
@@ -135,11 +143,18 @@ featured: false
 | `status`   | `published`    | Articles: `published`; novels default to `complete` |
 | `tags`     | `[]`           | Free-form tags, normalized per locale               |
 | `cover`    | –              | Path under `public/`                                |
+| `source`   | –              | Source title, URL, authors and optional Markdown note |
+| `statement` | –             | Optional Markdown notice for an article             |
 | `license`  | per kind       | Key from `shared/config/licenses.ts`                |
 | `comments` | `true`         | Set to `false` to hide Giscus                       |
 | `toc`      | `true`/`false` | Articles `true`; novels default to `false`          |
 | `series`   | –              | Series slug; set `seriesOrder` alongside it         |
 | `featured` | `false`        |                                                     |
+
+Both `source.note` and `statement` support Markdown links, emphasis, inline code and lists.
+Use a YAML literal block (`|-`) to preserve line breaks. Blank notes and statements stay hidden.
+The note appears below the source title and authors. The statement appears in a separate
+notice before the table of contents. Either notice can appear on its own.
 
 Articles default to `license: cc-by-nc-sa-4.0`; novels default to `all-rights-reserved`. Production
 hides `status: draft` (develop with `?drafts=1`).

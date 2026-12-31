@@ -26,6 +26,7 @@ export const articleSchema = z.object({
     coverAlt: z.string().optional(),
 
     source: sourceSchema.optional(),
+    statement: z.string().nullish(),
 
     license: z.enum(licenseKeys).default("cc-by-nc-sa-4.0"),
     comments: z.boolean().default(true),

@@ -1,5 +1,7 @@
 <script lang="ts" setup>
     import type { ArticleSource } from "#shared/types/article";
+    import ArticleNotice from "./ArticleNotice.vue";
+    import ArticleNoticeMarkdown from "./ArticleNoticeMarkdown.vue";
 
     const props = defineProps<{
         source: ArticleSource;
@@ -7,16 +9,21 @@
 
     const { t } = useI18n();
 
+    const title = computed(() => props.source.title || props.source.url);
     const authors = computed(() => props.source.authors ?? []);
+    const note = computed(() => props.source.note?.trim());
 </script>
 
 <template>
-    <aside class="source-notice text-sm">
-        <p class="section-label">
-            {{ t("articles.source") }}
-        </p>
-
-        <p class="font-semibold">
+    <ArticleNotice
+        v-if="title || authors.length || note"
+        :label="t('articles.source')"
+        class="source-notice"
+    >
+        <p
+            v-if="title"
+            class="font-semibold"
+        >
             <a
                 v-if="source.url"
                 :href="source.url"
@@ -24,9 +31,9 @@
                 rel="noopener noreferrer"
                 target="_blank"
             >
-                {{ source.title || source.url }}
+                {{ title }}
             </a>
-            <span v-else>{{ source.title }}</span>
+            <span v-else>{{ title }}</span>
         </p>
 
         <p
@@ -36,46 +43,10 @@
             {{ t("articles.sourceAuthors") }}: {{ authors.join(", ") }}
         </p>
 
-        <p
-            v-if="source.note"
+        <ArticleNoticeMarkdown
+            v-if="note"
+            :value="note"
             class="mt-1 text-xs text-muted"
-        >
-            {{ source.note }}
-        </p>
-    </aside>
+        />
+    </ArticleNotice>
 </template>
-
-<style scoped>
-    .source-notice {
-        display: grid;
-        gap: 0.25rem 1.5rem;
-        width: fit-content;
-        max-width: 100%;
-        padding: 1rem 1.5rem;
-        background: var(--ui-bg-elevated);
-        overflow-wrap: anywhere;
-    }
-
-    .section-label {
-        align-self: start;
-        width: fit-content;
-        background: var(--poster-yellow);
-        color: var(--poster-dark);
-        padding: 0.375rem 0.625rem;
-        margin: -0.125rem 0 0.375rem -2rem;
-    }
-
-    .section-label::before {
-        content: none;
-    }
-
-    @media (min-width: 640px) {
-        .section-label {
-            grid-row: 1 / span 3;
-        }
-
-        .source-notice > :not(.section-label) {
-            grid-column: 2;
-        }
-    }
-</style>

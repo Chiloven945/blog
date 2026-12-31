@@ -4,6 +4,8 @@
     import ArticleBody from "./ArticleBody.vue";
     import ArticleToc from "./ArticleToc.vue";
     import ArticleTools from "./ArticleTools.vue";
+    import ArticleNotice from "./ArticleNotice.vue";
+    import ArticleNoticeMarkdown from "./ArticleNoticeMarkdown.vue";
     import ArticleSourceNotice from "./ArticleSourceNotice.vue";
     import ArticleRelated from "./ArticleRelated.vue";
 
@@ -24,6 +26,7 @@
     }>();
 
     const { t } = useI18n();
+    const statement = computed(() => props.article.statement?.trim());
 
     function containsLink(node: unknown): boolean {
         return Array.isArray(node) && (node[0] === "a" || node.slice(2).some(containsLink));
@@ -101,6 +104,14 @@
             :source="article.source"
             class="mt-8"
         />
+
+        <ArticleNotice
+            v-if="statement"
+            :label="t('articles.statement')"
+            class="statement-notice mt-8"
+        >
+            <ArticleNoticeMarkdown :value="statement" />
+        </ArticleNotice>
 
         <div
             v-if="showToc"
