@@ -1,285 +1,285 @@
 {
-  "site": {
-    "title": "Chiloven's Blog",
-    "description": "Personal homepage and technical writing archive"
-  },
-  "nav": {
-    "primary": "Primary",
-    "home": "Home",
-    "articles": "Articles",
-    "novels": "Novels",
-    "tags": "Tags",
-    "archives": "Archives",
-    "friends": "Friends",
-    "search": "Search"
-  },
-  "common": {
-    "skipToContent": "Skip to content",
-    "theme": "Toggle theme",
-    "language": "Language",
-    "more": "More",
-    "settings": "Settings",
-    "comingSoon": "Coming soon",
-    "menu": "Menu",
-    "backHome": "Back home",
-    "links": "Links"
-  },
-  "nsfw": {
-    "badge": "NSFW content",
-    "reveal": "Reveal",
-    "ogTitle": "NSFW content",
-    "ogDescription": "This page contains NSFW content. Enable NSFW in the site settings to view it.",
-    "required": "NSFW content is hidden. Enable “Show NSFW content” to open this link."
-  },
-  "settings": {
-    "button": "Settings",
-    "title": "Settings",
-    "subtitle": "Site preferences",
-    "eyebrow": "003 / SITE PREFERENCES",
-    "close": "Close",
-    "categories": {
-      "general": "General",
-      "content": "Content",
-      "features": "Features"
+    "site": {
+        "title": "Chiloven's Blog",
+        "description": "Personal homepage and technical writing archive"
     },
-    "general": {
-      "language": "Language",
-      "languageHint": "Choose the interface and content language.",
-      "colorMode": "Color mode",
-      "colorModeHint": "Choose how the site looks.",
-      "light": "Light",
-      "dark": "Dark",
-      "system": "System"
+    "nav": {
+        "primary": "Primary",
+        "home": "Home",
+        "articles": "Articles",
+        "novels": "Novels",
+        "tags": "Tags",
+        "archives": "Archives",
+        "friends": "Friends",
+        "search": "Search"
     },
-    "content": {
-      "nsfw": "Show NSFW content",
-      "nsfwHint": "Include NSFW entries in browsing, search, tags, archives and recommendations.",
-      "blur": "Blur NSFW content",
-      "blurHint": "Cover NSFW previews while browsing. Reveal individual entries with the Show button.",
-      "confirmEyebrow": "18+ · Adult content",
-      "confirmTitle": "Enable NSFW content?",
-      "confirmBody": "This site will begin displaying adult (NSFW) content across lists, search, tags, archives and recommendations.",
-      "legalNotice": "Not Safe for Work (NSFW) content is made available exclusively to adults. By enabling this setting, you represent and warrant that you have attained the age of majority in the jurisdiction in which you reside, that you are in no event younger than eighteen (18) years of age, and that access to adult material is lawful for you in that jurisdiction.",
-      "legalDisclaimer": "The material made accessible by enabling this setting consists of fictional works created for a mature readership. It is solely the product of the author's invention, does not represent the views or positions of this website or its operator, and is accessed at your sole initiative. Accordingly, you assume full responsibility for your decision to access it and for any consequences arising from that access. To the maximum extent permitted by applicable law, this website and its operator disclaim all liability for any loss, damage, liability, cost, expense, or legal consequence resulting from such access. You remain responsible for ensuring that your use is lawful and that such material is not made accessible to any person who is not legally permitted to view it. Your choice is stored solely on this device and may be revoked at any time.",
-      "acknowledge": "I confirm that I am of legal age and I accept the terms set forth above.",
-      "cancel": "Cancel",
-      "enable": "Enable"
+    "common": {
+        "skipToContent": "Skip to content",
+        "theme": "Toggle theme",
+        "language": "Language",
+        "more": "More",
+        "settings": "Settings",
+        "comingSoon": "Coming soon",
+        "menu": "Menu",
+        "backHome": "Back home",
+        "links": "Links"
     },
-    "features": {
-      "novelReading": "Novel reading",
-      "reset": "Reset reading settings"
+    "nsfw": {
+        "badge": "NSFW content",
+        "reveal": "Reveal",
+        "ogTitle": "NSFW content",
+        "ogDescription": "This page contains NSFW content. Enable NSFW in the site settings to view it.",
+        "required": "NSFW content is hidden. Enable “Show NSFW content” to open this link."
+    },
+    "settings": {
+        "button": "Settings",
+        "title": "Settings",
+        "subtitle": "Site preferences",
+        "eyebrow": "003 / SITE PREFERENCES",
+        "close": "Close",
+        "categories": {
+            "general": "General",
+            "content": "Content",
+            "features": "Features"
+        },
+        "general": {
+            "language": "Language",
+            "languageHint": "Choose the interface and content language.",
+            "colorMode": "Color mode",
+            "colorModeHint": "Choose how the site looks.",
+            "light": "Light",
+            "dark": "Dark",
+            "system": "System"
+        },
+        "content": {
+            "nsfw": "Show NSFW content",
+            "nsfwHint": "Include NSFW entries in browsing, search, tags, archives and recommendations.",
+            "blur": "Blur NSFW content",
+            "blurHint": "Cover NSFW previews while browsing. Reveal individual entries with the Show button.",
+            "confirmEyebrow": "18+ · Adult content",
+            "confirmTitle": "Enable NSFW content?",
+            "confirmBody": "This site will begin displaying adult (NSFW) content across lists, search, tags, archives and recommendations.",
+            "legalNotice": "Not Safe for Work (NSFW) content is made available exclusively to adults. By enabling this setting, you represent and warrant that you have attained the age of majority in the jurisdiction in which you reside, that you are in no event younger than eighteen (18) years of age, and that access to adult material is lawful for you in that jurisdiction.",
+            "legalDisclaimer": "The material made accessible by enabling this setting consists of fictional works created for a mature readership. It is solely the product of the author's invention, does not represent the views or positions of this website or its operator, and is accessed at your sole initiative. Accordingly, you assume full responsibility for your decision to access it and for any consequences arising from that access. To the maximum extent permitted by applicable law, this website and its operator disclaim all liability for any loss, damage, liability, cost, expense, or legal consequence resulting from such access. You remain responsible for ensuring that your use is lawful and that such material is not made accessible to any person who is not legally permitted to view it. Your choice is stored solely on this device and may be revoked at any time.",
+            "acknowledge": "I confirm that I am of legal age and I accept the terms set forth above.",
+            "cancel": "Cancel",
+            "enable": "Enable"
+        },
+        "features": {
+            "novelReading": "Novel reading",
+            "reset": "Reset reading settings"
+        }
+    },
+    "footer": {
+        "rights": "All rights reserved."
+    },
+    "blog": {
+        "label": "WRITING / 002",
+        "title": "Writing",
+        "description": "Technical writing, essays, and fiction.",
+        "all": "All",
+        "empty": "Nothing here yet.",
+        "emptyEyebrow": "EMPTY / 000",
+        "emptyDescription": "Try another category, or check back later.",
+        "type": {
+            "article": "Article",
+            "novel": "Novel"
+        }
+    },
+    "articles": {
+        "kind": "Article",
+        "label": "ARTICLES / 002",
+        "title": "Articles",
+        "description": "Technical notes, docs, tutorials, and translations.",
+        "all": "All",
+        "featured": "Featured",
+        "index": "Index",
+        "empty": "No articles yet.",
+        "emptyEyebrow": "EMPTY / 000",
+        "emptyDescription": "Try another subtype, or check back later.",
+        "tools": "Tools",
+        "copyLink": "Copy link",
+        "copied": "Copied",
+        "backToTop": "Back to top",
+        "source": "Source",
+        "sourceAuthors": "Authors"
+    },
+    "novels": {
+        "kind": "Novel",
+        "label": "NOVELS / 003",
+        "title": "Novels",
+        "description": "Stories, vignettes, and serials.",
+        "all": "All",
+        "subtypeLabel": "Type",
+        "statusLabel": "Status",
+        "latest": "Latest work",
+        "currentlyWriting": "Currently writing",
+        "recent": "Recent works",
+        "series": "Series",
+        "empty": "The shelf is still empty.",
+        "emptyEyebrow": "EMPTY / 000",
+        "emptyDescription": "New writing will appear here."
+    },
+    "tags": {
+        "label": "TAGS / 006",
+        "title": "Tags",
+        "description": "Free-form tags across articles and novels.",
+        "entries": "{count} entry | {count} entries",
+        "articles": "Articles",
+        "novels": "Novels",
+        "backToTags": "All tags",
+        "empty": "No tags yet.",
+        "emptyEyebrow": "EMPTY / 000",
+        "emptyDescription": "Tags appear as new writing is published."
+    },
+    "article": {
+        "subtype": {
+            "note": "Note",
+            "essay": "Essay",
+            "journal": "Journal",
+            "documentation": "Documentation",
+            "tutorial": "Tutorial",
+            "translation": "Translation",
+            "reference": "Reference",
+            "experiment": "Experiment"
+        },
+        "status": {
+            "draft": "Draft",
+            "published": "Published",
+            "wip": "In progress",
+            "deprecated": "Deprecated",
+            "archived": "Archived"
+        },
+        "related": "Related articles"
+    },
+    "novel": {
+        "sceneBreak": "Scene break",
+        "related": "More fiction",
+        "firstPublished": "First published {date}",
+        "subtype": {
+            "shortStory": "Short story",
+            "vignette": "Vignette",
+            "novella": "Novella",
+            "serial": "Serial",
+            "prose": "Prose",
+            "fragment": "Fragment"
+        },
+        "status": {
+            "draft": "Draft",
+            "wip": "Writing",
+            "complete": "Complete",
+            "paused": "Paused",
+            "abandoned": "Abandoned"
+        },
+        "reading": {
+            "settings": "Reading settings",
+            "settingsHint": "Adjust the reading style of the text.",
+            "size": "Text size",
+            "small": "S",
+            "medium": "M",
+            "large": "L",
+            "leading": "Line spacing",
+            "compact": "Compact",
+            "normal": "Normal",
+            "airy": "Airy",
+            "width": "Column width",
+            "narrow": "Narrow",
+            "wide": "Wide",
+            "indent": "Paragraph indent",
+            "on": "On",
+            "off": "Off",
+            "readingMode": "Reading mode",
+            "exit": "Exit reading mode"
+        }
+    },
+    "series": {
+        "status": {
+            "planned": "Planned",
+            "ongoing": "Ongoing",
+            "complete": "Complete",
+            "paused": "Paused",
+            "abandoned": "Abandoned"
+        },
+        "part": "Part {n}"
+    },
+    "license": {
+        "ccByNcSa": "CC BY-NC-SA 4.0",
+        "allRightsReserved": "All Rights Reserved",
+        "badgeAlt": "CC BY-NC-SA 4.0",
+        "articleStatement": "This work is licensed under the {license} license.",
+        "siteLabel": "Except where otherwise noted, site content is licensed under CC BY-NC-SA 4.0.",
+        "siteNote": "Individual works may be released under a different license; the license stated on the work's own page prevails."
+    },
+    "footnotes": {
+        "title": "Notes"
+    },
+    "mermaid": {
+        "copySource": "Copy diagram source",
+        "copied": "Copied",
+        "error": "This diagram could not be rendered. Its source is shown above."
+    },
+    "search": {
+        "label": "SEARCH / 007",
+        "title": "Search",
+        "description": "Find keywords across posts and pages in the current language.",
+        "placeholder": "Search the site…",
+        "loading": "Loading the search index…",
+        "loadError": "Couldn’t load the search index.",
+        "retry": "Retry",
+        "emptyEyebrow": "EMPTY / 000",
+        "startTyping": "Type a keyword to start searching.",
+        "noResults": "No results for “{query}”.",
+        "results": "{count} results",
+        "hintNavigate": "navigate",
+        "hintSelect": "open",
+        "hintClose": "close"
+    },
+    "archives": {
+        "label": "ARCHIVE / 004",
+        "title": "Archives",
+        "description": "Every post, grouped by year and month.",
+        "empty": "Nothing archived yet.",
+        "emptyEyebrow": "EMPTY / 000"
+    },
+    "friends": {
+        "label": "LINKS / 005",
+        "title": "Friends",
+        "description": "People and places worth visiting.",
+        "empty": "No friends listed yet.",
+        "emptyEyebrow": "EMPTY / 000",
+        "invite": {
+            "title": "Add this site",
+            "description": "Adding me to your friends page? Everything is on this card."
+        }
+    },
+    "home": {
+        "names": "Aliases",
+        "facts": "About me",
+        "languages": "Languages",
+        "articles": "Latest posts",
+        "fiction": "Latest stories",
+        "interests": "Hobbies",
+        "trying": "In progress",
+        "stats": "Activity",
+        "tools": "Toolkit",
+        "contact": "Get in touch",
+        "noArticles": "No articles yet."
+    },
+    "post": {
+        "toc": "Contents",
+        "readingTime": "{minutes} min read",
+        "updated": "Updated",
+        "previous": "Previous",
+        "next": "Next",
+        "license": "License",
+        "comments": "Comments"
+    },
+    "error": {
+        "notFoundEyebrow": "404 / Route Not Found",
+        "notFoundTitle": "Not all those who wander are lost.",
+        "backHome": "Back home",
+        "genericTitle": "Something went wrong.",
+        "postNotFound": "Post not found.",
+        "pageNotFound": "Page not found."
     }
-  },
-  "footer": {
-    "rights": "All rights reserved."
-  },
-  "blog": {
-    "label": "WRITING / 002",
-    "title": "Writing",
-    "description": "Technical writing, essays, and fiction.",
-    "all": "All",
-    "empty": "Nothing here yet.",
-    "emptyEyebrow": "EMPTY / 000",
-    "emptyDescription": "Try another category, or check back later.",
-    "type": {
-      "article": "Article",
-      "novel": "Novel"
-    }
-  },
-  "articles": {
-    "kind": "Article",
-    "label": "ARTICLES / 002",
-    "title": "Articles",
-    "description": "Technical notes, docs, tutorials, and translations.",
-    "all": "All",
-    "featured": "Featured",
-    "index": "Index",
-    "empty": "No articles yet.",
-    "emptyEyebrow": "EMPTY / 000",
-    "emptyDescription": "Try another subtype, or check back later.",
-    "tools": "Tools",
-    "copyLink": "Copy link",
-    "copied": "Copied",
-    "backToTop": "Back to top",
-    "source": "Source",
-    "sourceAuthors": "Authors"
-  },
-  "novels": {
-    "kind": "Novel",
-    "label": "NOVELS / 003",
-    "title": "Novels",
-    "description": "Stories, vignettes, and serials.",
-    "all": "All",
-    "subtypeLabel": "Type",
-    "statusLabel": "Status",
-    "latest": "Latest work",
-    "currentlyWriting": "Currently writing",
-    "recent": "Recent works",
-    "series": "Series",
-    "empty": "The shelf is still empty.",
-    "emptyEyebrow": "EMPTY / 000",
-    "emptyDescription": "New writing will appear here."
-  },
-  "tags": {
-    "label": "TAGS / 006",
-    "title": "Tags",
-    "description": "Free-form tags across articles and novels.",
-    "entries": "{count} entry | {count} entries",
-    "articles": "Articles",
-    "novels": "Novels",
-    "backToTags": "All tags",
-    "empty": "No tags yet.",
-    "emptyEyebrow": "EMPTY / 000",
-    "emptyDescription": "Tags appear as new writing is published."
-  },
-  "article": {
-    "subtype": {
-      "note": "Note",
-      "essay": "Essay",
-      "journal": "Journal",
-      "documentation": "Documentation",
-      "tutorial": "Tutorial",
-      "translation": "Translation",
-      "reference": "Reference",
-      "experiment": "Experiment"
-    },
-    "status": {
-      "draft": "Draft",
-      "published": "Published",
-      "wip": "In progress",
-      "deprecated": "Deprecated",
-      "archived": "Archived"
-    },
-    "related": "Related articles"
-  },
-  "novel": {
-    "sceneBreak": "Scene break",
-    "related": "More fiction",
-    "firstPublished": "First published {date}",
-    "subtype": {
-      "shortStory": "Short story",
-      "vignette": "Vignette",
-      "novella": "Novella",
-      "serial": "Serial",
-      "prose": "Prose",
-      "fragment": "Fragment"
-    },
-    "status": {
-      "draft": "Draft",
-      "wip": "Writing",
-      "complete": "Complete",
-      "paused": "Paused",
-      "abandoned": "Abandoned"
-    },
-    "reading": {
-      "settings": "Reading settings",
-      "settingsHint": "Adjust the reading style of the text.",
-      "size": "Text size",
-      "small": "S",
-      "medium": "M",
-      "large": "L",
-      "leading": "Line spacing",
-      "compact": "Compact",
-      "normal": "Normal",
-      "airy": "Airy",
-      "width": "Column width",
-      "narrow": "Narrow",
-      "wide": "Wide",
-      "indent": "Paragraph indent",
-      "on": "On",
-      "off": "Off",
-      "readingMode": "Reading mode",
-      "exit": "Exit reading mode"
-    }
-  },
-  "series": {
-    "status": {
-      "planned": "Planned",
-      "ongoing": "Ongoing",
-      "complete": "Complete",
-      "paused": "Paused",
-      "abandoned": "Abandoned"
-    },
-    "part": "Part {n}"
-  },
-  "license": {
-    "ccByNcSa": "CC BY-NC-SA 4.0",
-    "allRightsReserved": "All Rights Reserved",
-    "badgeAlt": "CC BY-NC-SA 4.0",
-    "articleStatement": "This work is licensed under the {license} license.",
-    "siteLabel": "Except where otherwise noted, site content is licensed under CC BY-NC-SA 4.0.",
-    "siteNote": "Individual works may be released under a different license; the license stated on the work's own page prevails."
-  },
-  "footnotes": {
-    "title": "Notes"
-  },
-  "mermaid": {
-    "copySource": "Copy diagram source",
-    "copied": "Copied",
-    "error": "This diagram could not be rendered. Its source is shown above."
-  },
-  "search": {
-    "label": "SEARCH / 007",
-    "title": "Search",
-    "description": "Find keywords across posts and pages in the current language.",
-    "placeholder": "Search the site…",
-    "loading": "Loading the search index…",
-    "loadError": "Couldn’t load the search index.",
-    "retry": "Retry",
-    "emptyEyebrow": "EMPTY / 000",
-    "startTyping": "Type a keyword to start searching.",
-    "noResults": "No results for “{query}”.",
-    "results": "{count} results",
-    "hintNavigate": "navigate",
-    "hintSelect": "open",
-    "hintClose": "close"
-  },
-  "archives": {
-    "label": "ARCHIVE / 004",
-    "title": "Archives",
-    "description": "Every post, grouped by year and month.",
-    "empty": "Nothing archived yet.",
-    "emptyEyebrow": "EMPTY / 000"
-  },
-  "friends": {
-    "label": "LINKS / 005",
-    "title": "Friends",
-    "description": "People and places worth visiting.",
-    "empty": "No friends listed yet.",
-    "emptyEyebrow": "EMPTY / 000",
-    "invite": {
-      "title": "Add this site",
-      "description": "Adding me to your friends page? Everything is on this card."
-    }
-  },
-  "home": {
-    "names": "Aliases",
-    "facts": "About me",
-    "languages": "Languages",
-    "articles": "Latest posts",
-    "fiction": "Latest stories",
-    "interests": "Hobbies",
-    "trying": "In progress",
-    "stats": "Activity",
-    "tools": "Toolkit",
-    "contact": "Get in touch",
-    "noArticles": "No articles yet."
-  },
-  "post": {
-    "toc": "Contents",
-    "readingTime": "{minutes} min read",
-    "updated": "Updated",
-    "previous": "Previous",
-    "next": "Next",
-    "license": "License",
-    "comments": "Comments"
-  },
-  "error": {
-    "notFoundEyebrow": "404 / Route Not Found",
-    "notFoundTitle": "Not all those who wander are lost.",
-    "backHome": "Back home",
-    "genericTitle": "Something went wrong.",
-    "postNotFound": "Post not found.",
-    "pageNotFound": "Page not found."
-  }
 }

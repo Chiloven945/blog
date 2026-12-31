@@ -1,285 +1,285 @@
 {
-  "site": {
-    "title": "Chiloven's Blog",
-    "description": "个人主页与技术文章归档"
-  },
-  "nav": {
-    "primary": "主导航",
-    "home": "首页",
-    "articles": "文章",
-    "novels": "小说",
-    "tags": "标签",
-    "archives": "归档",
-    "friends": "友链",
-    "search": "搜索"
-  },
-  "common": {
-    "skipToContent": "跳到正文",
-    "theme": "切换主题",
-    "language": "语言",
-    "more": "更多",
-    "settings": "设置",
-    "comingSoon": "即将上线",
-    "menu": "菜单",
-    "backHome": "返回首页",
-    "links": "链接"
-  },
-  "nsfw": {
-    "badge": "NSFW 内容",
-    "reveal": "显示",
-    "ogTitle": "NSFW 内容",
-    "ogDescription": "此页面包含 NSFW 内容，请在站点设置中启用后查看。",
-    "required": "NSFW 内容已隐藏。开启“显示 NSFW 内容”即可打开此链接。"
-  },
-  "settings": {
-    "button": "设置",
-    "title": "设置",
-    "subtitle": "站点偏好",
-    "eyebrow": "003 / 站点偏好",
-    "close": "关闭",
-    "categories": {
-      "general": "通用",
-      "content": "内容",
-      "features": "功能"
+    "site": {
+        "title": "Chiloven's Blog",
+        "description": "个人主页与技术文章归档"
     },
-    "general": {
-      "language": "语言",
-      "languageHint": "选择界面与内容的语言。",
-      "colorMode": "主题",
-      "colorModeHint": "选择站点的外观。",
-      "light": "浅色",
-      "dark": "深色",
-      "system": "跟随系统"
+    "nav": {
+        "primary": "主导航",
+        "home": "首页",
+        "articles": "文章",
+        "novels": "小说",
+        "tags": "标签",
+        "archives": "归档",
+        "friends": "友链",
+        "search": "搜索"
     },
-    "content": {
-      "nsfw": "显示 NSFW 内容",
-      "nsfwHint": "在浏览、搜索、标签、归档与推荐中纳入 NSFW 条目。",
-      "blur": "模糊 NSFW 内容",
-      "blurHint": "浏览时遮盖 NSFW 预览，可通过“显示”按钮逐个查看。",
-      "confirmEyebrow": "18+ · 成人内容",
-      "confirmTitle": "启用 NSFW 内容？",
-      "confirmBody": "本站将开始在列表、搜索、标签、归档与推荐中显示成人（NSFW）内容。",
-      "legalNotice": "成人内容（NSFW）仅限成年人访问。启用本设置，即表示您声明并保证：您已达到所居住司法管辖区的法定成年年龄，且在任何情况下均年满十八（18）周岁；在该司法管辖区内，您访问该等成人内容属于合法行为；若您不同意，请勿启用本设置。",
-      "legalDisclaimer": "因启用本设置而可能呈现的内容，均为面向成年读者创作的虚构作品。该等内容仅代表作者个人创作，不代表本网站或其运营者的观点、立场或背书，且仅在您主动选择访问时显示。您应自行决定是否启用本设置，并就启用本设置及访问该等内容所生的一切后果自负全部责任。在适用法律允许的最大范围内，本网站及其运营者对您因访问或使用该等内容所生的任何损失、损害或法律后果概不负责。您应自行确保访问行为符合适用法律，并防止任何依法不得接触该等内容的人员接触该等内容。您的选择仅存储于本设备，且您可随时撤销。",
-      "acknowledge": "本人已阅读、理解并同意上述条款，且确认已达到法定年龄。",
-      "cancel": "取消",
-      "enable": "启用"
+    "common": {
+        "skipToContent": "跳到正文",
+        "theme": "切换主题",
+        "language": "语言",
+        "more": "更多",
+        "settings": "设置",
+        "comingSoon": "即将上线",
+        "menu": "菜单",
+        "backHome": "返回首页",
+        "links": "链接"
     },
-    "features": {
-      "novelReading": "小说阅读",
-      "reset": "重置阅读设置"
+    "nsfw": {
+        "badge": "NSFW 内容",
+        "reveal": "显示",
+        "ogTitle": "NSFW 内容",
+        "ogDescription": "此页面包含 NSFW 内容，请在站点设置中启用后查看。",
+        "required": "NSFW 内容已隐藏。开启“显示 NSFW 内容”即可打开此链接。"
+    },
+    "settings": {
+        "button": "设置",
+        "title": "设置",
+        "subtitle": "站点偏好",
+        "eyebrow": "003 / 站点偏好",
+        "close": "关闭",
+        "categories": {
+            "general": "通用",
+            "content": "内容",
+            "features": "功能"
+        },
+        "general": {
+            "language": "语言",
+            "languageHint": "选择界面与内容的语言。",
+            "colorMode": "主题",
+            "colorModeHint": "选择站点的外观。",
+            "light": "浅色",
+            "dark": "深色",
+            "system": "跟随系统"
+        },
+        "content": {
+            "nsfw": "显示 NSFW 内容",
+            "nsfwHint": "在浏览、搜索、标签、归档与推荐中纳入 NSFW 条目。",
+            "blur": "模糊 NSFW 内容",
+            "blurHint": "浏览时遮盖 NSFW 预览，可通过“显示”按钮逐个查看。",
+            "confirmEyebrow": "18+ · 成人内容",
+            "confirmTitle": "启用 NSFW 内容？",
+            "confirmBody": "本站将开始在列表、搜索、标签、归档与推荐中显示成人（NSFW）内容。",
+            "legalNotice": "成人内容（NSFW）仅限成年人访问。启用本设置，即表示您声明并保证：您已达到所居住司法管辖区的法定成年年龄，且在任何情况下均年满十八（18）周岁；在该司法管辖区内，您访问该等成人内容属于合法行为；若您不同意，请勿启用本设置。",
+            "legalDisclaimer": "因启用本设置而可能呈现的内容，均为面向成年读者创作的虚构作品。该等内容仅代表作者个人创作，不代表本网站或其运营者的观点、立场或背书，且仅在您主动选择访问时显示。您应自行决定是否启用本设置，并就启用本设置及访问该等内容所生的一切后果自负全部责任。在适用法律允许的最大范围内，本网站及其运营者对您因访问或使用该等内容所生的任何损失、损害或法律后果概不负责。您应自行确保访问行为符合适用法律，并防止任何依法不得接触该等内容的人员接触该等内容。您的选择仅存储于本设备，且您可随时撤销。",
+            "acknowledge": "本人已阅读、理解并同意上述条款，且确认已达到法定年龄。",
+            "cancel": "取消",
+            "enable": "启用"
+        },
+        "features": {
+            "novelReading": "小说阅读",
+            "reset": "重置阅读设置"
+        }
+    },
+    "footer": {
+        "rights": "保留所有权利。"
+    },
+    "blog": {
+        "label": "写作 / 002",
+        "title": "写作",
+        "description": "技术文章、随笔与小说。",
+        "all": "全部",
+        "empty": "这里还没有内容。",
+        "emptyEyebrow": "EMPTY / 000",
+        "emptyDescription": "换个分类看看，或稍后再来。",
+        "type": {
+            "article": "文章",
+            "novel": "小说"
+        }
+    },
+    "articles": {
+        "kind": "文章",
+        "label": "文章 / 002",
+        "title": "文章",
+        "description": "技术笔记、文档、教程与翻译。",
+        "all": "全部",
+        "featured": "精选",
+        "index": "索引",
+        "empty": "这里还没有文章。",
+        "emptyEyebrow": "EMPTY / 000",
+        "emptyDescription": "换个类型看看，或稍后再来。",
+        "tools": "工具",
+        "copyLink": "复制链接",
+        "copied": "已复制",
+        "backToTop": "回到顶部",
+        "source": "来源",
+        "sourceAuthors": "作者"
+    },
+    "novels": {
+        "kind": "小说",
+        "label": "小说 / 003",
+        "title": "小说",
+        "description": "故事、小品与连载。",
+        "all": "全部",
+        "subtypeLabel": "类型",
+        "statusLabel": "状态",
+        "latest": "最新作品",
+        "currentlyWriting": "连载中",
+        "recent": "近期作品",
+        "series": "系列",
+        "empty": "书架还是空的。",
+        "emptyEyebrow": "EMPTY / 000",
+        "emptyDescription": "新的作品会出现在这里。"
+    },
+    "tags": {
+        "label": "标签 / 006",
+        "title": "标签",
+        "description": "横跨文章与小说的自由标签。",
+        "entries": "{count} 项",
+        "articles": "文章",
+        "novels": "小说",
+        "backToTags": "全部标签",
+        "empty": "还没有标签。",
+        "emptyEyebrow": "EMPTY / 000",
+        "emptyDescription": "发布新内容后标签会出现在这里。"
+    },
+    "article": {
+        "subtype": {
+            "note": "笔记",
+            "essay": "随笔",
+            "journal": "日志",
+            "documentation": "文档",
+            "tutorial": "教程",
+            "translation": "翻译",
+            "reference": "参考",
+            "experiment": "实验"
+        },
+        "status": {
+            "draft": "草稿",
+            "published": "已发布",
+            "wip": "撰写中",
+            "deprecated": "已过时",
+            "archived": "已归档"
+        },
+        "related": "相关文章"
+    },
+    "novel": {
+        "sceneBreak": "场景分隔",
+        "related": "更多作品",
+        "firstPublished": "首次发布于 {date}",
+        "subtype": {
+            "shortStory": "短篇",
+            "vignette": "小品",
+            "novella": "中短篇",
+            "serial": "连载",
+            "prose": "散文",
+            "fragment": "片段"
+        },
+        "status": {
+            "draft": "草稿",
+            "wip": "创作中",
+            "complete": "已完成",
+            "paused": "已暂停",
+            "abandoned": "已弃坑"
+        },
+        "reading": {
+            "settings": "阅读设置",
+            "settingsHint": "调整正文的阅读样式。",
+            "size": "字号",
+            "small": "小",
+            "medium": "中",
+            "large": "大",
+            "leading": "行距",
+            "compact": "紧凑",
+            "normal": "标准",
+            "airy": "宽松",
+            "width": "版心",
+            "narrow": "窄",
+            "wide": "宽",
+            "indent": "段落缩进",
+            "on": "开",
+            "off": "关",
+            "readingMode": "阅读模式",
+            "exit": "退出阅读模式"
+        }
+    },
+    "series": {
+        "status": {
+            "planned": "计划中",
+            "ongoing": "连载中",
+            "complete": "已完成",
+            "paused": "已暂停",
+            "abandoned": "已停更"
+        },
+        "part": "第 {n} 篇"
+    },
+    "license": {
+        "ccByNcSa": "CC BY-NC-SA 4.0",
+        "allRightsReserved": "保留所有权利",
+        "badgeAlt": "CC BY-NC-SA 4.0",
+        "articleStatement": "本文依据 {license} 许可协议授权。",
+        "siteLabel": "除另有说明外，本站内容均依据 CC BY-NC-SA 4.0 许可协议授权。",
+        "siteNote": "单篇作品可能依据不同的许可协议授权，以作品页面所声明的许可为准。"
+    },
+    "footnotes": {
+        "title": "注释"
+    },
+    "mermaid": {
+        "copySource": "复制图表源码",
+        "copied": "已复制",
+        "error": "此图表无法渲染，已在上方显示源码。"
+    },
+    "search": {
+        "label": "搜索 / 007",
+        "title": "搜索",
+        "description": "在当前语言的文章与页面正文中查找关键词。",
+        "placeholder": "搜索文章与页面…",
+        "loading": "正在加载搜索索引…",
+        "loadError": "搜索索引加载失败。",
+        "retry": "重试",
+        "emptyEyebrow": "EMPTY / 000",
+        "startTyping": "输入关键词开始搜索。",
+        "noResults": "没有找到与 “{query}” 相关的内容。",
+        "results": "{count} 个结果",
+        "hintNavigate": "选择",
+        "hintSelect": "打开",
+        "hintClose": "关闭"
+    },
+    "archives": {
+        "label": "归档 / 004",
+        "title": "归档",
+        "description": "按年份与月份回顾全部文章。",
+        "empty": "还没有可归档的文章。",
+        "emptyEyebrow": "EMPTY / 000"
+    },
+    "friends": {
+        "label": "友链 / 005",
+        "title": "友链",
+        "description": "值得一去的人和站点。",
+        "empty": "还没有友链。",
+        "emptyEyebrow": "EMPTY / 000",
+        "invite": {
+            "title": "添加本站",
+            "description": "想把我加进你的友链页，照这张卡填写就好。"
+        }
+    },
+    "home": {
+        "names": "名字",
+        "facts": "关于我",
+        "languages": "语言",
+        "articles": "文章",
+        "fiction": "小说",
+        "interests": "兴趣",
+        "trying": "正在尝试",
+        "stats": "统计",
+        "tools": "工具",
+        "contact": "联系方式",
+        "noArticles": "还没有文章。"
+    },
+    "post": {
+        "toc": "目录",
+        "readingTime": "{minutes} 分钟阅读",
+        "updated": "更新于",
+        "previous": "上一篇",
+        "next": "下一篇",
+        "license": "许可协议",
+        "comments": "评论"
+    },
+    "error": {
+        "notFoundEyebrow": "404 / Route Not Found",
+        "notFoundTitle": "关山难越，\n谁悲失路之人？",
+        "backHome": "返回首页",
+        "genericTitle": "出了点问题。",
+        "postNotFound": "找不到这篇文章。",
+        "pageNotFound": "找不到这个页面。"
     }
-  },
-  "footer": {
-    "rights": "保留所有权利。"
-  },
-  "blog": {
-    "label": "写作 / 002",
-    "title": "写作",
-    "description": "技术文章、随笔与小说。",
-    "all": "全部",
-    "empty": "这里还没有内容。",
-    "emptyEyebrow": "EMPTY / 000",
-    "emptyDescription": "换个分类看看，或稍后再来。",
-    "type": {
-      "article": "文章",
-      "novel": "小说"
-    }
-  },
-  "articles": {
-    "kind": "文章",
-    "label": "文章 / 002",
-    "title": "文章",
-    "description": "技术笔记、文档、教程与翻译。",
-    "all": "全部",
-    "featured": "精选",
-    "index": "索引",
-    "empty": "这里还没有文章。",
-    "emptyEyebrow": "EMPTY / 000",
-    "emptyDescription": "换个类型看看，或稍后再来。",
-    "tools": "工具",
-    "copyLink": "复制链接",
-    "copied": "已复制",
-    "backToTop": "回到顶部",
-    "source": "来源",
-    "sourceAuthors": "作者"
-  },
-  "novels": {
-    "kind": "小说",
-    "label": "小说 / 003",
-    "title": "小说",
-    "description": "故事、小品与连载。",
-    "all": "全部",
-    "subtypeLabel": "类型",
-    "statusLabel": "状态",
-    "latest": "最新作品",
-    "currentlyWriting": "连载中",
-    "recent": "近期作品",
-    "series": "系列",
-    "empty": "书架还是空的。",
-    "emptyEyebrow": "EMPTY / 000",
-    "emptyDescription": "新的作品会出现在这里。"
-  },
-  "tags": {
-    "label": "标签 / 006",
-    "title": "标签",
-    "description": "横跨文章与小说的自由标签。",
-    "entries": "{count} 项",
-    "articles": "文章",
-    "novels": "小说",
-    "backToTags": "全部标签",
-    "empty": "还没有标签。",
-    "emptyEyebrow": "EMPTY / 000",
-    "emptyDescription": "发布新内容后标签会出现在这里。"
-  },
-  "article": {
-    "subtype": {
-      "note": "笔记",
-      "essay": "随笔",
-      "journal": "日志",
-      "documentation": "文档",
-      "tutorial": "教程",
-      "translation": "翻译",
-      "reference": "参考",
-      "experiment": "实验"
-    },
-    "status": {
-      "draft": "草稿",
-      "published": "已发布",
-      "wip": "撰写中",
-      "deprecated": "已过时",
-      "archived": "已归档"
-    },
-    "related": "相关文章"
-  },
-  "novel": {
-    "sceneBreak": "场景分隔",
-    "related": "更多作品",
-    "firstPublished": "首次发布于 {date}",
-    "subtype": {
-      "shortStory": "短篇",
-      "vignette": "小品",
-      "novella": "中短篇",
-      "serial": "连载",
-      "prose": "散文",
-      "fragment": "片段"
-    },
-    "status": {
-      "draft": "草稿",
-      "wip": "创作中",
-      "complete": "已完成",
-      "paused": "已暂停",
-      "abandoned": "已弃坑"
-    },
-    "reading": {
-      "settings": "阅读设置",
-      "settingsHint": "调整正文的阅读样式。",
-      "size": "字号",
-      "small": "小",
-      "medium": "中",
-      "large": "大",
-      "leading": "行距",
-      "compact": "紧凑",
-      "normal": "标准",
-      "airy": "宽松",
-      "width": "版心",
-      "narrow": "窄",
-      "wide": "宽",
-      "indent": "段落缩进",
-      "on": "开",
-      "off": "关",
-      "readingMode": "阅读模式",
-      "exit": "退出阅读模式"
-    }
-  },
-  "series": {
-    "status": {
-      "planned": "计划中",
-      "ongoing": "连载中",
-      "complete": "已完成",
-      "paused": "已暂停",
-      "abandoned": "已停更"
-    },
-    "part": "第 {n} 篇"
-  },
-  "license": {
-    "ccByNcSa": "CC BY-NC-SA 4.0",
-    "allRightsReserved": "保留所有权利",
-    "badgeAlt": "CC BY-NC-SA 4.0",
-    "articleStatement": "本文依据 {license} 许可协议授权。",
-    "siteLabel": "除另有说明外，本站内容均依据 CC BY-NC-SA 4.0 许可协议授权。",
-    "siteNote": "单篇作品可能依据不同的许可协议授权，以作品页面所声明的许可为准。"
-  },
-  "footnotes": {
-    "title": "注释"
-  },
-  "mermaid": {
-    "copySource": "复制图表源码",
-    "copied": "已复制",
-    "error": "此图表无法渲染，已在上方显示源码。"
-  },
-  "search": {
-    "label": "搜索 / 007",
-    "title": "搜索",
-    "description": "在当前语言的文章与页面正文中查找关键词。",
-    "placeholder": "搜索文章与页面…",
-    "loading": "正在加载搜索索引…",
-    "loadError": "搜索索引加载失败。",
-    "retry": "重试",
-    "emptyEyebrow": "EMPTY / 000",
-    "startTyping": "输入关键词开始搜索。",
-    "noResults": "没有找到与 “{query}” 相关的内容。",
-    "results": "{count} 个结果",
-    "hintNavigate": "选择",
-    "hintSelect": "打开",
-    "hintClose": "关闭"
-  },
-  "archives": {
-    "label": "归档 / 004",
-    "title": "归档",
-    "description": "按年份与月份回顾全部文章。",
-    "empty": "还没有可归档的文章。",
-    "emptyEyebrow": "EMPTY / 000"
-  },
-  "friends": {
-    "label": "友链 / 005",
-    "title": "友链",
-    "description": "值得一去的人和站点。",
-    "empty": "还没有友链。",
-    "emptyEyebrow": "EMPTY / 000",
-    "invite": {
-      "title": "添加本站",
-      "description": "想把我加进你的友链页，照这张卡填写就好。"
-    }
-  },
-  "home": {
-    "names": "名字",
-    "facts": "关于我",
-    "languages": "语言",
-    "articles": "文章",
-    "fiction": "小说",
-    "interests": "兴趣",
-    "trying": "正在尝试",
-    "stats": "统计",
-    "tools": "工具",
-    "contact": "联系方式",
-    "noArticles": "还没有文章。"
-  },
-  "post": {
-    "toc": "目录",
-    "readingTime": "{minutes} 分钟阅读",
-    "updated": "更新于",
-    "previous": "上一篇",
-    "next": "下一篇",
-    "license": "许可协议",
-    "comments": "评论"
-  },
-  "error": {
-    "notFoundEyebrow": "404 / Route Not Found",
-    "notFoundTitle": "关山难越，\n谁悲失路之人？",
-    "backHome": "返回首页",
-    "genericTitle": "出了点问题。",
-    "postNotFound": "找不到这篇文章。",
-    "pageNotFound": "找不到这个页面。"
-  }
 }
