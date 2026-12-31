@@ -76,7 +76,9 @@ $$
 
 八十萬六千四百種寫法。全部都過了。各位現在開始一秒鐘換一種寫法，連續拉[九天](https://store.steampowered.com/app/1809540/Nine_Sols/)九夜，再去公司上[八個小時](https://www.mol.gov.tw/)的班，下班的時候這個 1 就寫完了。
 
-::wg21-permutations ::
+::wg21-permutations
+
+::
 
 然後我發現我還是太[保守](https://www.conservatives.com/)了，前面九個字我只讓 `int`
 請假，連屁股後面那個 1 都規定一定要寫成 1。啊我還可以寫

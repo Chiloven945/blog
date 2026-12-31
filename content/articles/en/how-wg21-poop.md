@@ -109,7 +109,9 @@ at one declaration per second. Stay on the can for
 another [full eight-hour shift](https://www.dol.gov/agencies/whd/overtime). Congratulations. You’ve
 written a one.
 
-::wg21-permutations ::
+::wg21-permutations
+
+::
 
 It turns out that was a pretty [conservative](https://www.conservatives.com/) estimate. I let you
 leave out the `int`, but it never occurred to me that you could also spell the 1 at the ass end

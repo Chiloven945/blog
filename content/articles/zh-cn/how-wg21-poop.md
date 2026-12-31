@@ -75,7 +75,9 @@ $$
 
 八十万六千四百种写法。全过了。你现在开始一秒钟换一种写法，连续拉[九天](https://store.steampowered.com/app/1809540/Nine_Sols/)九夜再上[八个小时](https://www.un.org/zh/documents/treaty/ICRC-1949)的班，终于给这个 1 写完了。
 
-::wg21-permutations ::
+::wg21-permutations
+
+::
 
 然后我发现我还是太[保守](https://www.conservatives.com/)了，因为我假设这九个单词只有里面的 `int`
 可以省略，实际上屁股后面那个 1 还可以是
