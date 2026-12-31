@@ -30,7 +30,7 @@
     "@nuxtjs/sitemap": "^9.4.1",
     "better-sqlite3": "^13.2.0",
     "hast-util-to-html": "^9.0.7",
-    "katex": "^0.19.1",
+    "katex": "^0.19.3",
     "mermaid": "^13.0.0",
     "nuxt": "^4.7.1",
     "rehype-katex": "^7.0.1",
