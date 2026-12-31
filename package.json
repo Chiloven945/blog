@@ -30,7 +30,7 @@
     "@nuxtjs/sitemap": "^9.4.1",
     "better-sqlite3": "^13.2.0",
     "hast-util-to-html": "^9.0.7",
-    "katex": "^0.19.3",
+    "katex": "^0.19.6",
     "mermaid": "^13.0.0",
     "nuxt": "^4.7.1",
     "rehype-katex": "^7.0.1",
@@ -41,8 +41,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@iconify-json/lucide": "^1.2.169",
-    "@iconify-json/simple-icons": "^1.2.107",
+    "@iconify-json/lucide": "^1.2.171",
+    "@iconify-json/simple-icons": "^1.2.108",
     "@nuxt/eslint": "^1.17.0",
     "@playwright/test": "^1.66.1",
     "@types/subset-font": "^2.3.0",
