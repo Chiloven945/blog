@@ -3,7 +3,7 @@
     import { fallbackFonts } from "~/utils/fonts";
 
     const props = defineProps<{ error: NuxtError }>();
-    const { t } = useI18n();
+    const { t, locale } = useI18n();
     const localePath = useLocalePath();
     const head = useLocaleHead({ seo: false });
 
@@ -16,7 +16,7 @@
         title: `${props.error.statusCode} · ${title.value.replaceAll("\n", " ")}`,
         htmlAttrs: head.value.htmlAttrs,
         meta: [{ name: "robots", content: "noindex" }],
-        link: [{ rel: "stylesheet", href: fallbackFonts }],
+        link: [{ key: "fallback-fonts", rel: "stylesheet", href: fallbackFonts(locale.value) }],
     }));
 
     function handleBackHome() {

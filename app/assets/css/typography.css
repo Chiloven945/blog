@@ -1,20 +1,3 @@
-/* ==========================================================================
-   typography.css — self-hosted font stack
-   ==========================================================================
-   One unified Latin-first stack for every locale (no per-language
-   switching): the Latin face renders Latin/digits/punctuation, Google Sans
-   covers the scripts Google Sans Flex lacks (Greek/Cyrillic), and the CJK
-   face is the fallback for CJK glyphs.
-
-      sans  → Google Sans Flex   → Google Sans → Source Han Sans
-      serif → Libre Baskerville  → system serif → Source Han Serif
-      mono  → Cascadia Code      → system mono  → Sarasa Mono CL
-
-   @font-face files are never all preloaded. Only one small Latin face per
-   route is preloaded (see app/utils/fonts.ts and app/app.vue).
-   ========================================================================== */
-
-/* --- Latin / mono --- */
 @font-face {
     font-family: "Google Sans Flex";
     src: url("/fonts/google-sans-flex/GoogleSansFlex-VF.woff2") format("woff2");
@@ -47,9 +30,6 @@
     font-display: swap;
 }
 
-/* ==========================================================================
-   Semantic font tokens (locale-independent)
-   ========================================================================== */
 :root {
     --font-latin-sans: "Google Sans Flex", "Google Sans";
     --font-latin-serif: "Libre Baskerville";
@@ -78,7 +58,11 @@
     --font-code: var(--font-latin-mono), var(--font-fallback-mono), var(--font-cjk-mono), monospace;
 }
 
-/* Tailwind utilities follow the same unified tokens. */
+:root:lang(zh-TW) {
+    --font-cjk-sans: "Source Han Sans TW";
+    --font-cjk-serif: "Source Han Serif TW";
+}
+
 @theme {
     --font-sans: var(--font-ui-sans);
     --font-mono: var(--font-code);

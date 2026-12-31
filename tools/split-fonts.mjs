@@ -1,153 +1,146 @@
 #!/usr/bin/env node
-/**
- * Split the self-hosted CJK fonts into unicode-range chunks.
- *
- * The browser only downloads the chunks that contain characters used by the
- * current page, instead of the whole 8-10 MB CJK font. The full source fonts
- * live in `assets/font-sources/` (never deployed); generated chunks and the
- * matching CSS live in `public/fonts/slices/` and
- * `app/assets/css/fonts.generated.css`.
- *
- * Run after changing a source font, or after adding content that introduces
- * characters not covered by the current chunks:
- *
- *   bun run fonts:split
- *
- * `cn-font-split` must be invoked with Node (the Bun build of the package
- * cannot load its native library on every platform).
- */
-import { execFileSync } from "node:child_process";
+import { fontSplit } from "cn-font-split";
 import {
     cpSync,
+    globSync,
     mkdirSync,
-    mkdtempSync,
     readdirSync,
     readFileSync,
-    rmSync,
+    unlinkSync,
     writeFileSync,
 } from "node:fs";
-import { tmpdir } from "node:os";
 import { basename, dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { format, resolveConfig } from "prettier";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const cli = join(root, "node_modules", "cn-font-split", "dist", "cli.js");
 const outRoot = join(root, "public", "fonts", "slices");
-const cssFile = join(root, "app", "assets", "css", "fonts.generated.css");
+const cssRoot = join(root, "app", "assets", "css");
 
-/** @type {{key: string, family: string, weight: string, input: string, license: string}[]} */
-const fonts = [
-    {
-        key: "source-han-sans",
-        family: "Source Han Sans CN",
-        weight: "250 900",
-        input: "assets/font-sources/source-han-sans/SourceHanSansCN-VF.woff2",
-        license: "assets/font-sources/source-han-sans/source-han-sans-OFL.txt",
-    },
-    {
-        key: "source-han-serif",
-        family: "Source Han Serif CN",
-        weight: "250 900",
-        input: "assets/font-sources/source-han-serif/SourceHanSerifCN-VF.woff2",
-        license: "assets/font-sources/source-han-serif/source-han-serif-OFL.txt",
-    },
-    {
-        key: "sarasa-mono-cl",
-        family: "Sarasa Mono CL",
-        weight: "400",
-        input: "assets/font-sources/sarasa-mono-cl/SarasaMonoCL-Regular.woff2",
-        license: "assets/font-sources/sarasa-mono-cl/sarasa-gothic-OFL.txt",
-    },
-];
-
-function runSplit(font) {
-    const tmp = mkdtempSync(join(tmpdir(), "blog-font-split-"));
-    try {
-        execFileSync(
-            process.execPath,
-            [
-                cli,
-                "run",
-                "-i",
-                join(root, font.input),
-                "-o",
-                tmp,
-                "--css.fontFamily",
-                font.family,
-                "--css.fontWeight",
-                font.weight,
-                "--css.fontStyle",
-                "normal",
-                "--css.fontDisplay",
-                "swap",
-                "--testHtml",
-                "false",
-            ],
-            { stdio: "inherit" },
-        );
-
-        const css = readFileSync(join(tmp, "result.css"), "utf8");
-        const chunks = readdirSync(tmp).filter((file) => file.endsWith(".woff2"));
-
-        const target = join(outRoot, font.key);
-        rmSync(target, { recursive: true, force: true });
-        mkdirSync(target, { recursive: true });
-        for (const chunk of chunks) {
-            cpSync(join(tmp, chunk), join(target, chunk));
-        }
-        // Keep the OFL license next to the deployed chunk files.
-        cpSync(join(root, font.license), join(target, basename(font.license)));
-
-        // Absolute public URLs (Vite must not try to resolve these relative to
-        // app/assets/css), and no `local()` source so the generated webfont is
-        // always used consistently.
-        const blocks = css.match(/@font-face\{[^}]*\}/g) ?? [];
-        const generated = blocks.map((block) =>
-            block
-                .replace(/src:local\("[^"]*"\),/, "src:")
-                .replaceAll('url("./', `url("/fonts/slices/${font.key}/`),
-        );
-
-        const bytes = chunks.reduce((sum, chunk) => {
-            return sum + readFileSync(join(target, chunk)).byteLength;
-        }, 0);
-
+function sourceHan(region) {
+    return ["Sans", "Serif"].map((face) => {
+        const family = `source-han-${face.toLowerCase()}`;
+        const dir = `assets/font-sources/${family}`;
         return {
-            key: font.key,
-            family: font.family,
-            blocks: generated.length,
-            chunks: chunks.length,
-            bytes,
-            generated,
+            key: `${family}-${region.toLowerCase()}`,
+            family: `Source Han ${face} ${region}`,
+            weight: "250 900",
+            ...(region === "TW" && { subsets: traditionalSubsets(face), chunkSize: 192 * 1024 }),
+            input: `${dir}/SourceHan${face}${region}-VF.woff2`,
+            license: `${dir}/${family}-OFL.txt`,
         };
-    } finally {
-        rmSync(tmp, { recursive: true, force: true });
-    }
+    });
 }
 
-rmSync(outRoot, { recursive: true, force: true });
-mkdirSync(outRoot, { recursive: true });
+const groups = {
+    cn: sourceHan("CN"),
+    tw: sourceHan("TW"),
+    mono: [
+        {
+            key: "sarasa-mono-cl",
+            family: "Sarasa Mono CL",
+            weight: "400",
+            input: "assets/font-sources/sarasa-mono-cl/SarasaMonoCL-Regular.woff2",
+            license: "assets/font-sources/sarasa-mono-cl/sarasa-gothic-OFL.txt",
+        },
+    ],
+};
 
-const results = fonts.map(runSplit);
+function traditionalSubsets(face) {
+    const kinds = face === "Sans" ? ["articles", "novels"] : ["novels", "articles"];
+    const patterns = [
+        "i18n/locales/zh-tw.json",
+        ...kinds.map((kind) => `content/${kind}/zh-tw/**/*.md`),
+    ];
+    const used = new Set();
+    return patterns
+        .map((pattern) => {
+            const points = [];
+            for (const file of globSync(pattern, { cwd: root }).sort()) {
+                const text = readFileSync(join(root, file), "utf8");
+                for (const char of text.match(/[^\p{ASCII}\s]/gu) ?? []) {
+                    if (used.has(char)) continue;
+                    used.add(char);
+                    points.push(char.codePointAt(0));
+                }
+            }
+            return points.sort((a, b) => a - b);
+        })
+        .filter((points) => points.length);
+}
 
-const css = [
-    "/* ==========================================================================",
-    "   fonts.generated.css — generated by tools/split-fonts.mjs",
-    "   ==========================================================================",
-    "   CJK fonts are split into unicode-range chunks so a page only downloads",
-    "   the glyph ranges it renders. Do not edit by hand; run `bun run fonts:split`.",
-    "   ========================================================================== */",
-    "",
-    ...results.flatMap((result) => result.generated),
-    "",
-].join("\n");
+async function runSplit(font) {
+    let css = "";
+    const chunks = new Map();
+    const target = join(outRoot, font.key);
+    await fontSplit({
+        input: join(root, font.input),
+        outDir: target,
+        css: {
+            fontFamily: font.family,
+            fontWeight: font.weight,
+            fontStyle: "normal",
+            fontDisplay: "swap",
+        },
+        subsets: font.subsets,
+        chunkSize: font.chunkSize,
+        silent: true,
+        reporter: false,
+        testHtml: false,
+        async outputFile(file, data) {
+            if (file.endsWith("result.css")) css = Buffer.from(data).toString("utf8");
+            if (file.endsWith(".woff2")) chunks.set(basename(file), data);
+        },
+    });
 
-writeFileSync(cssFile, css);
+    const blocks = css.match(/@font-face\{[^}]*\}/g) ?? [];
+    const generated = blocks.map((block) =>
+        block
+            .replace(/src:local\("[^"]*"\),/, "src:")
+            .replaceAll('url("./', `url("/fonts/slices/${font.key}/`),
+    );
+    if (
+        !chunks.size
+        || generated.length !== chunks.size
+        || generated.some((rule) => !rule.includes(`/fonts/slices/${font.key}/`))
+    ) {
+        throw new Error(`Invalid font slices for ${font.family}`);
+    }
 
-for (const result of results) {
+    mkdirSync(target, { recursive: true });
+    let bytes = 0;
+    for (const [name, data] of chunks) {
+        writeFileSync(join(target, name), data);
+        bytes += data.byteLength;
+    }
+    cpSync(join(root, font.license), join(target, basename(font.license)));
+    for (const name of readdirSync(target)) {
+        if (/^[a-f0-9]+\.woff2$/.test(name) && !chunks.has(name)) unlinkSync(join(target, name));
+    }
+
+    console.log(`${font.key}: ${chunks.size} chunks, ${(bytes / 1e6).toFixed(2)} MB`);
+    return generated;
+}
+
+const selected = process.argv.slice(2);
+const names = selected.length ? selected : Object.keys(groups);
+for (const name of names) {
+    if (!Object.hasOwn(groups, name)) throw new Error(`Unknown font group: ${name}`);
+}
+
+for (const name of names) {
+    const blocks = [];
+    for (const font of groups[name]) blocks.push(...(await runSplit(font)));
+    const cssFile = join(cssRoot, `fonts-${name}.generated.css`);
+    const css = [
+        `/* Generated by tools/split-fonts.mjs. Run \`bun run fonts:split ${name}\` to update. */`,
+        "",
+        ...blocks,
+        "",
+    ].join("\n");
+    const formatted = await format(css, { ...(await resolveConfig(cssFile)), filepath: cssFile });
+    writeFileSync(cssFile, formatted);
     console.log(
-        `${result.key}: ${result.chunks} chunks, ${(result.bytes / 1e6).toFixed(2)} MB, `
-            + `${result.blocks} @font-face rules`,
+        `CSS: ${(Buffer.byteLength(formatted) / 1024).toFixed(1)} KB -> ${relative(root, cssFile)}`,
     );
 }
-console.log(`CSS: ${(Buffer.byteLength(css) / 1024).toFixed(1)} KB -> ${relative(root, cssFile)}`);

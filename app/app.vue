@@ -35,11 +35,12 @@
         ],
         link: [
             {
+                key: "fallback-fonts",
                 rel: "stylesheet",
                 href:
                     !import.meta.dev && route.meta.layout === "home"
                         ? `/home-fonts/${locale.value}.css`
-                        : fallbackFonts,
+                        : fallbackFonts(locale.value),
             },
             {
                 rel: "icon",

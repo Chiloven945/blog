@@ -42,17 +42,18 @@ function collectText(html: string) {
 
 export async function generateHomeFonts(html: string, locale: string, publicDir: string) {
     const text = collectText(html);
+    const region = locale === "zh-tw" ? "TW" : "CN";
     const faces = [
         [
-            "Source Han Sans CN",
+            `Source Han Sans ${region}`,
             "250 900",
-            "assets/font-sources/source-han-sans/SourceHanSansCN-VF.woff2",
+            `assets/font-sources/source-han-sans/SourceHanSans${region}-VF.woff2`,
             text.sans,
         ],
         [
-            "Source Han Serif CN",
+            `Source Han Serif ${region}`,
             "250 900",
-            "assets/font-sources/source-han-serif/SourceHanSerifCN-VF.woff2",
+            `assets/font-sources/source-han-serif/SourceHanSerif${region}-VF.woff2`,
             text.serif,
         ],
         [

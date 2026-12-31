@@ -19,10 +19,10 @@
             "/search-index/*",
             "/__nuxt_content/*",
             "/nsfw-data/*",
-            "/nsfw-assets/*"
-        ]
+            "/nsfw-assets/*",
+        ],
     },
     "observability": {
-        "enabled": true
-    }
+        "enabled": true,
+    },
 }

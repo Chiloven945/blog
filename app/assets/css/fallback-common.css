@@ -1,4 +1,4 @@
-@import "./fonts.generated.css";
+@import "./fonts-mono.generated.css";
 
 /* --- Google Sans (Greek/Cyrillic fallback; Google Sans Flex has neither) --- */
 @font-face {

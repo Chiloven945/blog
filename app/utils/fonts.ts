@@ -1,13 +1,10 @@
-export { default as fallbackFonts } from "~/assets/css/fallback-fonts.css?url";
+import cnFonts from "~/assets/css/fallback-fonts.cn.css?url";
+import twFonts from "~/assets/css/fallback-fonts.tw.css?url";
 
-/**
- * Self-hosted font files that are candidates for <link rel="preload">.
- *
- * The stack is unified and locale-independent (see typography.css):
- * Latin faces are small and safe to preload, while the large CJK fallbacks
- * load on demand via `font-display: swap`. Only one face is preloaded per
- * route: the UI sans globally, plus the reading/code face on post pages.
- */
+export function fallbackFonts(locale: string) {
+    return locale === "zh-tw" ? twFonts : cnFonts;
+}
+
 export interface FontAssets {
     /** UI + article reading Latin sans. */
     sans: string;
