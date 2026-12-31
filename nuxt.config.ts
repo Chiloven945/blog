@@ -98,6 +98,7 @@ export default defineNuxtConfig({
                         dark: "github-dark-high-contrast",
                     },
                     langs: [
+                        "cpp",
                         "java",
                         "kotlin",
                         "groovy",

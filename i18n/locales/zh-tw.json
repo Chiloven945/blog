@@ -105,6 +105,14 @@
         "statement": "聲明",
         "sourceAuthors": "作者"
     },
+    "wg21": {
+        "label": "變數宣告排列",
+        "variant": "第 {number} 種",
+        "total": "共 {count} 種",
+        "shuffle": "換隻腳寫",
+        "next": "下一種",
+        "download": "下載驗證程式"
+    },
     "novels": {
         "kind": "小說",
         "label": "小說 / 003",

@@ -105,6 +105,14 @@
         "statement": "Statement",
         "sourceAuthors": "Authors"
     },
+    "wg21": {
+        "label": "C++ declaration generator",
+        "variant": "Version {number}",
+        "total": "of {count}",
+        "shuffle": "Try the other foot",
+        "next": "Next",
+        "download": "Download the test script"
+    },
     "novels": {
         "kind": "Novel",
         "label": "NOVELS / 003",
