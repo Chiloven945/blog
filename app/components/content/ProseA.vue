@@ -12,6 +12,7 @@ const linkClass = [
 <template>
     <ULink
             :class="linkClass"
+            :external="href?.startsWith('/images/')"
             :href="href"
             :target="isExternal ? '_blank' : undefined"
             raw
